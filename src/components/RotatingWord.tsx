@@ -36,7 +36,7 @@ export function RotatingWord() {
 
   return (
     <span className="inline-flex items-baseline font-mono text-[0.72em] font-semibold uppercase tracking-[-0.02em]">
-      <span className="grad-text">{text}</span>
+      <span className="term-glow grad-text">{text}</span>
       <span
         aria-hidden="true"
         className="ml-2 inline-block h-[0.66em] w-[0.42ch] animate-blink bg-signal"

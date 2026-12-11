@@ -76,9 +76,8 @@
   --color-footer: var(--footer-bg);
   --color-footerfg: var(--footer-fg);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    sans-serif;
-  --font-display: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -100,10 +99,11 @@
     margin: 0;
     background: var(--page);
     color: var(--fg);
-    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-      sans-serif;
-    font-size: 16px;
-    line-height: 1.65;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15.5px;
+    line-height: 1.7;
+    font-variant-ligatures: contextual;
+    font-variant-numeric: slashed-zero;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
@@ -115,8 +115,9 @@
   h3,
   h4,
   h5 {
-    font-family: "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.03em;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: -0.025em;
+    font-variant-numeric: slashed-zero;
   }
 
   ::selection {
@@ -346,6 +347,15 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  /* Pendar fosfor khas terminal untuk teks aksen. */
+  .term-glow {
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent-2) 38%, transparent));
+  }
+
+  :root[data-theme="dark"] .term-glow {
+    filter: drop-shadow(0 0 26px color-mix(in srgb, var(--accent-3) 34%, transparent));
   }
 
   .grad-border {

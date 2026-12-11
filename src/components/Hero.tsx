@@ -55,14 +55,18 @@ export function Hero() {
 
       <div className="container-x flex min-h-[calc(100svh-292px)] flex-col px-6 pb-7 pt-16 sm:px-16 md:pt-20">
         <div className="animate-rise flex flex-1 flex-col items-center justify-center text-center">
-          <p className="flex items-center gap-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.22em] text-faint">
-            <span className="size-1.5 animate-pulse-dot rounded-full bg-signal" />
-            Studio digital — Indonesia
+          <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[11px] font-medium tracking-[0.06em] text-faint">
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-accent">
+              <span className="size-1.5 animate-pulse-dot rounded-full bg-signal" />
+              growtech@studio
+              <span aria-hidden="true" className="text-strong">:~$</span>
+            </span>
+            <span className="uppercase tracking-[0.16em]">studio digital — Indonesia</span>
           </p>
 
           <h1
             id="hero-title"
-            className="mt-7 max-w-[22ch] text-[clamp(38px,5.8vw,82px)] font-bold leading-[1.02] tracking-[-0.05em] text-balance"
+            className="mt-7 max-w-[27ch] text-[clamp(32px,4.5vw,66px)] font-bold leading-[1.08] tracking-[-0.02em] text-balance"
           >
             Website, aplikasi &amp; cloud{" "}
             <br className="hidden sm:block" />
