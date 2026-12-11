@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GrowTech Innovation — Jasa Pembuatan Website, Aplikasi &amp; Cloud</title>
+<meta name="description" content="GrowTech membantu bisnis tumbuh lewat website, aplikasi mobile, dan infrastruktur cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("gt-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+</head>
+<body>
+
+<!-- Sprite ikon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1-.5 8H7z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a8.5 8.5 0 0 0-7.3 12.9L3.5 20.5l4.7-1.2A8.5 8.5 0 1 0 12 3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.3 2.4 1.9 4 4.5 4.2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.2-4-2-6-2.5m12 4.5v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.8-1.4 5.8-6.2a4.8 4.8 0 0 0-1.3-3.3 4.5 4.5 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.5 4.5 0 0 0-.1 3.3A4.8 4.8 0 0 0 4 9.7c0 4.8 3 5.9 5.8 6.2A3 3 0 0 0 9 18.2V21"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+    <symbol id="i-life" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.2A6.5 6.5 0 0 1 21.5 20"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+
+  <!-- Bar pengumuman -->
+  <div class="announce">
+    <p><span class="badge">FREE</span> Konsultasi pembuatan platform digital gratis via WhatsApp.</p>
+    <a href="#kontak">Hubungi Kami <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <!-- Navigasi -->
+  <header class="nav" id="top">
+    <div class="nav-row">
+      <a class="logo" href="#top" aria-label="GrowTech">GrowTech</a>
+
+      <nav class="menu" id="menu" aria-label="Menu utama">
+        <button class="menu-btn" data-menu="product" aria-expanded="false">Product <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="menu-btn" data-menu="resources" aria-expanded="false">Resources <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <button class="menu-btn" data-menu="kontak" aria-expanded="false">Tentang &amp; Kontak <svg class="ic chev"><use href="#i-chev"/></svg></button>
+        <a class="menu-link" href="#harga">Harga</a>
+      </nav>
+
+      <div class="nav-tools">
+        <form class="search" id="searchForm" role="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" placeholder="Cari..." aria-label="Cari di halaman" autocomplete="off">
+          <kbd id="kbd">⌘K</kbd>
+        </form>
+        <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">
+          <svg class="ic sun"><use href="#i-sun"/></svg>
+          <svg class="ic moon"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn burger" id="burger" aria-label="Buka menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+
+    <!-- Mega menu: Product -->
+    <div class="mega" id="mega-product" hidden>
+      <div class="mega-cols cols-2">
+        <div>
+          <h4>Layanan</h4>
+          <a class="mi" href="#layanan"><span class="mi-ic"><svg class="ic"><use href="#i-globe"/></svg></span><span><b>Pengembangan Website</b><small>Company profile, toko online, dashboard</small></span></a>
+          <a class="mi" href="#aplikasi"><span class="mi-ic"><svg class="ic"><use href="#i-phone"/></svg></span><span><b>Aplikasi Mobile</b><small>Android dan iOS dengan API Anda</small></span></a>
+          <a class="mi" href="#layanan"><span class="mi-ic"><svg class="ic"><use href="#i-cloud"/></svg></span><span><b>Cloud &amp; Infrastruktur</b><small>Hosting, domain, backup, monitoring</small></span></a>
+          <a class="mi" href="#layanan"><span class="mi-ic"><svg class="ic"><use href="#i-chart"/></svg></span><span><b>Konsultasi Teknologi</b><small>Arsitektur, audit, dan roadmap</small></span></a>
+        </div>
+        <div>
+          <h4>Paket</h4>
+          <a class="mi" href="#harga"><span class="mi-ic"><svg class="ic"><use href="#i-file"/></svg></span><span><b>Starter</b><small>Landing page dan company profile</small></span></a>
+          <a class="mi" href="#harga"><span class="mi-ic"><svg class="ic"><use href="#i-layers"/></svg></span><span><b>Pro</b><small>Website dinamis dengan panel admin</small></span></a>
+          <a class="mi" href="#harga"><span class="mi-ic"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>Bisnis</b><small>Toko online dan aplikasi mobile</small></span></a>
+          <a class="mi" href="#harga"><span class="mi-ic"><svg class="ic"><use href="#i-server"/></svg></span><span><b>Kustom</b><small>Sistem skala besar</small></span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mega menu: Resources -->
+    <div class="mega" id="mega-resources" hidden>
+      <div class="mega-cols cols-3">
+        <div>
+          <h4>Company</h4>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-smile"/></svg></span><span><b>Tentang Kami</b><small>Dipercaya tim terbaik</small></span></a>
+          <a class="mi" href="#blog"><span class="mi-ic"><svg class="ic"><use href="#i-pen"/></svg></span><span><b>Blog &amp; Artikel</b><small>Tulisan &amp; perubahan terbaru</small></span></a>
+          <a class="mi" href="#proses"><span class="mi-ic"><svg class="ic"><use href="#i-file"/></svg></span><span><b>Proses Kerja</b><small>Empat tahap dari ide sampai rilis</small></span></a>
+          <a class="mi" href="#harga"><span class="mi-ic"><svg class="ic"><use href="#i-brief"/></svg></span><span><b>Paket &amp; Harga</b><small>Pilih sesuai tahap bisnis</small></span></a>
+        </div>
+        <div>
+          <h4>Learn</h4>
+          <a class="mi" href="#blog"><span class="mi-ic"><svg class="ic"><use href="#i-book"/></svg></span><span><b>Dokumentasi</b><small>Panduan lengkap GrowTech</small></span></a>
+          <a class="mi" href="#proses"><span class="mi-ic"><svg class="ic"><use href="#i-cap"/></svg></span><span><b>Tutorial</b><small>Belajar bertahap untuk upgrade skill</small></span></a>
+          <a class="mi" href="#faq"><span class="mi-ic"><svg class="ic"><use href="#i-life"/></svg></span><span><b>Pusat Bantuan</b><small>Temukan jawaban dengan cepat</small></span></a>
+        </div>
+        <div>
+          <h4>Connect</h4>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-chat"/></svg></span><span><b>WhatsApp</b><small>Chat langsung dengan kami</small></span></a>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-instagram"/></svg></span><span><b>Instagram</b><small>Ikuti kabar terbaru</small></span></a>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-users"/></svg></span><span><b>Tim Kami</b><small>Kenali tim di balik GrowTech</small></span></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mega menu: Tentang & Kontak -->
+    <div class="mega" id="mega-kontak" hidden>
+      <div class="mega-cols cols-2">
+        <div>
+          <h4>Tentang</h4>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-smile"/></svg></span><span><b>Tentang Kami</b><small>Website, aplikasi, dan cloud dalam satu tim</small></span></a>
+          <a class="mi" href="#faq"><span class="mi-ic"><svg class="ic"><use href="#i-life"/></svg></span><span><b>FAQ</b><small>Pertanyaan yang sering diajukan</small></span></a>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-mail"/></svg></span><span><b>halo@growtech.id</b><small>Kirim kebutuhan Anda lewat email</small></span></a>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-chat"/></svg></span><span><b>WhatsApp</b><small>Konsultasi awal tanpa biaya</small></span></a>
+          <a class="mi" href="#kontak"><span class="mi-ic"><svg class="ic"><use href="#i-pin"/></svg></span><span><b>Indonesia</b><small>Melayani klien di seluruh Indonesia</small></span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu mobile -->
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#layanan">Layanan</a>
+    <a href="#aplikasi">Aplikasi</a>
+    <a href="#proses">Proses</a>
+    <a href="#harga">Harga</a>
+    <a href="#blog">Artikel</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="chip"><i></i>Konsultasi gratis via WhatsApp</p>
+          <h1 id="hero-title">Website dan aplikasi untuk bisnis yang ingin tumbuh.</h1>
+          <p class="hero-lead">Kami membantu bisnis tumbuh lewat website, aplikasi mobile, dan infrastruktur cloud yang dirancang rapi, cepat, dan siap berkembang bersama Anda.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#kontak"><span>Konsultasi Gratis</span><svg class="ic"><use href="#i-arrow"/></svg></a>
+            <a class="btn ghost" href="#layanan">Lihat Layanan</a>
+          </div>
+          <ul class="ticks">
+            <li><svg class="ic"><use href="#i-check"/></svg>Responsif</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Cepat</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>Mudah dikelola</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="browser">
+            <div class="bar"><i></i><i></i><i></i><span>growtech.id</span></div>
+            <div class="page">
+              <div class="p-nav"><b></b><span></span><span></span><span></span></div>
+              <div class="p-hero"><u></u><u></u><s></s></div>
+              <div class="p-cards"><div></div><div></div><div></div></div>
+            </div>
+          </div>
+          <div class="mini-phone">
+            <div class="mp-top"></div>
+            <div class="mp-row"></div><div class="mp-row s"></div>
+            <div class="mp-btn"></div>
+          </div>
+          <div class="badge-float"><svg class="ic"><use href="#i-check"/></svg>Siap rilis</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strip alur proyek -->
+    <div class="strip" aria-label="Alur proyek">
+      <div><b>01</b><span>Ide</span></div>
+      <div><b>02</b><span>Desain</span></div>
+      <div><b>03</b><span>Bangun</span></div>
+      <div><b>04</b><span>Rilis</span></div>
+      <div><b>05</b><span>Tumbuh</span></div>
+    </div>
+
+    <!-- Layanan -->
+    <section class="sec services" id="layanan">
+      <div class="svc-left">
+        <p class="eyebrow">Layanan Kami</p>
+        <h2>Solusi digital lengkap untuk bisnis Anda.</h2>
+        <hr>
+        <p class="lead">GrowTech hadir sebagai mitra digital untuk bisnis Anda — dari satu halaman landing hingga sistem yang melayani ribuan pengguna, termasuk konsultasi teknologi, dikerjakan dalam satu tim.</p>
+        <div class="svc-foot">
+          <a class="link-cta" href="#kontak">Konsultasi Gratis <span class="circ"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+          <div class="socials small">
+            <a href="#kontak" aria-label="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
+            <a href="#kontak" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+            <a href="#kontak" aria-label="TikTok"><svg class="ic"><use href="#i-tiktok"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="svc-grid">
+        <article data-reveal>
+          <span class="svc-ic"><svg class="ic"><use href="#i-globe"/></svg></span>
+          <h3>Pengembangan Website</h3>
+          <p>Company profile, landing page, toko online, hingga dashboard admin. Responsif di semua layar dan disiapkan untuk SEO sejak awal.</p>
+          <span class="tg"><b>Next.js</b><b>Laravel</b><b>CMS</b></span>
+        </article>
+        <article data-reveal data-delay="1">
+          <span class="svc-ic"><svg class="ic"><use href="#i-phone"/></svg></span>
+          <h3>Aplikasi Mobile</h3>
+          <p>Aplikasi Android dan iOS dengan alur yang jelas, terhubung ke API dan database Anda, siap dipublikasikan ke toko aplikasi.</p>
+          <span class="tg"><b>Android</b><b>iOS</b><b>Flutter</b></span>
+        </article>
+        <article data-reveal data-delay="2">
+          <span class="svc-ic"><svg class="ic"><use href="#i-cloud"/></svg></span>
+          <h3>Cloud &amp; Infrastruktur</h3>
+          <p>Setup hosting, domain, SSL, backup, dan monitoring. Kami memindahkan dan mengamankan sistem Anda tanpa membuat layanan berhenti.</p>
+          <span class="tg"><b>VPS</b><b>CI/CD</b><b>Backup</b></span>
+        </article>
+        <article data-reveal data-delay="3">
+          <span class="svc-ic"><svg class="ic"><use href="#i-chart"/></svg></span>
+          <h3>Konsultasi Teknologi</h3>
+          <p>Pilih teknologi yang tepat, rapikan arsitektur, dan susun rencana pengembangan yang sesuai anggaran dan target bisnis Anda.</p>
+          <span class="tg"><b>Arsitektur</b><b>Audit teknis</b><b>Roadmap</b></span>
+        </article>
+        <a class="svc-cta" href="#harga">
+          <span>LIHAT SEMUA PAKET &amp; HARGA</span>
+          <b>Pricing <svg class="ic"><use href="#i-arrow"/></svg></b>
+        </a>
+      </div>
+    </section>
+
+    <!-- Aplikasi -->
+    <section class="sec app" id="aplikasi">
+      <div class="app-copy">
+        <p class="eyebrow">Aplikasi Mobile</p>
+        <h2>Aplikasi mobile yang simpel dan siap dipakai.</h2>
+        <p class="lead">Fokus pada pengalaman yang jelas, cepat, dan konsisten.</p>
+        <div class="cards2">
+          <div><h3>Discovery &amp; Flow</h3><p>Bentuk alur fitur dari kebutuhan bisnis.</p></div>
+          <div><h3>UI &amp; UX</h3><p>Tampilan yang rapi dan nyaman dipakai.</p></div>
+          <div><h3>Integration</h3><p>Sambungkan ke API, database, dan sistem.</p></div>
+          <div><h3>Launch Ready</h3><p>Siap dipublikasikan dan dikembangkan lebih jauh.</p></div>
+        </div>
+        <a class="btn" href="#kontak"><svg class="ic"><use href="#i-chat"/></svg><span>Konsultasi</span></a>
+      </div>
+
+      <div class="app-visual" aria-hidden="true">
+        <div class="stage">
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="screen">
+              <div class="status"><span>9:41</span><span class="sig"></span></div>
+              <div class="mark"><i></i><i></i><i></i><i></i></div>
+              <h4>Welcome<br>Back!</h4>
+              <small class="hello">Hello, we miss you..</small>
+              <label>Email</label>
+              <div class="field"><svg class="ic"><use href="#i-mail"/></svg><span>Email</span></div>
+              <label>Password</label>
+              <div class="field"><svg class="ic"><use href="#i-code"/></svg><span>Password</span></div>
+              <div class="login">LOGIN</div>
+              <div class="or"><i></i><span>or</span><i></i></div>
+              <div class="oauth"><span>Google</span><span>Facebook</span></div>
+              <p class="reg">Don't have an account? <b>Register</b></p>
+              <div class="home-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proses -->
+    <section class="sec" id="proses">
+      <div class="sec-head">
+        <p class="eyebrow">Proses Kerja</p>
+        <h2>Empat tahap dari ide sampai rilis.</h2>
+        <p class="lead">Anda melihat progres di setiap tahap, jadi tidak ada kejutan di akhir.</p>
+      </div>
+      <ol class="steps">
+        <li style="--w:25%" data-reveal><i class="bar"></i><span class="lbl">Tahap 1</span><h3>Discovery</h3><p>Kami memahami target, pengguna, dan prioritas fitur, lalu menyepakati ruang lingkup.</p></li>
+        <li style="--w:50%" data-reveal data-delay="1"><i class="bar"></i><span class="lbl">Tahap 2</span><h3>Desain</h3><p>Wireframe dan tampilan akhir Anda tinjau dan revisi sebelum kode ditulis.</p></li>
+        <li style="--w:75%" data-reveal data-delay="2"><i class="bar"></i><span class="lbl">Tahap 3</span><h3>Pengembangan</h3><p>Pengerjaan bertahap dengan demo berkala dan pengujian di setiap rilis internal.</p></li>
+        <li style="--w:100%" data-reveal data-delay="3"><i class="bar"></i><span class="lbl">Tahap 4</span><h3>Rilis &amp; Rawat</h3><p>Peluncuran, pelatihan tim Anda, lalu pemeliharaan dan peningkatan berkelanjutan.</p></li>
+      </ol>
+    </section>
+
+    <!-- Harga -->
+    <section class="sec alt" id="harga">
+      <div class="sec-head">
+        <p class="eyebrow">Paket &amp; Harga</p>
+        <h2>Pilih paket sesuai tahap bisnis Anda.</h2>
+        <p class="lead">Harga final mengikuti cakupan proyek. Angka di bawah adalah perkiraan awal.</p>
+      </div>
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3>Starter</h3><p class="for">Landing page dan company profile</p>
+          <p class="price">Rp 3,5 jt <small>mulai dari</small></p>
+          <ul><li>Hingga 5 halaman</li><li>Desain responsif</li><li>Domain dan SSL</li><li>1 kali revisi besar</li></ul>
+          <a class="btn ghost" href="#kontak">Pilih Starter</a>
+        </article>
+        <article class="plan hot" data-reveal data-delay="1">
+          <h3>Pro</h3><p class="for">Website dinamis dengan panel admin</p>
+          <p class="price">Rp 9 jt <small>mulai dari</small></p>
+          <ul><li>Panel admin dan CMS</li><li>Optimasi SEO dasar</li><li>Integrasi formulir dan WhatsApp</li><li>Pemeliharaan 3 bulan</li></ul>
+          <a class="btn" href="#kontak">Pilih Pro</a>
+        </article>
+        <article class="plan" data-reveal data-delay="2">
+          <h3>Bisnis</h3><p class="for">Toko online dan aplikasi mobile</p>
+          <p class="price">Rp 25 jt <small>mulai dari</small></p>
+          <ul><li>Pembayaran online</li><li>Aplikasi Android atau iOS</li><li>Integrasi API dan database</li><li>Dukungan prioritas</li></ul>
+          <a class="btn ghost" href="#kontak">Pilih Bisnis</a>
+        </article>
+        <article class="plan" data-reveal data-delay="3">
+          <h3>Kustom</h3><p class="for">Sistem skala besar</p>
+          <p class="price">Hubungi kami <small>&nbsp;</small></p>
+          <ul><li>Arsitektur khusus</li><li>Tim khusus proyek</li><li>Perjanjian layanan tertulis</li><li>Pemeliharaan berkelanjutan</li></ul>
+          <a class="btn ghost" href="#kontak">Minta Penawaran</a>
+        </article>
+      </div>
+      <p class="note">Harga contoh. Ubah sesuai tarif GrowTech yang sebenarnya.</p>
+    </section>
+
+    <!-- Blog -->
+    <section class="sec" id="blog">
+      <div class="blog-head">
+        <h2>Artikel dan berita</h2>
+        <a class="all" href="#blog">SEMUA ARTIKEL <svg class="ic"><use href="#i-arrow-ur"/></svg></a>
+      </div>
+      <div class="posts">
+        <a class="post" href="#blog" data-reveal>
+          <div class="thumb">
+            <span class="site">growtech.id</span>
+            <svg class="glyph" viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#fff" stroke-width="8"/><path d="M40 48l-14 12 14 12M80 48l14 12-14 12M66 42l-12 36" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <span class="tagline">Seputar web Indonesia</span>
+          </div>
+          <p class="meta">Contoh tanggal / <span>Website, Pemrograman</span></p>
+          <h3>Cara memilih teknologi yang tepat untuk website bisnis</h3>
+          <p class="ex">Bandingkan CMS, framework, dan hosting berdasarkan kebutuhan, bukan tren.</p>
+        </a>
+        <a class="post" href="#blog" data-reveal data-delay="1">
+          <div class="thumb">
+            <span class="site">growtech.id</span>
+            <svg class="glyph" viewBox="0 0 60 100" aria-hidden="true"><rect x="6" y="4" width="48" height="92" rx="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M24 14h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+            <span class="tagline">Seputar web Indonesia</span>
+          </div>
+          <p class="meta">Contoh tanggal / <span>Mobile, Rilis</span></p>
+          <h3>Daftar periksa sebelum merilis aplikasi mobile</h3>
+          <p class="ex">Dari pengujian perangkat sampai kelengkapan toko aplikasi, ini yang perlu siap.</p>
+        </a>
+        <a class="post" href="#blog" data-reveal data-delay="2">
+          <div class="thumb">
+            <span class="site">growtech.id</span>
+            <div class="cloud-tags" aria-hidden="true"><i>JS</i><i>TS</i><i>API</i><i>SQL</i><i>CDN</i><i>CI</i></div>
+            <svg class="glyph" viewBox="0 0 120 100" aria-hidden="true"><path d="M26 82a20 20 0 0 1-2-40 28 28 0 0 1 54-6 22 22 0 0 1 8 46z" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/></svg>
+            <span class="tagline">Seputar web Indonesia</span>
+          </div>
+          <p class="meta">Contoh tanggal / <span>Infrastruktur, Cloud</span></p>
+          <h3>Mengapa website yang cepat membantu penjualan</h3>
+          <p class="ex">Kecepatan memuat halaman memengaruhi pengunjung dan peringkat pencarian.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec faq-sec alt" id="faq">
+      <div class="faq-left">
+        <p class="eyebrow">FAQ</p>
+        <h2>Pertanyaan yang sering diajukan.</h2>
+        <p class="lead">Belum ketemu jawabannya? Tanya langsung lewat WhatsApp.</p>
+      </div>
+      <div class="faq" id="faq-list">
+        <div class="qa open">
+          <button class="q" aria-expanded="true">Berapa lama pengerjaan sebuah proyek? <span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+          <div class="a"><p>Tergantung cakupan. Landing page biasanya selesai dalam hitungan minggu, sedangkan sistem dengan fitur khusus membutuhkan jadwal yang kami susun bersama setelah tahap discovery.</p></div>
+        </div>
+        <div class="qa">
+          <button class="q" aria-expanded="false">Apakah saya bisa mengelola kontennya sendiri? <span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+          <div class="a"><p>Bisa. Kami menyiapkan panel admin agar Anda dapat mengubah teks, gambar, dan produk tanpa menyentuh kode.</p></div>
+        </div>
+        <div class="qa">
+          <button class="q" aria-expanded="false">Apakah ada dukungan setelah rilis? <span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+          <div class="a"><p>Ada. Kami menyediakan paket pemeliharaan untuk pembaruan, backup, pemantauan keamanan, dan perbaikan bug.</p></div>
+        </div>
+        <div class="qa">
+          <button class="q" aria-expanded="false">Apakah harga sudah termasuk domain dan hosting? <span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+          <div class="a"><p>Tergantung paket. Rincian domain, hosting, dan biaya tahunan kami tuliskan di penawaran sebelum Anda setuju.</p></div>
+        </div>
+        <div class="qa">
+          <button class="q" aria-expanded="false">Apakah website akan tampil baik di HP dan tablet? <span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+          <div class="a"><p>Ya. Semua halaman dirancang responsif dan diuji di berbagai ukuran layar.</p></div>
+        </div>
+        <div class="qa">
+          <button class="q" aria-expanded="false">Apakah desain bisa disesuaikan dengan brand saya? <span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+          <div class="a"><p>Bisa. Warna, logo, huruf, dan gaya visual mengikuti panduan brand Anda.</p></div>
+        </div>
+        <div class="qa">
+          <button class="q" aria-expanded="false">Bagaimana sistem pembayarannya? <span class="plus"><svg class="ic"><use href="#i-plus"/></svg></span></button>
+          <div class="a"><p>Pembayaran dibagi per tahap pekerjaan dan disepakati tertulis sebelum proyek dimulai.</p></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="kontak">
+    <div class="cta" data-reveal>
+      <div>
+        <h2>Siap membangun bersama GrowTech?</h2>
+        <p>Ceritakan kebutuhan Anda. Konsultasi awal gratis lewat WhatsApp atau email.</p>
+      </div>
+      <a class="btn inv" href="#kontak"><svg class="ic"><use href="#i-chat"/></svg><span>Chat WhatsApp</span></a>
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">GrowTech</a>
+        <p>Solusi digital untuk bisnis Anda — website, aplikasi, hosting, dan cloud, dikerjakan oleh tim yang berpengalaman.</p>
+        <dl class="contact">
+          <div><dt>Email</dt><dd><button id="copyMail" data-mail="halo@growtech.id" title="Klik untuk menyalin"><span id="copyLabel">halo@growtech.id</span></button></dd></div>
+          <div><dt>WhatsApp</dt><dd>+62 8xx-xxxx-xxxx</dd></div>
+          <div><dt>Alamat</dt><dd>Indonesia</dd></div>
+        </dl>
+        <div class="socials">
+          <a href="#kontak" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+          <a href="#kontak" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+          <a href="#kontak" aria-label="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
+          <a href="#kontak" aria-label="TikTok"><svg class="ic"><use href="#i-tiktok"/></svg></a>
+        </div>
+      </div>
+
+      <nav class="foot-col" aria-label="Layanan">
+        <h5>LAYANAN</h5>
+        <a href="#layanan">Pengembangan Website</a>
+        <a href="#aplikasi">Aplikasi Mobile</a>
+        <a href="#layanan">Cloud &amp; Infrastruktur</a>
+        <a href="#layanan">Konsultasi Teknologi</a>
+      </nav>
+      <nav class="foot-col" aria-label="Paket">
+        <h5>PAKET</h5>
+        <a href="#harga">Paket Starter</a>
+        <a href="#harga">Paket Pro</a>
+        <a href="#harga">Paket Bisnis</a>
+        <a href="#harga">Paket Kustom</a>
+      </nav>
+      <nav class="foot-col" aria-label="Perusahaan">
+        <h5>PERUSAHAAN</h5>
+        <a href="#kontak">Tentang Kami</a>
+        <a href="#blog">Blog &amp; Info</a>
+        <a href="#proses">Proses Kerja</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="foot-bar">
+      <span>© 2026 GrowTech Innovation. Seluruh hak cipta dilindungi.</span>
+      <div class="foot-links">
+        <a href="#kontak">Kebijakan Privasi</a>
+        <a href="#kontak">Syarat &amp; Ketentuan</a>
+        <a href="#top">Kembali ke atas ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
