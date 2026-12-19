@@ -33,7 +33,7 @@ export function Process({ showIntro = true }: { showIntro?: boolean }) {
     <section id="proses" className="section-y relative overflow-hidden">
       <div className="container-x">
         {showIntro && (
-          <div className="mb-12 grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+          <div className="mb-12 grid items-end gap-8 lg:grid-cols-[1fr_auto]" data-reveal="0" data-reveal-dir="left">
             <div className="max-w-[640px]">
               <p className="eyebrow">Proses Kerja</p>
               <h2 className="mt-4 text-[clamp(30px,3.9vw,48px)] font-extrabold leading-[1.08] tracking-[-0.04em] text-balance">
@@ -61,19 +61,19 @@ export function Process({ showIntro = true }: { showIntro?: boolean }) {
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className="reveal relative flex flex-col lg:pt-0"
-              style={{ animationDelay: `${index * 80}ms` }}
+              className="relative flex flex-col lg:pt-0"
+              data-reveal={index}
             >
               <div className="flex items-center gap-4 lg:block">
-                <span className="relative z-10 grid size-12 flex-none place-items-center rounded-2xl border border-line bg-card font-mono text-[12px] font-semibold tracking-[0.04em] shadow-[0_12px_24px_-18px_rgba(9,11,20,0.5)]">
+                <span className="relative z-10 grid size-12 flex-none place-items-center rounded-2xl border border-line bg-card font-mono text-[12px] font-semibold tracking-[0.04em]">
                   <span className="grad-text">0{index + 1}</span>
                 </span>
-                <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-faint lg:hidden">
+                <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-faint lg:hidden">
                   {step.label}
                 </span>
               </div>
 
-              <p className="mt-5 hidden font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-faint lg:block">
+              <p className="mt-5 hidden font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-faint lg:block">
                 {step.label}
               </p>
               <h3 className="mt-2 text-[21px] font-bold tracking-[-0.03em]">{step.title}</h3>
@@ -84,8 +84,8 @@ export function Process({ showIntro = true }: { showIntro?: boolean }) {
               <div className="mt-auto pt-6">
                 <div className="h-1 overflow-hidden rounded-full bg-line">
                   <span
-                    className="block h-full rounded-full bg-[linear-gradient(90deg,var(--fg),var(--muted))]"
-                    style={{ width: step.width }}
+                    className="process-bar block h-full rounded-full bg-[linear-gradient(90deg,var(--fg),var(--muted))]"
+                    style={{ width: step.width, transitionDelay: `${index * 90 + 240}ms` }}
                   />
                 </div>
               </div>

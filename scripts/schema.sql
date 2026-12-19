@@ -50,5 +50,32 @@ create table if not exists leads (
   created_at timestamptz not null default now()
 );
 
+create table if not exists admin_credentials (
+  id smallint primary key default 1 check (id = 1),
+  email text not null,
+  password_hash text not null,
+  session_version int not null default 1,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists admin_password_reset_tokens (
+  id serial primary key,
+  token_hash text unique not null,
+  expires_at timestamptz not null,
+  used_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
 create index if not exists leads_created_at_idx on leads (created_at desc);
 create index if not exists posts_published_at_idx on posts (published_at desc);
+create index if not exists admin_password_reset_tokens_expires_idx
+  on admin_password_reset_tokens (expires_at);
+
+-- Kolom tambahan untuk panel admin (idempotent, aman untuk database lama).
+alter table services add column if not exists category text not null default 'Build';
+alter table services add column if not exists updated_at timestamptz not null default now();
+alter table plans add column if not exists updated_at timestamptz not null default now();
+alter table posts add column if not exists updated_at timestamptz not null default now();
+alter table faqs add column if not exists updated_at timestamptz not null default now();
+alter table leads add column if not exists status text not null default 'baru';
+alter table leads add column if not exists updated_at timestamptz not null default now();

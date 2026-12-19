@@ -22,17 +22,16 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden border-b border-line">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 hero-glow opacity-80" />
         <div className="absolute inset-0 grid-bg mask-fade opacity-50" />
       </div>
 
       <div className="container-x pb-14 pt-10 md:pb-20 md:pt-14">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-faint">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[0.08em] text-faint">
           {crumbs.map((crumb, index) => (
             <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-2">
-              {index > 0 && <span className="text-line">/</span>}
+              {index > 0 && <span className="text-faint">/</span>}
               {crumb.href ? (
-                <Link href={crumb.href} className="transition-colors hover:text-ink">
+                <Link href={crumb.href} className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
                   {crumb.label}
                 </Link>
               ) : (
@@ -54,7 +53,7 @@ export function PageHero({
           {actions && <div className="mt-8 flex flex-wrap items-center gap-3">{actions}</div>}
 
           {meta && meta.length > 0 && (
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 font-mono text-[10.5px] uppercase tracking-[0.06em] text-muted">
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
               {meta.map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <span className="grid size-4 place-items-center rounded-full bg-accent-soft text-accent">

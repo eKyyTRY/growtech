@@ -14,14 +14,20 @@
     "db:stop": "node scripts/db.mjs stop",
     "db:status": "node scripts/db.mjs status",
     "db:reset": "node scripts/db.mjs reset",
+    "db:migrate": "node scripts/db.mjs migrate",
     "db:seed": "node scripts/db.mjs seed",
-    "db:leads": "node scripts/db.mjs leads"
+    "db:leads": "node scripts/db.mjs leads",
+    "video:studio": "remotion studio remotion/index.ts",
+    "video:render": "node scripts/render-video.mjs"
   },
   "dependencies": {
+    "@remotion/cli": "^4.0.549",
+    "@remotion/player": "^4.0.549",
     "next": "^16.5.1",
     "pg": "^8.23.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

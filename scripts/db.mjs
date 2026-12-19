@@ -11,6 +11,7 @@
  *   node scripts/db.mjs stop    -> matikan server
  *   node scripts/db.mjs status  -> cek status
  *   node scripts/db.mjs reset   -> hapus data lalu setup ulang
+ *   node scripts/db.mjs migrate -> terapkan skema idempotent tanpa seed
  *   node scripts/db.mjs seed    -> isi ulang data contoh
  *   node scripts/db.mjs leads   -> tampilkan pesan dari form kontak
  */
@@ -103,7 +104,7 @@ function ensureCluster() {
 }
 
 function start() {
-  // Di Vercel tidak ada proses lokal yang persisten — gunakan Postgres terkelola
+  // Di Vercel tidak ada proses lokal yang persisten, gunakan Postgres terkelola
   // lewat DATABASE_URL (Neon, Supabase, Vercel Postgres, dan sejenisnya).
   if (process.env.VERCEL) {
     console.log("→ Vercel terdeteksi: lewati PostgreSQL lokal.");
@@ -199,6 +200,13 @@ async function seed() {
   run(process.execPath, [path.join(root, "scripts", "seed.mjs")]);
 }
 
+async function migrate() {
+  start();
+  await waitUntilReady();
+  await ensureDatabase();
+  await applySchema();
+}
+
 async function leads() {
   const client = await connect(DB_NAME);
   const { rows } = await client.query(
@@ -229,6 +237,7 @@ const commands = {
   stop,
   reset,
   seed,
+  migrate,
   leads,
   status: async () => {
     console.log(isRunning() ? `✓ berjalan di port ${PORT}` : "✗ tidak berjalan");

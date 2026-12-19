@@ -119,12 +119,98 @@ const paths: Record<string, ReactNode> = {
       <path d="M3 13l9 5 9-5" />
     </>
   ),
+  film: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" />
+    </>
+  ),
+  play: <path d="M8 5v14l11-7-11-7z" />,
+  pause: (
+    <>
+      <rect x="7" y="5" width="3.5" height="14" rx="1" />
+      <rect x="13.5" y="5" width="3.5" height="14" rx="1" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="4.5" y="10" width="15" height="10.5" rx="2.5" />
+      <path d="M8 10V7.5a4 4 0 0 1 8 0V10" />
+    </>
+  ),
   code: <path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   x: <path d="M6 6l12 12M18 6L6 18" />,
   plus: <path d="M12 5v14M5 12h14" />,
   chev: <path d="M6 9l6 6 6-6" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  wrench: (
+    <path d="M14.7 6.3a3.5 3.5 0 0 1-4.8 4.8L4 17l3 3 5.9-5.9a3.5 3.5 0 0 1 4.8-4.8l-2 2-2.5-2.5 2-2z" />
+  ),
+  trend: (
+    <>
+      <path d="M3 17l6-6 4 4 8-8" />
+      <path d="M15 7h6v6" />
+    </>
+  ),
+  card: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+      <path d="M2.5 9.5h19M6 15h3" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.6-1.3-.4-.3-.6-.8-.6-1.3 0-1.1.9-2 2-2h2.2A4 4 0 0 0 21 12.5C21 7.2 16.9 3 12 3z" />
+      <circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none" />
+      <circle cx="16.5" cy="10.5" r="1.2" fill="currentColor" stroke="none" />
+    </>
+  ),
+  camera: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2.5" />
+      <path d="M8 7l1.5-2.5h5L16 7" />
+      <circle cx="12" cy="13.5" r="3.5" />
+    </>
+  ),
+  zap: <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />,
+  dashboard: (
+    <>
+      <rect x="3" y="3" width="8" height="8" rx="1.5" />
+      <rect x="13" y="3" width="8" height="5" rx="1.5" />
+      <rect x="13" y="11" width="8" height="10" rx="1.5" />
+      <rect x="3" y="14" width="8" height="7" rx="1.5" />
+    </>
+  ),
+  bot: (
+    <>
+      <rect x="4" y="8" width="16" height="11" rx="3" />
+      <path d="M12 8V4.5M8 4.5h8" />
+      <circle cx="9" cy="13.5" r="1" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="13.5" r="1" fill="currentColor" stroke="none" />
+      <path d="M9.5 16.5h5" />
+    </>
+  ),
+  shield: (
+    <>
+      <path d="M12 3l8 3v5.5c0 4.5-3.2 8.3-8 9.5-4.8-1.2-8-5-8-9.5V6l8-3z" />
+      <path d="M8.5 12l2.5 2.5L16 9.5" />
+    </>
+  ),
+  rocket: (
+    <>
+      <path d="M12 2c3 2 4.5 5.5 4.5 9v4l-2.5 2h-4L7.5 15v-4c0-3.5 1.5-7 4.5-9z" />
+      <path d="M7.5 15L4 17v3l3.5-2M16.5 15L20 17v3l-3.5-2" />
+      <circle cx="12" cy="9" r="1.5" />
+    </>
+  ),
+  refresh: (
+    <>
+      <path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8" />
+      <path d="M21 4v4h-4M3 20v-4h4" />
+    </>
+  ),
 };
 
 const strokes: Record<string, number> = {

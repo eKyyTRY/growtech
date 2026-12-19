@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import { PageHero } from "./PageHero";
 
 type Section = { heading: string; paragraphs: string[] };
@@ -45,8 +46,8 @@ export function LegalDoc({
 
           <p className="mt-10 rounded-2xl border border-line bg-soft px-5 py-4 text-[13.5px] leading-[1.7] text-muted">
             Pertanyaan tentang dokumen ini? Hubungi kami di{" "}
-            <a href="mailto:halo@growtech.id" className="font-semibold text-ink underline underline-offset-4">
-              halo@growtech.id
+            <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
+              {SITE.email}
             </a>
             .
           </p>

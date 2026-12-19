@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { SITE } from "@/lib/site";
 
 export function CopyEmail() {
-  const email = "halo@growtech.id";
+  const email = SITE.email;
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -21,7 +22,8 @@ export function CopyEmail() {
       type="button"
       onClick={copy}
       title="Klik untuk menyalin"
-      className="border-b border-dashed border-faint text-left hover:opacity-65"
+      className="inline-flex min-h-11 items-center border-b border-dashed border-faint text-left hover:opacity-65"
+      aria-live="polite"
     >
       {copied ? "Tersalin ✓" : email}
     </button>

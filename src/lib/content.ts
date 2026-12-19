@@ -3,7 +3,7 @@ import type { Faq, Plan, Post, Service } from "@/lib/types";
 
 export async function getServices(): Promise<Service[]> {
   return query<Service>(
-    "select id, icon, title, description, tags from services order by sort_order, id"
+    "select id, icon, title, description, tags, category from services order by sort_order, id"
   );
 }
 

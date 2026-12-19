@@ -20,12 +20,14 @@ function loadEnv(file) {
 loadEnv(path.join(root, ".env.local"));
 
 const services = [
+  // ── Build ──
   {
     icon: "globe",
     title: "Pengembangan Website",
     description:
       "Company profile, landing page, toko online, hingga dashboard admin. Responsif di semua layar dan disiapkan untuk SEO sejak awal.",
     tags: ["Next.js", "Laravel", "CMS"],
+    category: "Build",
   },
   {
     icon: "phone",
@@ -33,20 +35,113 @@ const services = [
     description:
       "Aplikasi Android dan iOS dengan alur yang jelas, terhubung ke API dan database Anda, siap dipublikasikan ke toko aplikasi.",
     tags: ["Android", "iOS", "Flutter"],
+    category: "Build",
   },
+  {
+    icon: "film",
+    title: "Video Company Profile",
+    description:
+      "Video profil perusahaan dengan naskah, storyboard, produksi, dan motion graphics. Cocok untuk pitch, pameran, dan kanal sosial.",
+    tags: ["Video", "Company Profile", "Motion"],
+    category: "Build",
+  },
+  {
+    icon: "rocket",
+    title: "Landing Page Sprint",
+    description:
+      "Satu halaman fokus konversi yang siap dalam 5–7 hari. Riset kata kunci, copy persuasif, dan desain yang mengonversi pengunjung jadi prospek.",
+    tags: ["Landing Page", "Copywriting", "CRO"],
+    category: "Build",
+  },
+  {
+    icon: "dashboard",
+    title: "Dashboard Internal",
+    description:
+      "Laporan penjualan, stok, dan KPI tim dalam satu layar. Visualisasi data real-time yang membantu keputusan lebih cepat dan akurat.",
+    tags: ["Dashboard", "Reporting", "Visualisasi"],
+    category: "Build",
+  },
+  {
+    icon: "zap",
+    title: "MVP Aplikasi",
+    description:
+      "Bangun produk minimum yang bisa divalidasi dalam 4–6 minggu. Satu alur inti yang berfungsi penuh, siap diuji ke pasar.",
+    tags: ["MVP", "Validasi", "Startup"],
+    category: "Build",
+  },
+  // ── Grow ──
+  {
+    icon: "trend",
+    title: "SEO & Content",
+    description:
+      "Riset kata kunci, optimasi teknis, dan produksi artikel yang membuat situs Anda muncul di halaman pertama pencarian.",
+    tags: ["SEO", "Konten", "Analitik"],
+    category: "Grow",
+  },
+  {
+    icon: "card",
+    title: "Integrasi Pembayaran & WhatsApp",
+    description:
+      "Pasang gateway pembayaran, otomatisasi WhatsApp, dan sinkronisasi pesanan. Sistem yang menghemat waktu tim Anda setiap hari.",
+    tags: ["Payment Gateway", "WhatsApp API", "Otomasi"],
+    category: "Grow",
+  },
+  {
+    icon: "palette",
+    title: "UI/UX Audit",
+    description:
+      "Evaluasi menyeluruh antarmuka produk Anda dengan rekomendasi prioritas. Bisa dikonversi jadi kredit proyek pengembangan.",
+    tags: ["Audit", "UX Research", "Desain"],
+    category: "Grow",
+  },
+  {
+    icon: "bot",
+    title: "Otomasi & AI",
+    description:
+      "Chatbot WhatsApp, ringkasan dokumen otomatis, dan alur kerja internal yang ditenagai AI. Kurangi pekerjaan repetitif tim Anda.",
+    tags: ["AI", "Chatbot", "Otomasi"],
+    category: "Grow",
+  },
+  {
+    icon: "chart",
+    title: "Data & Analytics",
+    description:
+      "Dashboard KPI, pelacakan konversi, dan laporan bulanan yang membaca perilaku pengguna. Data yang mendorong keputusan tepat.",
+    tags: ["Analytics", "KPI", "Laporan"],
+    category: "Grow",
+  },
+  // ── Run ──
   {
     icon: "cloud",
     title: "Cloud & Infrastruktur",
     description:
       "Setup hosting, domain, SSL, backup, dan monitoring. Kami memindahkan dan mengamankan sistem Anda tanpa membuat layanan berhenti.",
     tags: ["VPS", "CI/CD", "Backup"],
+    category: "Run",
   },
   {
-    icon: "chart",
+    icon: "wrench",
+    title: "Pemeliharaan & Monitoring",
+    description:
+      "Paket bulanan untuk update, backup berkala, cek keamanan, dan laporan kesehatan sistem. Tenang setelah rilis, tanpa kejutan.",
+    tags: ["Maintenance", "Monitoring", "Support"],
+    category: "Run",
+  },
+  {
+    icon: "shield",
+    title: "Keamanan & Kepatuhan",
+    description:
+      "Audit akses, hardening server, dan kebijakan perlindungan data. Pastikan sistem Anda memenuhi standar keamanan dan regulasi.",
+    tags: ["Security", "Hardening", "Compliance"],
+    category: "Run",
+  },
+  {
+    icon: "refresh",
     title: "Konsultasi Teknologi",
     description:
       "Pilih teknologi yang tepat, rapikan arsitektur, dan susun rencana pengembangan yang sesuai anggaran dan target bisnis Anda.",
-    tags: ["Arsitektur", "Audit teknis", "Roadmap"],
+    tags: ["Arsitektur", "Audit Teknis", "Roadmap"],
+    category: "Run",
   },
 ];
 
@@ -219,8 +314,8 @@ try {
 
   for (const [index, item] of services.entries()) {
     await client.query(
-      "insert into services (icon, title, description, tags, sort_order) values ($1,$2,$3,$4,$5)",
-      [item.icon, item.title, item.description, item.tags, index]
+      "insert into services (icon, title, description, tags, category, sort_order) values ($1,$2,$3,$4,$5,$6)",
+      [item.icon, item.title, item.description, item.tags, item.category, index]
     );
   }
 

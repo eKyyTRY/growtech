@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
     "127.0.0.1",
     "localhost",
     "citadel-giddily-giver.ngrok-free.dev",
+    "frivolous-celery-dissuade.ngrok-free.dev",
   ],
   devIndicators: false,
   agentRules: false,

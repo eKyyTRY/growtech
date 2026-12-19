@@ -54,6 +54,9 @@ npm run dev
 **Teknis**
 - Server Components + streaming
 - Konten dari PostgreSQL, bukan hardcode
+- Panel admin untuk CRUD artikel, layanan, paket, FAQ, dan pesan masuk
+- Autentikasi cookie bertanda tangan + rate limit login
+- Video company profile berbasis Remotion + player di halaman `/video`
 - API route kontak dengan validasi sisi server
 - Type-safe query layer (`src/lib/content.ts`)
 - Desain token-based (CSS variables + Tailwind v4)
@@ -93,7 +96,9 @@ npm run dev
 | `/blog/[slug]` | Detail artikel |
 | `/faq` | Pertanyaan yang sering diajukan |
 | `/kontak` | Form kontak + kanal WhatsApp/email |
+| `/video` | Layanan video company profile + player animasi Remotion |
 | `/kebijakan-privasi`, `/syarat-ketentuan` | Dokumen legal |
+| `/admin` | Panel admin: ringkasan, artikel, layanan, paket, FAQ, pesan masuk |
 
 ---
 
@@ -128,6 +133,8 @@ npm run dev
 | `npm run db:reset` | Hapus data lalu setup ulang |
 | `npm run db:seed` | Isi ulang data contoh |
 | `npm run db:leads` | Tampilkan pesan dari form kontak |
+| `npm run video:studio` | Buka Remotion Studio untuk mengedit video |
+| `npm run video:render` | Render video company profile ke `out/company-profile.mp4` |
 
 ---
 
@@ -139,6 +146,10 @@ Salin `.env.local` (sudah disertakan untuk pengembangan lokal):
 DATABASE_URL=postgresql://postgres@127.0.0.1:5433/growtech
 PGPORT=5433
 PGDATA=.pgdata
+
+# Panel admin
+ADMIN_PASSWORD=ganti-password-ini
+AUTH_SECRET=string-acak-panjang
 ```
 
 | Variabel | Default | Keterangan |
@@ -146,8 +157,48 @@ PGDATA=.pgdata
 | `DATABASE_URL` | `postgresql://postgres@127.0.0.1:5433/growtech` | Koneksi pool aplikasi |
 | `PGPORT` | `5433` | Port PostgreSQL lokal |
 | `PGDATA` | `.pgdata` | Lokasi data cluster |
+| `ADMIN_PASSWORD` | `growtech` | Password login panel admin — **wajib diganti di produksi** |
+| `AUTH_SECRET` | diturunkan dari password | Kunci tanda tangan cookie sesi (opsional, disarankan diisi) |
 
 Nomor WhatsApp dan email bisnis diatur di `src/lib/site.ts`.
+
+---
+
+## Panel Admin
+
+Buka `/admin` lalu masuk dengan `ADMIN_PASSWORD`:
+
+| Rute | Fungsi |
+| --- | --- |
+| `/admin` | Ringkasan jumlah konten dan pesan terbaru |
+| `/admin/posts` | Buat, edit, hapus artikel blog |
+| `/admin/services` | Kelola layanan di beranda dan `/layanan` |
+| `/admin/plans` | Kelola paket harga di beranda dan `/harga` |
+| `/admin/faqs` | Kelola pertanyaan umum |
+| `/admin/leads` | Baca pesan masuk, ubah status, hapus |
+
+Sesi disimpan pada cookie `httpOnly` bertanda tangan HMAC selama 7 hari. Login dibatasi 5 percobaan per menit per alamat IP. Semua perubahan memakai Server Actions dan memvalidasi input di server, lalu memanggil `revalidatePath` agar halaman publik ikut diperbarui.
+
+> Panel admin tidak diindeks mesin pencari (`robots: noindex`) dan seluruh halaman `/admin` dialihkan ke `/admin/login` bila sesi tidak valid.
+
+---
+
+## Video Company Profile (Remotion)
+
+Animasi company profile dibuat dengan [Remotion](https://remotion.dev) di folder `remotion/`.
+
+- **Preview interaktif:** halaman `/video` memakai `@remotion/player`, jadi video bisa diputar tanpa render.
+- **Studio:** `npm run video:studio` membuka timeline visual untuk mengedit teks, warna, dan timing.
+- **Render MP4:** `npm run video:render` menghasilkan `out/company-profile.mp4` (1920×1080, 30 fps, 24 detik).
+
+Komposisi `CompanyProfile` terdiri dari lima adegan: intro logo, statement, kartu layanan, statistik, dan CTA. Palet mengikuti token hijau situs (`#063B00`); ubah konstanta `COLORS` di `remotion/CompanyProfile.tsx` bila warna berubah.
+
+> Render pertama mengunduh Chrome Headless Shell secara otomatis oleh Remotion dan membutuhkan koneksi internet. Jika unduhan diblokir, gunakan Chrome lokal:
+>
+> ```bash
+> npx remotion render remotion/index.ts CompanyProfile out/company-profile.mp4 \
+>   --browser-executable=/usr/bin/google-chrome
+> ```
 
 ---
 
@@ -161,17 +212,23 @@ growtech/
 │  └─ seed.mjs        # Data contoh
 ├─ src/
 │  ├─ app/
+│  │  ├─ (site)/      # Halaman publik + shell header/footer
+│  │  ├─ admin/       # Panel admin (login, dashboard, CRUD)
 │  │  ├─ api/contact/ # Endpoint form kontak (POST)
-│  │  ├─ blog/        # Daftar + detail artikel
-│  │  ├─ ...          # Halaman lain (App Router)
-│  │  ├─ layout.tsx   # Shell, metadata, tema, pencarian
+│  │  ├─ layout.tsx   # Shell global: html, metadata, tema
 │  │  └─ globals.css  # Token warna, utilitas, animasi
 │  ├─ components/     # Header, hero, pricing, form, dsb.
 │  └─ lib/
+│     ├─ admin.ts     # Query + validasi CRUD panel admin
+│     ├─ auth.ts      # Sesi cookie, password, rate limit
 │     ├─ content.ts   # Query konten (services, plans, posts, faqs)
 │     ├─ db.ts        # Pool koneksi + helper query
 │     ├─ site.ts      # Identitas & kontak bisnis
 │     └─ types.ts     # Tipe bersama
+├─ remotion/          # Komposisi video company profile
+│  ├─ CompanyProfile.tsx
+│  ├─ Root.tsx
+│  └─ index.ts
 └─ legacy/            # Versi statis lama (arsip)
 ```
 
@@ -186,10 +243,10 @@ services  ─ layanan (icon, judul, deskripsi, tag)
 plans     ─ paket harga (fitur, highlight, label CTA)
 posts     ─ artikel blog (slug, isi, kategori, tanggal)
 faqs      ─ pertanyaan umum
-leads     ─ pesan masuk dari form kontak
+leads     ─ pesan masuk dari form kontak (status: baru/diproses/selesai)
 ```
 
-Menambah artikel cukup dengan satu `insert` ke tabel `posts` — halaman blog dan command palette pencarian langsung ikut menyesuaikan tanpa mengubah kode.
+Semua tabel konten memiliki `updated_at` yang diperbarui otomatis saat diedit lewat panel admin. Menambah artikel bisa lewat `/admin/posts` atau satu `insert` ke tabel `posts` — halaman blog dan command palette pencarian langsung ikut menyesuaikan tanpa mengubah kode.
 
 ### Alur form kontak
 
@@ -212,7 +269,7 @@ npm run db:leads
 Proyek mendeteksi lingkungan Vercel dan **melewati PostgreSQL lokal**, sehingga cukup menyediakan database terkelola.
 
 1. Buat database di Neon / Supabase / Vercel Postgres.
-2. Set `DATABASE_URL` di environment Vercel.
+2. Set `DATABASE_URL`, `ADMIN_PASSWORD`, dan `AUTH_SECRET` di environment Vercel.
 3. Jalankan `scripts/schema.sql` sekali ke database tersebut (opsional: `scripts/seed.mjs`).
 4. Deploy — `next build` berjalan otomatis.
 
