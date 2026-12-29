@@ -17,14 +17,22 @@ export function Thumb({ cover }: { cover: string }) {
         alt=""
         fill
         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-        className="object-cover transition-transform duration-700 group-hover/thumb:scale-[1.04]"
+        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/thumb:scale-[1.06]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(4,19,10,0.62)_0%,rgba(4,19,10,0.12)_46%,rgba(4,19,10,0.78)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.62)_0%,rgba(0,0,0,0.12)_46%,rgba(0,0,0,0.78)_100%)] transition-opacity duration-500 group-hover/thumb:opacity-85"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_0%,transparent_45%,rgba(0,0,0,0.35)_100%)] opacity-0 transition-opacity duration-500 group-hover/thumb:opacity-100"
+      />
+      <span
+        aria-hidden="true"
+        className="thumb-glow pointer-events-none absolute inset-0 opacity-80 transition-opacity duration-500 group-hover/thumb:opacity-100"
       />
 
-      <span className="absolute left-4 top-3.5 z-10 text-[12px] font-semibold tracking-[0.06em] text-white/85">
+      <span className="absolute left-4 top-3.5 z-10 text-[12px] font-semibold text-white/85">
         growtech.id
       </span>
 

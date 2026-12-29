@@ -23,7 +23,7 @@ async function RelatedPosts({ slug }: { slug: string }) {
   if (related.length === 0) return null;
   return (
     <section className="mx-auto mt-16 max-w-[780px] border-t border-line pt-10">
-      <h2 className="mb-6 text-[12px] font-bold uppercase tracking-[0.16em] text-faint">
+      <h2 className="mb-6 text-[15px] font-bold text-ink">
         Artikel lainnya
       </h2>
       <div className="grid gap-6 sm:grid-cols-3">
@@ -60,8 +60,8 @@ export default async function PostPage({ params }: PageProps) {
         </Link>
 
         <article className="mx-auto mt-8 max-w-[780px]">
-          <div className="flex flex-wrap items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.06em]">
-            <span className="rounded-full border border-line bg-soft px-2.5 py-1 font-semibold text-accent">
+          <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
+            <span className="font-semibold text-accent">
               {post.category}
             </span>
             <span className="text-faint">{formatDate(post.published_at)}</span>
@@ -84,14 +84,14 @@ export default async function PostPage({ params }: PageProps) {
             ))}
           </div>
 
-          <div className="relative mt-12 overflow-hidden rounded-3xl bg-[linear-gradient(130deg,#111111,#262626_60%,#0a0a0a)] p-7 text-white md:p-9">
-            <h2 className="relative text-[21px] font-bold tracking-[-0.03em]">
+          <div className="mt-12 rounded-2xl border border-line bg-soft p-7 md:p-9">
+            <h2 className="text-[21px] font-bold tracking-[-0.025em]">
               Butuh bantuan untuk proyek Anda?
             </h2>
-            <p className="relative mt-2 max-w-[52ch] text-[14px] leading-relaxed text-white/75">
+            <p className="mt-2 max-w-[52ch] text-[14.5px] leading-relaxed text-muted">
               Ceritakan kebutuhan Anda. Konsultasi awal gratis lewat WhatsApp atau email.
             </p>
-            <Link href="/kontak" className="btn relative mt-5">
+            <Link href="/kontak" className="btn mt-5">
               <Icon name="chat" size={17} />
               Diskusikan kebutuhan proyek
             </Link>

@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { BrandLogo } from "./BrandLogo";
-import { SITE } from "@/lib/site";
-import type { SearchItem } from "@/lib/types";
+import { SITE, whatsappLink } from "@/lib/site";
 
 type MegaItem = {
   icon: string;
@@ -24,19 +23,19 @@ const megaMenus: Record<MegaKey, MegaColumn[]> = {
     {
       heading: "Kapabilitas",
       items: [
-        { icon: "globe", label: "Pengembangan Website", description: "Company profile, toko online, dashboard", href: "/layanan" },
-        { icon: "phone", label: "Aplikasi Mobile", description: "Android dan iOS dengan API Anda", href: "/aplikasi" },
-        { icon: "cloud", label: "Cloud & Infrastruktur", description: "Hosting, domain, backup, monitoring", href: "/layanan" },
-        { icon: "chart", label: "Konsultasi Teknologi", description: "Arsitektur, audit, dan roadmap", href: "/layanan" },
-        { icon: "film", label: "Video Company Profile", description: "Naskah, produksi, dan motion graphics", href: "/video" },
+        { icon: "globe", label: "Pengembangan Website", description: "Company profile, toko online, dashboard", href: "/layanan/pengembangan-website" },
+        { icon: "phone", label: "Aplikasi Mobile", description: "Android dan iOS dengan API Anda", href: "/layanan/aplikasi-mobile" },
+        { icon: "cloud", label: "Cloud & Infrastruktur", description: "Hosting, domain, backup, monitoring", href: "/layanan/cloud-infrastruktur" },
+        { icon: "chart", label: "Konsultasi Teknologi", description: "Arsitektur, audit, dan roadmap", href: "/layanan/konsultasi-teknologi" },
+        { icon: "film", label: "Video Company Profile", description: "Naskah, produksi, dan motion graphics", href: "/layanan/video-company-profile" },
       ],
     },
     {
       heading: "Cara Kerja",
       items: [
-        { icon: "layers", label: "Proses Kerja", description: "Empat tahap dari ide sampai rilis", href: "/proses" },
+        { icon: "layers", label: "Proses Kerja", description: "Empat tahap dari diskusi sampai rilis", href: "/proses" },
         { icon: "brief", label: "Paket & Harga", description: "Pilih sesuai tahap bisnis Anda", href: "/harga" },
-        { icon: "life", label: "Pertanyaan Umum", description: "Jawaban cepat sebelum mulai", href: "/faq" },
+        { icon: "life", label: "Pertanyaan Umum", description: "Jawaban untuk pertanyaan umum", href: "/faq" },
         { icon: "users", label: "Tentang Kami", description: "Tim di balik GrowTech", href: "/tentang" },
       ],
     },
@@ -46,6 +45,7 @@ const megaMenus: Record<MegaKey, MegaColumn[]> = {
       heading: "Perusahaan",
       items: [
         { icon: "smile", label: "Tentang Kami", description: "Website, aplikasi, dan cloud dalam satu tim", href: "/tentang" },
+        { icon: "users", label: "Testimoni & Klien", description: "Cerita klien dan bisnis yang sudah bekerja sama", href: "/testimoni" },
         { icon: "pen", label: "Blog & Artikel", description: "Catatan dari proyek yang kami kerjakan", href: "/blog" },
         { icon: "chat", label: "Kontak", description: "Konsultasi awal tanpa biaya", href: "/kontak" },
       ],
@@ -61,46 +61,62 @@ const megaMenus: Record<MegaKey, MegaColumn[]> = {
   ],
 };
 
-const mobileLinks = [
-  ["Layanan", "/layanan"],
-  ["Aplikasi", "/aplikasi"],
-  ["Video", "/video"],
-  ["Proses", "/proses"],
-  ["Harga", "/harga"],
-  ["Artikel", "/blog"],
-  ["Tentang", "/tentang"],
-  ["FAQ", "/faq"],
-  ["Kontak", "/kontak"],
-] as const;
+const mobileSections = [
+  {
+    title: "Layanan",
+    icon: "layers" as const,
+    links: megaMenus.layanan[0].items.map(({ label, href }) => ({ label, href })),
+  },
+  {
+    title: "Jelajahi",
+    icon: "brief" as const,
+    links: [
+      { label: "Paket & Harga", href: "/harga" },
+      { label: "Proses Kerja", href: "/proses" },
+      { label: "Blog & Artikel", href: "/blog" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+  {
+    title: "Perusahaan",
+    icon: "users" as const,
+    links: [
+      { label: "Tentang Kami", href: "/tentang" },
+      { label: "Testimoni & Klien", href: "/testimoni" },
+      { label: "Kontak", href: "/kontak" },
+    ],
+  },
+  {
+    title: "Bantuan",
+    icon: "life" as const,
+    links: [
+      { label: "Kebijakan Privasi", href: "/kebijakan-privasi" },
+      { label: "Syarat & Ketentuan", href: "/syarat-ketentuan" },
+    ],
+  },
+];
 
-export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
+export function SiteHeader() {
   const [openMega, setOpenMega] = useState<MegaKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [term, setTerm] = useState("");
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const router = useRouter();
   const pathname = usePathname();
 
   const closeAll = useCallback(() => {
     setOpenMega(null);
     setMobileOpen(false);
+    setMobileSection(null);
   }, []);
 
   useEffect(() => {
     closeAll();
-    setSearchOpen(false);
   }, [pathname, closeAll]);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setSearchOpen(true);
-      }
       if (event.key === "Escape") {
-        setSearchOpen(false);
         setOpenMega(null);
         setMobileOpen(false);
       }
@@ -124,11 +140,17 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen || searchOpen ? "hidden" : "";
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.documentElement.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     };
-  }, [mobileOpen, searchOpen]);
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!mobileOpen) setMobileSection(null);
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -166,21 +188,6 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
     }
   }
 
-  const filtered = useMemo(() => {
-    const needle = term.trim().toLowerCase();
-    if (!needle) return searchItems;
-    return searchItems.filter((item) =>
-      `${item.label} ${item.description} ${item.group}`.toLowerCase().includes(needle)
-    );
-  }, [term, searchItems]);
-
-  function go(href: string) {
-    setSearchOpen(false);
-    setTerm("");
-    closeAll();
-    router.push(href);
-  }
-
   const isActive = (href: string) =>
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
@@ -191,20 +198,18 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
 
   return (
     <div data-nav-root className="sticky top-0 z-50">
-      <div className="h-[3px] bg-[linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3))]" />
-
-      <div className="relative overflow-hidden bg-[#0a0a0a] text-[#f5f5f5]">
-        <div className="container-x flex min-h-11 items-center justify-between gap-4 font-mono text-[12px] tracking-[0.02em]">
+      <div className="relative hidden overflow-hidden bg-[#121212] text-[#f5f5f5] sm:block">
+        <div className="container-x flex min-h-11 items-center justify-between gap-4 text-[12.5px]">
           <p className="flex min-w-0 items-center gap-2.5">
             <span className="truncate opacity-80">
-              Konsultasi awal tanpa komitmen.
+              Konsultasi awal gratis, tanpa komitmen.
             </span>
           </p>
           <Link
             href="/kontak"
-            className="group hidden min-h-11 flex-none items-center gap-1.5 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-white/80 hover:text-white sm:inline-flex"
+            className="group hidden min-h-11 flex-none items-center gap-1.5 text-[13px] font-semibold text-white/90 hover:text-white sm:inline-flex"
           >
-            Jadwalkan konsultasi
+            Konsultasi gratis
             <Icon name="arrow" size={13} className="transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
@@ -232,7 +237,7 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
               onClick={() => toggleMega("layanan")}
               onMouseEnter={() => hoverMega("layanan")}
               aria-expanded={openMega === "layanan"}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 font-mono text-[12px] font-medium tracking-[0.01em] transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${
                 openMega === "layanan" || layananActive
                   ? "bg-soft text-ink"
                   : "text-muted hover:bg-soft hover:text-ink"
@@ -249,7 +254,7 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
             <Link
               href="/harga"
               onMouseEnter={scheduleClose}
-              className={`inline-flex min-h-11 items-center rounded-xl px-3.5 font-mono text-[12px] font-medium tracking-[0.01em] transition-colors ${
+              className={`inline-flex min-h-11 items-center rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${
                 isActive("/harga") ? "bg-soft text-ink" : "text-muted hover:bg-soft hover:text-ink"
               }`}
             >
@@ -259,7 +264,7 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
             <Link
               href="/blog"
               onMouseEnter={scheduleClose}
-              className={`inline-flex min-h-11 items-center rounded-xl px-3.5 font-mono text-[12px] font-medium tracking-[0.01em] transition-colors ${
+              className={`inline-flex min-h-11 items-center rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${
                 isActive("/blog") ? "bg-soft text-ink" : "text-muted hover:bg-soft hover:text-ink"
               }`}
             >
@@ -267,10 +272,10 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
             </Link>
 
             <Link
-              href="/video"
+              href="/layanan/video-company-profile"
               onMouseEnter={scheduleClose}
-              className={`inline-flex min-h-11 items-center rounded-xl px-3.5 font-mono text-[12px] font-medium tracking-[0.01em] transition-colors ${
-                isActive("/video") ? "bg-soft text-ink" : "text-muted hover:bg-soft hover:text-ink"
+              className={`inline-flex min-h-11 items-center rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${
+                isActive("/layanan/video-company-profile") ? "bg-soft text-ink" : "text-muted hover:bg-soft hover:text-ink"
               }`}
             >
               Video
@@ -281,7 +286,7 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
               onClick={() => toggleMega("perusahaan")}
               onMouseEnter={() => hoverMega("perusahaan")}
               aria-expanded={openMega === "perusahaan"}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 font-mono text-[12px] font-medium tracking-[0.01em] transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${
                 openMega === "perusahaan" || perusahaanActive
                   ? "bg-soft text-ink"
                   : "text-muted hover:bg-soft hover:text-ink"
@@ -299,19 +304,6 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
           <div className="flex items-center justify-self-end gap-2">
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
-              className="hidden h-11 items-center gap-2 rounded-xl border border-line bg-soft px-3 font-mono text-faint transition-colors hover:border-strong hover:text-ink md:flex"
-              aria-label="Cari di halaman"
-            >
-              <Icon name="search" size={15} />
-              <span className="text-[12px] uppercase tracking-[0.06em]">Cari</span>
-              <kbd className="ml-1 rounded border border-strong bg-surface px-1.5 py-0.5 font-mono text-[12px] text-faint">
-                ⌘K
-              </kbd>
-            </button>
-
-            <button
-              type="button"
               onClick={toggleTheme}
               aria-label="Ganti tema"
               className="grid size-11 place-items-center rounded-xl border border-line bg-soft text-muted transition-colors hover:border-strong hover:text-ink"
@@ -320,10 +312,15 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
               <Icon name="moon" size={17} className="hidden dark:block" />
             </button>
 
-            <Link href="/kontak" className="btn btn-sm hidden sm:inline-flex">
-              Diskusikan proyek
-              <Icon name="arrow" size={15} />
-            </Link>
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden h-11 items-center gap-2 rounded-xl border border-line bg-card px-4 text-[13.5px] font-semibold text-ink transition-colors hover:border-strong hover:bg-soft sm:inline-flex"
+            >
+              <Icon name="whatsapp" size={18} className="text-[#25D366]" />
+              WhatsApp
+            </a>
 
             <button
               type="button"
@@ -346,10 +343,12 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
             onMouseLeave={scheduleClose}
           >
             <div className="container-x py-6">
-              <div className="grid gap-6 rounded-3xl border border-line bg-card p-6 lg:grid-cols-[1.35fr_1.35fr_0.9fr]">
+              <div className="relative grid gap-6 overflow-hidden rounded-2xl border border-line bg-card p-6 lg:grid-cols-[1.35fr_1.35fr_0.9fr]">
+                <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
                 {megaMenus[openMega].map((column) => (
-                  <div key={column.heading}>
-                    <h4 className="mb-3 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-faint">
+                  <div key={column.heading} className="relative">
+                    <h4 className="mb-3 inline-flex items-center gap-2 text-[13px] font-semibold text-faint">
+                      <span className="size-1.5 rounded-full bg-accent" />
                       {column.heading}
                     </h4>
                     <div className="grid gap-1">
@@ -358,17 +357,22 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
                           key={item.label}
                           href={item.href}
                           onClick={closeAll}
-                          className="group flex min-h-11 items-start gap-3.5 rounded-2xl px-3 py-2.5 transition-colors hover:bg-soft"
+                          className="group flex min-h-11 items-start gap-3.5 rounded-xl border border-transparent px-3 py-2.5 transition-colors hover:border-line hover:bg-page"
                         >
-                          <span className="icon-tile !size-10 !rounded-xl">
-                            <Icon name={item.icon} size={17} />
+                          <span className="grid size-8 flex-none place-items-center rounded-lg bg-soft text-accent transition-colors group-hover:bg-accent-soft">
+                            <Icon name={item.icon} size={16} />
                           </span>
-                          <span className="min-w-0">
+                          <span className="min-w-0 flex-1">
                             <b className="block text-[14px] font-semibold leading-snug">{item.label}</b>
                             <small className="mt-0.5 block text-[12.5px] leading-snug text-faint">
                               {item.description}
                             </small>
                           </span>
+                          <Icon
+                            name="arrow"
+                            size={14}
+                            className="mt-1 flex-none text-faint opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                          />
                         </Link>
                       ))}
                     </div>
@@ -378,18 +382,22 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
                 <Link
                   href="/kontak"
                   onClick={closeAll}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(150deg,#141414,#2a2a2a_60%,#0b0b0b)] p-6 text-white"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-soft p-6 transition-colors hover:border-strong"
                 >
+                  <div aria-hidden="true" className="pattern-dots pointer-events-none absolute inset-0 opacity-30" />
                   <div className="relative">
-                    <h4 className="text-[18px] font-bold leading-snug">
-                      Punya ide? Mari kita rancang bersama.
+                    <span className="grid size-10 place-items-center rounded-xl border border-line bg-card text-accent">
+                      <Icon name="chat" size={18} />
+                    </span>
+                    <h4 className="mt-4 text-[18px] font-bold leading-snug">
+                      Ada kebutuhan yang ingin didiskusikan?
                     </h4>
-                    <p className="mt-2 text-[12.5px] leading-relaxed text-white/75">
-                      Konsultasi awal gratis untuk memetakan kebutuhan dan estimasi.
+                    <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                      Kirim pesan singkat. Kami bantu petakan kebutuhan dan estimasi biaya.
                     </p>
                   </div>
-                  <span className="relative mt-5 inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.1em]">
-                    Jadwalkan konsultasi
+                  <span className="relative mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-accent">
+                    Konsultasi gratis
                     <Icon name="arrow" size={15} className="transition-transform group-hover:translate-x-1" />
                   </span>
                 </Link>
@@ -401,127 +409,130 @@ export function SiteHeader({ searchItems }: { searchItems: SearchItem[] }) {
 
       {mobileOpen && (
         <div className="fixed inset-0 z-[110] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-          <div
-            className="absolute inset-0 bg-[#0a0a0a]/70"
+          <button
+            type="button"
+            aria-label="Tutup menu"
             onClick={() => setMobileOpen(false)}
+            className="absolute inset-0 bg-surface backdrop-blur-3xl backdrop-saturate-150"
           />
-          <div className="animate-drop absolute inset-x-0 top-0 max-h-[100svh] overflow-y-auto border-b border-line bg-surface p-5 shadow-2xl">
-            <div className="flex items-center justify-between">
+
+          <div className="animate-drop absolute inset-x-0 top-0 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-b-[28px] border-b border-line bg-surface text-ink shadow-[0_32px_70px_-28px_rgba(0,0,0,0.55)]">
+            <div
+              aria-hidden="true"
+              className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0 opacity-70"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-accent/15 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-accent via-accent/40 to-transparent"
+            />
+
+            <div className="relative flex flex-none items-center justify-between px-5 pb-4 pt-5">
               <Link href="/" onClick={closeAll} className="flex min-h-11 items-center gap-2.5">
-                <BrandLogo size={36} />
-                <span className="text-[18px] font-extrabold tracking-[-0.045em]">GrowTech.</span>
+                <BrandLogo size={34} />
+                <span className="text-[19px] font-extrabold tracking-[-0.045em]">
+                  GrowTech<span className="text-accent">.</span>
+                </span>
               </Link>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Tutup menu"
-                className="grid size-11 place-items-center rounded-xl border border-line bg-soft"
+                className="grid size-10 place-items-center rounded-xl border border-line bg-card text-ink transition-colors hover:border-strong hover:bg-soft"
               >
                 <Icon name="x" size={18} />
               </button>
             </div>
 
-            <nav className="mt-6 grid" aria-label="Menu mobile">
-              {mobileLinks.map(([label, href], index) => (
-                <Link
-                  key={href}
-                  href={href}
-                  onClick={closeAll}
-                  className="group flex items-center justify-between border-b border-line py-3.5"
-                >
-                  <span className="flex items-baseline gap-3">
-                    <span className="font-mono text-[12px] font-medium tabular-nums text-faint">
-                      0{index + 1}
-                    </span>
-                    <span className="text-[22px] font-bold tracking-[-0.03em]">{label}</span>
-                  </span>
-                  <Icon
-                    name="arrow"
-                    size={18}
-                    className="text-faint transition-transform group-hover:translate-x-1"
-                  />
-                </Link>
-              ))}
-            </nav>
+            <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5 pt-3">
+                <nav aria-label="Menu mobile">
+                  {mobileSections.map((section) => {
+                    const isOpen = mobileSection === section.title;
+                    return (
+                      <div key={section.title} className="border-b border-line/80 last:border-b-0">
+                        <button
+                          type="button"
+                          onClick={() => setMobileSection(isOpen ? null : section.title)}
+                          aria-expanded={isOpen}
+                          className="flex min-h-[58px] w-full items-center justify-between gap-4 py-3 text-left"
+                        >
+                          <span className="flex min-w-0 items-center gap-3">
+                            <span
+                              className={`grid size-8 flex-none place-items-center rounded-lg transition-colors ${
+                                isOpen ? "bg-accent text-surface" : "bg-soft text-accent"
+                              }`}
+                            >
+                              <Icon name={section.icon} size={15} />
+                            </span>
+                            <span className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-ink/80">
+                              {section.title}
+                            </span>
+                          </span>
+                          <Icon
+                            name="chev"
+                            size={16}
+                            className={`flex-none text-faint transition-transform duration-200 ${
+                              isOpen ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        {isOpen && (
+                          <ul className="mb-3 ml-[15px] grid gap-0.5 border-l border-line pl-4">
+                            {section.links.map((link) => (
+                              <li key={link.href}>
+                                <Link
+                                  href={link.href}
+                                  onClick={closeAll}
+                                  className="flex min-h-10 items-center justify-between gap-3 rounded-xl px-3 text-[14px] font-medium text-ink/85 transition-colors hover:bg-soft hover:text-ink"
+                                >
+                                  {link.label}
+                                  <Icon name="arrow" size={13} className="flex-none text-faint" />
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    );
+                  })}
 
-            <div className="mt-6 grid gap-3">
-              <Link href="/kontak" onClick={closeAll} className="btn w-full">
-                <Icon name="chat" size={17} />
-                Ceritakan kebutuhan proyek
-              </Link>
-              <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center justify-center font-mono text-[12px] text-muted">
-                {SITE.email}
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-[120] flex items-start justify-center bg-[#0a0a0a]/70 p-4 pt-[12vh]"
-          onClick={() => setSearchOpen(false)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Pencarian"
-        >
-          <div
-            className="w-full max-w-lg overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center gap-3 border-b border-line px-5">
-              <label htmlFor="site-search" className="flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-faint">
-                <Icon name="search" size={18} />
-                Cari
-              </label>
-              <input
-                id="site-search"
-                autoFocus
-                value={term}
-                onChange={(event) => setTerm(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" && filtered[0]) go(filtered[0].href);
-                }}
-                placeholder="Layanan, artikel, atau halaman..."
-                className="h-14 flex-1 bg-transparent font-mono text-[13px] outline-none placeholder:text-faint"
-              />
-              <kbd className="rounded-md border border-strong px-1.5 py-0.5 text-[12px] text-faint">ESC</kbd>
-            </div>
-            <ul className="max-h-[50vh] overflow-auto p-2">
-              {filtered.length === 0 && (
-                <li className="px-3 py-6 text-center text-sm text-faint">
-                  Tidak ada hasil untuk “{term}”.
-                </li>
-              )}
-              {filtered.map((item, index) => (
-                <li key={`${item.href}-${item.label}`}>
-                  <button
-                    type="button"
-                    onClick={() => go(item.href)}
-                    className="flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors hover:bg-soft"
+                  <Link
+                    href="/kontak"
+                    onClick={closeAll}
+                    className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3.5 text-surface transition-opacity hover:opacity-90"
                   >
-                    <span className="grid size-9 flex-none place-items-center rounded-xl border border-line bg-soft text-faint">
-                      <Icon name={item.group === "Artikel" ? "pen" : "arrow-ur"} size={15} />
+                    <span className="min-w-0">
+                      <b className="block text-[13.5px] font-semibold">Punya rencana proyek?</b>
+                      <span className="mt-0.5 block text-[12px] opacity-70">
+                        Konsultasi awal gratis, balasan di hari kerja.
+                      </span>
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold">{item.label}</span>
-                      <span className="block truncate text-xs text-faint">{item.description}</span>
+                    <span className="grid size-9 flex-none place-items-center rounded-full bg-surface/15">
+                      <Icon name="arrow" size={15} />
                     </span>
-                    <span className="flex-none font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
-                      {item.group}
-                    </span>
-                    {index === 0 && (
-                      <kbd className="hidden flex-none rounded border border-strong px-1.5 text-[12px] text-faint sm:block">
-                        ↵
-                      </kbd>
-                    )}
-                  </button>
-                </li>
-              ))}
-            </ul>
+                  </Link>
+                </nav>
+            </div>
+
+            <div className="relative flex flex-none items-center justify-between border-t border-line px-5 py-3.5">
+              <span className="text-[12.5px] text-faint">© GrowTech 2026</span>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label="Ganti tema"
+                className="grid size-10 place-items-center rounded-full border border-line bg-card text-muted transition-colors hover:border-strong hover:text-ink"
+              >
+                <Icon name="sun" size={17} className="dark:hidden" />
+                <Icon name="moon" size={17} className="hidden dark:block" />
+              </button>
+            </div>
           </div>
         </div>
       )}
+
     </div>
   );
 }

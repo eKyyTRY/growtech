@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AppShowcase } from "@/components/AppShowcase";
-import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { Process } from "@/components/Process";
@@ -25,7 +24,7 @@ export default function AplikasiPage() {
         eyebrow="Aplikasi Mobile"
         title={
           <>
-            Aplikasi yang <span className="grad-text">nyaman dipakai</span> dan siap
+            Aplikasi yang <span className="text-accent">nyaman dipakai</span> dan siap
             tumbuh.
           </>
         }
@@ -62,7 +61,7 @@ export default function AplikasiPage() {
                 className="reveal card card-hover p-6 md:p-7"
                 style={{ animationDelay: `${index * 70}ms` }}
               >
-                <span className="text-[12px] font-bold tabular-nums tracking-[0.14em] text-faint">
+                <span className="text-[12px] font-bold tabular-nums text-faint">
                   0{index + 1}
                 </span>
                 <h3 className="mt-3 text-[18px] font-bold tracking-[-0.025em]">{title}</h3>
@@ -74,7 +73,6 @@ export default function AplikasiPage() {
       </section>
 
       <Process />
-      <CtaBand />
     </main>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { Process } from "@/components/Process";
@@ -8,13 +7,13 @@ import { Process } from "@/components/Process";
 export const metadata: Metadata = {
   title: "Proses Kerja",
   description:
-    "Empat tahap kerja GrowTech: discovery, desain, pengembangan, lalu rilis dan perawatan.",
+    "Empat tahap kerja GrowTech: diskusi awal, desain, pengembangan, lalu rilis dan perawatan.",
 };
 
 const principles = [
-  ["Demo berkala", "Anda melihat progres setiap minggu, bukan hanya di akhir proyek."],
-  ["Komunikasi jelas", "Satu titik kontak, laporan ringkas, dan keputusan tercatat."],
-  ["Serah terima rapi", "Dokumentasi, akses, dan pelatihan tim sebelum proyek ditutup."],
+  ["Demo berkala", "Anda melihat progres tiap minggu, bukan cuma di akhir proyek."],
+  ["Komunikasi jelas", "Satu titik kontak, laporan singkat, dan keputusan tercatat."],
+  ["Serah terima rapi", "Dokumentasi, akses, dan pelatihan tim sebelum proyek selesai."],
 ];
 
 export default function ProsesPage() {
@@ -24,20 +23,20 @@ export default function ProsesPage() {
         eyebrow="Proses Kerja"
         title={
           <>
-            Transparan di setiap tahap, <span className="grad-text">tanpa kejutan</span> di
-            akhir.
+            Progres terlihat di setiap tahap, <span className="text-accent">tidak ada</span>{" "}
+            kejutan di akhir.
           </>
         }
-        description="Empat tahap yang kami jalankan untuk setiap proyek. Anda tahu apa yang sedang dikerjakan, apa yang berikutnya, dan kapan bisa dilihat hasilnya."
+        description="Empat tahap yang kami jalankan di setiap proyek. Anda tahu apa yang sedang dikerjakan, apa yang berikutnya, dan kapan hasilnya bisa dilihat."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Proses" }]}
         actions={
           <>
             <Link href="/kontak" className="btn group">
-              Mulai Proyek
+              Konsultasi gratis
               <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href="/harga" className="btn btn-ghost">
-              Lihat Estimasi Biaya
+              Lihat estimasi biaya
             </Link>
           </>
         }
@@ -66,7 +65,6 @@ export default function ProsesPage() {
         </div>
       </section>
 
-      <CtaBand />
     </main>
   );
 }

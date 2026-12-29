@@ -18,6 +18,7 @@ import {
   tooManyResetAttempts,
   updateAdminPassword,
   validateNewPassword,
+  verifyLogin,
   verifyPassword,
 } from "@/lib/auth";
 import { sendPasswordResetEmail } from "@/lib/mail";
@@ -63,7 +64,7 @@ function back(path: string, key: "saved" | "error", text: string): never {
 }
 
 async function guard(): Promise<void> {
-  if (!(await isAdmin())) redirect("/admin/login");
+  if (!(await isAdmin())) redirect("/login");
 }
 
 /* ------------------------------------------------------------------ */
@@ -71,31 +72,32 @@ async function guard(): Promise<void> {
 /* ------------------------------------------------------------------ */
 
 export async function loginAction(formData: FormData): Promise<void> {
+  const email = formText(formData, "email", 160);
   const password = String(formData.get("password") ?? "");
 
   if (await tooManyAttempts()) {
-    back("/admin/login", "error", "Terlalu banyak percobaan. Coba lagi dalam satu menit.");
+    back("/login", "error", "Terlalu banyak percobaan. Coba lagi dalam satu menit.");
   }
-  if (!(await verifyPassword(password))) {
+  if (!(await verifyLogin(email, password))) {
     await recordFailedAttempt();
-    back("/admin/login", "error", "Password salah.");
+    back("/login", "error", "Email atau password salah.");
   }
 
   await clearAttempts();
-  await createSession();
+  await createSession(undefined, formBool(formData, "remember"));
   redirect("/admin");
 }
 
 export async function logoutAction(): Promise<void> {
   await destroySession();
-  redirect("/admin/login");
+  redirect("/login");
 }
 
 export async function forgotPasswordAction(formData: FormData): Promise<void> {
   const email = formText(formData, "email", 160);
   if (await tooManyForgotAttempts()) {
     back(
-      "/admin/forgot-password",
+      "/forgot-password",
       "error",
       "Terlalu banyak permintaan reset. Coba lagi beberapa menit lagi."
     );
@@ -103,18 +105,18 @@ export async function forgotPasswordAction(formData: FormData): Promise<void> {
   await recordForgotAttempt();
 
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    back("/admin/forgot-password", "error", "Masukkan alamat email admin yang valid.");
+    back("/forgot-password", "error", "Masukkan alamat email yang valid.");
   }
 
   const reset = await createPasswordResetToken(email);
   if (reset) {
     await sendPasswordResetEmail(reset.email, reset.token).catch(() => {
-      console.error("[admin] Permintaan email reset password gagal diproses.");
+      console.error("[auth] Permintaan email reset password gagal diproses.");
     });
   }
 
   back(
-    "/admin/forgot-password",
+    "/forgot-password",
     "saved",
     "Jika email tersebut terdaftar, tautan reset password sudah dibuat. Periksa email Anda, atau log server saat mode pengembangan."
   );
@@ -124,7 +126,7 @@ export async function resetPasswordAction(formData: FormData): Promise<void> {
   const token = formText(formData, "token", 200);
   const password = String(formData.get("password") ?? "");
   const confirm = String(formData.get("confirm_password") ?? "");
-  const target = `/admin/reset-password?token=${encodeURIComponent(token)}`;
+  const target = `/reset-password?token=${encodeURIComponent(token)}`;
 
   if (await tooManyResetAttempts()) {
     back(target, "error", "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.");
@@ -141,7 +143,7 @@ export async function resetPasswordAction(formData: FormData): Promise<void> {
 
   await clearResetAttempts();
   await destroySession();
-  back("/admin/login", "saved", "Password berhasil diubah. Silakan masuk dengan password baru.");
+  back("/login", "saved", "Password berhasil diubah. Silakan masuk dengan password baru.");
 }
 
 export async function changePasswordAction(formData: FormData): Promise<void> {

@@ -179,7 +179,7 @@ Buka `/admin` lalu masuk dengan `ADMIN_PASSWORD`:
 
 Sesi disimpan pada cookie `httpOnly` bertanda tangan HMAC selama 7 hari. Login dibatasi 5 percobaan per menit per alamat IP. Semua perubahan memakai Server Actions dan memvalidasi input di server, lalu memanggil `revalidatePath` agar halaman publik ikut diperbarui.
 
-> Panel admin tidak diindeks mesin pencari (`robots: noindex`) dan seluruh halaman `/admin` dialihkan ke `/admin/login` bila sesi tidak valid.
+> Panel admin tidak diindeks mesin pencari (`robots: noindex`) dan seluruh halaman `/admin` dialihkan ke `/login` bila sesi tidak valid.
 
 ---
 

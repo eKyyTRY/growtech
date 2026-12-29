@@ -22,7 +22,7 @@ export function CopyEmail() {
       type="button"
       onClick={copy}
       title="Klik untuk menyalin"
-      className="inline-flex min-h-11 items-center border-b border-dashed border-faint text-left hover:opacity-65"
+      className="inline-flex min-h-11 items-center text-left underline decoration-footerfg/30 underline-offset-4 hover:opacity-65 lg:min-h-8 lg:border-b lg:border-dashed lg:border-faint lg:no-underline"
       aria-live="polite"
     >
       {copied ? "Tersalin ✓" : email}

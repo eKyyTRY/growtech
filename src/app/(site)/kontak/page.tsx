@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 
 const afterSteps = [
   ["Kami balas", "Di hari kerja, kami konfirmasi kebutuhan dan jadwalkan diskusi."],
-  ["Diskusi awal", "Kita petakan tujuan, ruang lingkup, dan batasan anggaran bersama."],
-  ["Penawaran tertulis", "Anda menerima rincian pekerjaan, estimasi waktu, dan biaya."],
+  ["Diskusi awal", "Kami petakan tujuan, ruang lingkup, dan batas anggaran bersama."],
+  ["Penawaran tertulis", "Anda terima rincian pekerjaan, estimasi waktu, dan biaya."],
 ];
 
 export default async function KontakPage() {
@@ -26,10 +26,11 @@ export default async function KontakPage() {
         eyebrow="Kontak"
         title={
           <>
-            Mari bicarakan <span className="grad-text">langkah berikutnya</span>.
+            Ceritakan kebutuhan Anda, <span className="text-accent">kami bantu</span>{" "}
+            tentukan langkahnya.
           </>
         }
-        description="Ceritakan sedikit tentang bisnis dan kebutuhan Anda. Konsultasi awal gratis, tanpa komitmen, dan tanpa jargon yang membingungkan."
+        description="Ceritakan sedikit tentang bisnis dan kebutuhan Anda. Konsultasi awal gratis dan tanpa komitmen. Kami jelaskan dengan bahasa yang mudah dipahami."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Kontak" }]}
         meta={["Balasan di hari kerja", "Konsultasi gratis", "Penawaran tertulis"]}
       />

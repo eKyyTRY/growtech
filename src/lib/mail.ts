@@ -14,7 +14,7 @@ async function appOrigin(): Promise<string> {
 }
 
 function resetUrl(token: string, origin: string): string {
-  return `${origin}/admin/reset-password?token=${encodeURIComponent(token)}`;
+  return `${origin}/reset-password?token=${encodeURIComponent(token)}`;
 }
 
 export async function sendPasswordResetEmail(
@@ -35,30 +35,30 @@ export async function sendPasswordResetEmail(
         body: JSON.stringify({
           from: process.env.MAIL_FROM?.trim() || "GrowTech <onboarding@resend.dev>",
           to: [email],
-          subject: "Reset password admin GrowTech",
+          subject: "Reset password GrowTech",
           text: [
             "Halo,",
             "",
-            "Kami menerima permintaan untuk mengatur ulang password admin GrowTech.",
+            "Kami menerima permintaan untuk mengatur ulang password GrowTech.",
             `Buka tautan berikut dalam 15 menit: ${url}`,
             "",
             "Jika Anda tidak merasa meminta reset password, abaikan email ini.",
           ].join("\n"),
           html: [
             "<p>Halo,</p>",
-            "<p>Kami menerima permintaan untuk mengatur ulang password admin GrowTech.</p>",
+            "<p>Kami menerima permintaan untuk mengatur ulang password GrowTech.</p>",
             `<p>Buka tautan berikut dalam 15 menit: <a href="${url}">${url}</a></p>`,
             "<p>Jika Anda tidak merasa meminta reset password, abaikan email ini.</p>",
           ].join(""),
         }),
       });
       if (!response.ok) {
-        console.error(`[admin] Resend menolak email reset dengan status ${response.status}.`);
+        console.error(`[auth] Resend menolak email reset dengan status ${response.status}.`);
         return process.env.NODE_ENV !== "production" ? logResetUrl(url) : "unavailable";
       }
       return "email";
     } catch {
-      console.error("[admin] Gagal mengirim email reset password.");
+      console.error("[auth] Gagal mengirim email reset password.");
       return process.env.NODE_ENV !== "production" ? logResetUrl(url) : "unavailable";
     }
   }
@@ -67,11 +67,11 @@ export async function sendPasswordResetEmail(
     return logResetUrl(url);
   }
 
-  console.error("[admin] RESEND_API_KEY belum diatur. Email reset password tidak terkirim.");
+  console.error("[auth] RESEND_API_KEY belum diatur. Email reset password tidak terkirim.");
   return "unavailable";
 }
 
 function logResetUrl(url: string): "log" {
-  console.info("[admin] Tautan reset password (mode pengembangan):", url);
+  console.info("[auth] Tautan reset password (mode pengembangan):", url);
   return "log";
 }

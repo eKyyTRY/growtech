@@ -25,7 +25,7 @@ const services = [
     icon: "globe",
     title: "Pengembangan Website",
     description:
-      "Company profile, landing page, toko online, hingga dashboard admin. Responsif di semua layar dan disiapkan untuk SEO sejak awal.",
+      "Company profile, landing page, toko online, sampai dashboard admin. Tampil baik di HP dan komputer, dengan SEO dasar sudah disiapkan.",
     tags: ["Next.js", "Laravel", "CMS"],
     category: "Build",
   },
@@ -33,7 +33,7 @@ const services = [
     icon: "phone",
     title: "Aplikasi Mobile",
     description:
-      "Aplikasi Android dan iOS dengan alur yang jelas, terhubung ke API dan database Anda, siap dipublikasikan ke toko aplikasi.",
+      "Aplikasi Android dan iOS dengan alur sederhana. Tersambung ke API dan database, siap dipublikasikan ke toko aplikasi.",
     tags: ["Android", "iOS", "Flutter"],
     category: "Build",
   },
@@ -41,7 +41,7 @@ const services = [
     icon: "film",
     title: "Video Company Profile",
     description:
-      "Video profil perusahaan dengan naskah, storyboard, produksi, dan motion graphics. Cocok untuk pitch, pameran, dan kanal sosial.",
+      "Video profil perusahaan: naskah, storyboard, produksi, dan motion graphics. Cocok untuk pitch, pameran, dan media sosial.",
     tags: ["Video", "Company Profile", "Motion"],
     category: "Build",
   },
@@ -49,7 +49,7 @@ const services = [
     icon: "rocket",
     title: "Landing Page Sprint",
     description:
-      "Satu halaman fokus konversi yang siap dalam 5–7 hari. Riset kata kunci, copy persuasif, dan desain yang mengonversi pengunjung jadi prospek.",
+      "Satu halaman untuk promosi yang siap dalam 5–7 hari. Riset kata kunci, teks penawaran, dan desain yang mengarahkan pengunjung ke kontak.",
     tags: ["Landing Page", "Copywriting", "CRO"],
     category: "Build",
   },
@@ -57,7 +57,7 @@ const services = [
     icon: "dashboard",
     title: "Dashboard Internal",
     description:
-      "Laporan penjualan, stok, dan KPI tim dalam satu layar. Visualisasi data real-time yang membantu keputusan lebih cepat dan akurat.",
+      "Laporan penjualan, stok, dan KPI tim dalam satu layar. Data diperbarui otomatis supaya keputusan bisa lebih cepat.",
     tags: ["Dashboard", "Reporting", "Visualisasi"],
     category: "Build",
   },
@@ -65,7 +65,7 @@ const services = [
     icon: "zap",
     title: "MVP Aplikasi",
     description:
-      "Bangun produk minimum yang bisa divalidasi dalam 4–6 minggu. Satu alur inti yang berfungsi penuh, siap diuji ke pasar.",
+      "Bangun versi awal aplikasi dalam 4–6 minggu. Satu alur inti yang berfungsi penuh untuk diuji ke pengguna.",
     tags: ["MVP", "Validasi", "Startup"],
     category: "Build",
   },
@@ -74,7 +74,7 @@ const services = [
     icon: "trend",
     title: "SEO & Content",
     description:
-      "Riset kata kunci, optimasi teknis, dan produksi artikel yang membuat situs Anda muncul di halaman pertama pencarian.",
+      "Riset kata kunci, perbaikan teknis, dan penulisan artikel supaya situs Anda lebih mudah ditemukan di pencarian.",
     tags: ["SEO", "Konten", "Analitik"],
     category: "Grow",
   },
@@ -82,7 +82,7 @@ const services = [
     icon: "card",
     title: "Integrasi Pembayaran & WhatsApp",
     description:
-      "Pasang gateway pembayaran, otomatisasi WhatsApp, dan sinkronisasi pesanan. Sistem yang menghemat waktu tim Anda setiap hari.",
+      "Pasang payment gateway, otomatisasi WhatsApp, dan sinkron data pesanan. Pekerjaan yang berulang jadi lebih cepat.",
     tags: ["Payment Gateway", "WhatsApp API", "Otomasi"],
     category: "Grow",
   },
@@ -90,7 +90,7 @@ const services = [
     icon: "palette",
     title: "UI/UX Audit",
     description:
-      "Evaluasi menyeluruh antarmuka produk Anda dengan rekomendasi prioritas. Bisa dikonversi jadi kredit proyek pengembangan.",
+      "Evaluasi antarmuka produk Anda dengan daftar perbaikan prioritas. Hasilnya bisa dipakai sebagai acuan pengembangan berikutnya.",
     tags: ["Audit", "UX Research", "Desain"],
     category: "Grow",
   },
@@ -98,7 +98,7 @@ const services = [
     icon: "bot",
     title: "Otomasi & AI",
     description:
-      "Chatbot WhatsApp, ringkasan dokumen otomatis, dan alur kerja internal yang ditenagai AI. Kurangi pekerjaan repetitif tim Anda.",
+      "Chatbot WhatsApp, ringkasan dokumen otomatis, dan alur kerja internal berbasis AI. Pekerjaan repetitif dikurangi.",
     tags: ["AI", "Chatbot", "Otomasi"],
     category: "Grow",
   },
@@ -106,7 +106,7 @@ const services = [
     icon: "chart",
     title: "Data & Analytics",
     description:
-      "Dashboard KPI, pelacakan konversi, dan laporan bulanan yang membaca perilaku pengguna. Data yang mendorong keputusan tepat.",
+      "Dashboard KPI, pelacakan konversi, dan laporan bulanan. Data dipakai untuk melihat perilaku pengguna dan hasil kampanye.",
     tags: ["Analytics", "KPI", "Laporan"],
     category: "Grow",
   },
@@ -115,7 +115,7 @@ const services = [
     icon: "cloud",
     title: "Cloud & Infrastruktur",
     description:
-      "Setup hosting, domain, SSL, backup, dan monitoring. Kami memindahkan dan mengamankan sistem Anda tanpa membuat layanan berhenti.",
+      "Setup hosting, domain, SSL, backup, dan monitoring. Kalau perlu pindah server, kami bantu tanpa menghentikan layanan.",
     tags: ["VPS", "CI/CD", "Backup"],
     category: "Run",
   },
@@ -123,7 +123,7 @@ const services = [
     icon: "wrench",
     title: "Pemeliharaan & Monitoring",
     description:
-      "Paket bulanan untuk update, backup berkala, cek keamanan, dan laporan kesehatan sistem. Tenang setelah rilis, tanpa kejutan.",
+      "Paket bulanan untuk update, backup berkala, cek keamanan, dan laporan kondisi sistem.",
     tags: ["Maintenance", "Monitoring", "Support"],
     category: "Run",
   },
@@ -131,7 +131,7 @@ const services = [
     icon: "shield",
     title: "Keamanan & Kepatuhan",
     description:
-      "Audit akses, hardening server, dan kebijakan perlindungan data. Pastikan sistem Anda memenuhi standar keamanan dan regulasi.",
+      "Audit akses, pengamanan server, dan aturan perlindungan data. Bantu pastikan sistem Anda memenuhi standar keamanan yang berlaku.",
     tags: ["Security", "Hardening", "Compliance"],
     category: "Run",
   },
@@ -139,7 +139,7 @@ const services = [
     icon: "refresh",
     title: "Konsultasi Teknologi",
     description:
-      "Pilih teknologi yang tepat, rapikan arsitektur, dan susun rencana pengembangan yang sesuai anggaran dan target bisnis Anda.",
+      "Pilih teknologi yang sesuai, rapikan struktur aplikasi, dan susun rencana pengembangan mengikuti anggaran dan target bisnis.",
     tags: ["Arsitektur", "Audit Teknis", "Roadmap"],
     category: "Run",
   },
@@ -147,55 +147,40 @@ const services = [
 
 const plans = [
   {
-    name: "Starter",
-    audience: "Landing page dan company profile",
-    price: "Rp 3,5 jt",
-    price_note: "mulai dari",
-    features: ["Hingga 5 halaman", "Desain responsif", "Domain dan SSL", "1 kali revisi besar"],
+    name: "Landing Page",
+    audience: "Untuk promosi dan penjualan",
+    price: "Rp100.000 – Rp200.000",
+    price_note: "/proyek",
+    features: ["1 halaman fokus", "CTA WhatsApp", "Responsif", "SEO dasar", "Copywriting"],
     highlighted: false,
-    cta_label: "Pilih Starter",
+    cta_label: "Lihat paket Landing Page",
   },
   {
-    name: "Pro",
-    audience: "Website dinamis dengan panel admin",
-    price: "Rp 9 jt",
-    price_note: "mulai dari",
-    features: [
-      "Panel admin dan CMS",
-      "Optimasi SEO dasar",
-      "Integrasi formulir dan WhatsApp",
-      "Pemeliharaan 3 bulan",
-    ],
-    highlighted: true,
-    cta_label: "Pilih Pro",
+    name: "Company Profile",
+    audience: "Untuk membangun kepercayaan",
+    price: "Rp250.000 – Rp650.000",
+    price_note: "/proyek",
+    features: ["4–6 halaman", "Panel admin/CMS", "Blog & artikel", "Integrasi WhatsApp", "SEO on-page"],
+    highlighted: false,
+    cta_label: "Lihat paket Company Profile",
   },
   {
-    name: "Bisnis",
-    audience: "Toko online dan aplikasi mobile",
-    price: "Rp 25 jt",
-    price_note: "mulai dari",
-    features: [
-      "Pembayaran online",
-      "Aplikasi Android atau iOS",
-      "Integrasi API dan database",
-      "Dukungan prioritas",
-    ],
+    name: "Sistem Internal",
+    audience: "Untuk mengelola operasional",
+    price: "Rp700.000 – Rp1.500.000",
+    price_note: "/proyek",
+    features: ["Dashboard", "Database", "Multi-user", "Laporan", "Integrasi API"],
     highlighted: false,
-    cta_label: "Pilih Bisnis",
+    cta_label: "Lihat paket Sistem Internal",
   },
   {
-    name: "Kustom",
-    audience: "Sistem skala besar",
-    price: "Hubungi kami",
-    price_note: "",
-    features: [
-      "Arsitektur khusus",
-      "Tim khusus proyek",
-      "Perjanjian layanan tertulis",
-      "Pemeliharaan berkelanjutan",
-    ],
+    name: "Custom",
+    audience: "Untuk bisnis besar dan kebutuhan khusus",
+    price: "Custom",
+    price_note: "sesuai ruang lingkup",
+    features: ["Kebutuhan khusus", "Prioritas pengerjaan", "Kontrak & SLA", "Pemeliharaan", "Konsultasi langsung"],
     highlighted: false,
-    cta_label: "Minta Penawaran",
+    cta_label: "Lihat paket Custom",
   },
 ];
 
@@ -208,13 +193,13 @@ const posts = [
     category: "Website, Pemrograman",
     cover: "code",
     published_at: "2026-11-18",
-    body: `Banyak bisnis memilih teknologi karena sedang populer, lalu menyesal ketika biaya perawatan membengkak. Cara yang lebih aman adalah mulai dari kebutuhan: siapa yang akan mengelola konten, seberapa sering konten berubah, dan fitur apa yang harus berjalan sejak hari pertama.
+    body: `Banyak bisnis memilih teknologi karena sedang populer. Akibatnya biaya perawatan bisa membengkak. Cara yang lebih aman adalah mulai dari kebutuhan: siapa yang mengelola konten, seberapa sering konten berubah, dan fitur apa yang harus jalan sejak hari pertama.
 
-Untuk company profile yang jarang berubah, CMS ringan atau situs statis sudah lebih dari cukup. Untuk toko online, Anda butuh keranjang, pembayaran, dan manajemen stok yang rapi. Untuk dashboard internal, framework penuh seperti Next.js atau Laravel memberi ruang tumbuh yang lebih luas.
+Untuk company profile yang jarang berubah, CMS ringan atau situs statis sudah cukup. Untuk toko online, Anda butuh keranjang, pembayaran, dan manajemen stok. Untuk dashboard internal, framework seperti Next.js atau Laravel memberi ruang tumbuh yang lebih luas.
 
-Hal yang sering terlewat adalah biaya jangka panjang. Tanyakan siapa yang akan merawat situs setelah rilis, bagaimana cara backup, dan apakah tim Anda bisa mengubah konten tanpa bantuan developer. Teknologi terbaik adalah yang bisa dirawat oleh tim Anda sendiri.
+Biaya jangka panjang sering terlewat. Tanyakan siapa yang merawat situs setelah rilis, bagaimana backup dilakukan, dan apakah tim Anda bisa mengubah konten sendiri. Teknologi yang baik adalah yang bisa dirawat oleh tim Anda.
 
-Terakhir, jangan lupa kecepatan dan SEO. Pilih hosting yang dekat dengan pengguna, aktifkan kompresi dan cache, serta pastikan struktur halaman mudah dibaca mesin pencari. Tren bisa berubah, kebutuhan bisnis jauh lebih stabil.`,
+Jangan lupa kecepatan dan SEO. Pilih hosting yang dekat dengan pengguna, aktifkan kompresi dan cache, lalu pastikan struktur halaman mudah dibaca mesin pencari. Tren berubah, kebutuhan bisnis lebih stabil.`,
   },
   {
     slug: "checklist-sebelum-merilis-aplikasi-mobile",
@@ -224,13 +209,13 @@ Terakhir, jangan lupa kecepatan dan SEO. Pilih hosting yang dekat dengan penggun
     category: "Mobile, Rilis",
     cover: "phone",
     published_at: "2026-11-04",
-    body: `Rilis pertama selalu terasa menegangkan. Supaya tidak ada kejutan, siapkan daftar periksa sederhana dan jalankan berurutan.
+    body: `Sebelum rilis pertama, siapkan daftar periksa dan jalankan berurutan.
 
-Mulai dari pengujian di perangkat nyata, bukan hanya emulator. Uji layar kecil, koneksi lambat, dan mode gelap. Periksa juga alur yang paling sering dipakai: masuk, mencari, dan menyelesaikan transaksi.
+Uji di perangkat nyata, bukan hanya emulator. Coba layar kecil, koneksi lambat, dan mode gelap. Periksa alur yang paling sering dipakai: masuk, mencari, dan menyelesaikan transaksi.
 
-Lalu lengkapi materi toko aplikasi: ikon, tangkapan layar, deskripsi, kebijakan privasi, dan alamat dukungan. Banyak rilis tertunda hanya karena dokumen ini belum siap.
+Lengkapi materi toko aplikasi: ikon, tangkapan layar, deskripsi, kebijakan privasi, dan alamat dukungan. Banyak rilis tertunda karena dokumen ini belum siap.
 
-Siapkan juga rencana pemantauan setelah rilis. Pasang pelaporan crash, pantau ulasan pengguna, dan sediakan kanal bantuan. Rilis bukan garis akhir, melainkan awal dari siklus perbaikan.`,
+Siapkan juga rencana setelah rilis. Pasang pelaporan crash, pantau ulasan pengguna, dan sediakan kanal bantuan. Rilis adalah awal dari siklus perbaikan.`,
   },
   {
     slug: "website-cepat-membantu-penjualan",
@@ -240,13 +225,13 @@ Siapkan juga rencana pemantauan setelah rilis. Pasang pelaporan crash, pantau ul
     category: "Infrastruktur, Cloud",
     cover: "cloud",
     published_at: "2026-10-21",
-    body: `Setiap detik tambahan waktu muat membuat sebagian pengunjung pergi. Di halaman produk, perbedaan satu detik bisa terasa langsung pada jumlah orang yang menyelesaikan pembelian.
+    body: `Setiap detik tambahan waktu muat membuat sebagian pengunjung pergi. Di halaman produk, selisih satu detik bisa terasa pada jumlah orang yang menyelesaikan pembelian.
 
-Kecepatan dipengaruhi banyak hal: ukuran gambar, jumlah skrip, kualitas hosting, dan jarak server ke pengguna. Perbaikan paling murah biasanya ada di gambar dan font yang tidak dikompresi.
+Kecepatan dipengaruhi ukuran gambar, jumlah skrip, kualitas hosting, dan jarak server ke pengguna. Perbaikan termurah biasanya ada di gambar dan font yang belum dikompres.
 
-Gunakan pengukuran, bukan perasaan. Catat waktu muat sebelum perubahan, perbaiki satu hal, lalu ukur lagi. Fokus pada halaman yang paling penting bagi bisnis Anda, bukan seluruh situs sekaligus.
+Ukur dulu, jangan mengandalkan perasaan. Catat waktu muat sebelum perubahan, perbaiki satu hal, lalu ukur lagi. Fokus ke halaman yang paling penting bagi bisnis Anda.
 
-Hosting yang tepat juga berperan besar. Server yang dekat dengan pengguna, CDN untuk aset statis, dan cache yang benar bisa memotong waktu muat secara signifikan tanpa mengubah desain.`,
+Hosting juga berperan besar. Server yang dekat dengan pengguna, CDN untuk aset statis, dan cache yang benar bisa memotong waktu muat tanpa mengubah desain.`,
   },
   {
     slug: "panel-admin-yang-mudah-dipakai",
@@ -256,13 +241,13 @@ Hosting yang tepat juga berperan besar. Server yang dekat dengan pengguna, CDN u
     category: "Produk, Desain",
     cover: "layers",
     published_at: "2026-10-09",
-    body: `Panel admin yang baik bukan yang punya paling banyak menu, melainkan yang membuat pekerjaan harian selesai dalam beberapa klik.
+    body: `Panel admin yang baik bukan yang menunya paling banyak. Yang penting adalah pekerjaan harian bisa selesai dalam beberapa klik.
 
 Mulai dari tugas yang paling sering dilakukan. Kalau tim hanya perlu mengganti teks dan menambah produk, jangan paksa mereka memahami struktur database atau istilah teknis.
 
-Beri umpan balik yang jelas setiap kali ada perubahan, dan sediakan pratinjau sebelum terbit. Kesalahan paling umum di panel admin adalah tidak adanya cara membatalkan tindakan.
+Beri umpan balik yang jelas setiap kali ada perubahan, dan sediakan pratinjau sebelum terbit. Kesalahan yang sering terjadi adalah tidak adanya cara membatalkan tindakan.
 
-Setelah rilis, dampingi tim saat pertama kali memakai. Catat bagian yang membuat mereka bertanya, lalu perbaiki. Panel admin adalah produk yang terus berkembang, sama seperti situsnya.`,
+Setelah rilis, dampingi tim saat pertama kali memakai. Catat bagian yang membuat mereka bertanya, lalu perbaiki. Panel admin ikut berkembang bersama situsnya.`,
   },
 ];
 
@@ -270,35 +255,40 @@ const faqs = [
   {
     question: "Berapa lama pengerjaan sebuah proyek?",
     answer:
-      "Tergantung cakupan. Landing page biasanya selesai dalam hitungan minggu, sedangkan sistem dengan fitur khusus membutuhkan jadwal yang kami susun bersama setelah tahap discovery.",
+      "Tergantung ukurannya. Landing page bisa selesai dalam beberapa hari. Sistem dengan fitur khusus butuh jadwal sendiri, kami susun setelah diskusi awal.",
   },
   {
-    question: "Apakah saya bisa mengelola kontennya sendiri?",
+    question: "Apakah domain dan hosting sudah termasuk dalam biaya?",
     answer:
-      "Bisa. Kami menyiapkan panel admin agar Anda dapat mengubah teks, gambar, dan produk tanpa menyentuh kode.",
+      "Tergantung paket. Rincian domain, hosting, dan biaya tahunan kami tulis di penawaran sebelum Anda setuju.",
   },
   {
-    question: "Apakah ada dukungan setelah rilis?",
+    question: "Bisakah saya memperbarui konten situs tanpa menulis kode?",
     answer:
-      "Ada. Kami menyediakan paket pemeliharaan untuk pembaruan, backup, pemantauan keamanan, dan perbaikan bug.",
+      "Bisa. Kami siapkan panel admin supaya Anda bisa mengubah teks, gambar, dan produk tanpa menyentuh kode.",
   },
   {
-    question: "Apakah harga sudah termasuk domain dan hosting?",
+    question: "Apakah tersedia masa revisi setelah situs selesai dikerjakan?",
     answer:
-      "Tergantung paket. Rincian domain, hosting, dan biaya tahunan kami tuliskan di penawaran sebelum Anda setuju.",
+      "Ada. Jumlah putaran revisi disepakati di penawaran, dan perbaikan bug dalam ruang lingkup mendapat garansi sesuai periode yang tertulis.",
   },
   {
-    question: "Apakah website akan tampil baik di HP dan tablet?",
+    question: "Apakah situs tetap nyaman dibuka di ponsel dan tablet?",
     answer: "Ya. Semua halaman dirancang responsif dan diuji di berbagai ukuran layar.",
   },
   {
-    question: "Apakah desain bisa disesuaikan dengan brand saya?",
+    question: "Bagaimana skema pembayaran proyeknya?",
+    answer:
+      "Pembayaran dibagi per tahap pekerjaan dan disepakati tertulis sebelum proyek dimulai.",
+  },
+  {
+    question: "Bisakah tampilan disesuaikan dengan identitas brand kami?",
     answer: "Bisa. Warna, logo, huruf, dan gaya visual mengikuti panduan brand Anda.",
   },
   {
-    question: "Bagaimana sistem pembayarannya?",
+    question: "Apakah situs tetap bisa dirawat setelah tayang?",
     answer:
-      "Pembayaran dibagi per tahap pekerjaan dan disepakati tertulis sebelum proyek dimulai.",
+      "Ada. Kami menyediakan paket pemeliharaan untuk pembaruan, backup, pemantauan keamanan, dan perbaikan bug.",
   },
 ];
 

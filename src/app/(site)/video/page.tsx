@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { VideoPlayer } from "@/components/VideoPlayer";
@@ -60,7 +59,7 @@ export default function VideoPage() {
         eyebrow="Layanan Baru"
         title={
           <>
-            Video company profile yang <span className="grad-text">layak ditonton</span>.
+            Video company profile yang <span className="text-accent">layak ditonton</span>.
           </>
         }
         description="GrowTech membuka layanan pembuatan video company profile, dari naskah dan storyboard hingga motion graphics dan master 4K. Dikerjakan tim yang sama dengan website dan aplikasi Anda, jadi pesan brand tetap konsisten."
@@ -71,7 +70,7 @@ export default function VideoPage() {
       <section className="section-y pt-0">
         <div className="container-x">
           <div className="mx-auto max-w-[1040px]">
-            <div className="relative overflow-hidden rounded-[28px] border border-line bg-[#050705]">
+            <div className="relative overflow-hidden rounded-[28px] border border-line bg-[#0a0a0a]">
               <VideoPlayer />
             </div>
 
@@ -79,7 +78,7 @@ export default function VideoPage() {
               <p className="text-[12.5px] text-muted">
                 Contoh animasi company profile berdurasi 24 detik.
               </p>
-              <span className="chip font-mono text-[12px] uppercase tracking-[0.12em]">
+              <span className="chip text-[12px]">
                 <i className="size-1.5 rounded-full bg-signal" />
                 Dirender dengan Remotion
               </span>
@@ -103,10 +102,8 @@ export default function VideoPage() {
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {deliverables.map((item) => (
               <article key={item.title} className="card card-hover p-6">
-                <span className="icon-tile">
-                  <Icon name={item.icon} size={22} />
-                </span>
-                <h3 className="mt-5 text-[17px] font-bold tracking-[-0.02em]">{item.title}</h3>
+                <Icon name={item.icon} size={20} className="text-accent" />
+                <h3 className="mt-4 text-[17px] font-bold tracking-[-0.02em]">{item.title}</h3>
                 <p className="mt-2 text-[13.5px] leading-[1.7] text-muted">{item.text}</p>
               </article>
             ))}
@@ -135,7 +132,7 @@ export default function VideoPage() {
             <ol className="grid gap-4 sm:grid-cols-2">
               {steps.map((step, index) => (
                 <li key={step.title} className="card p-6">
-                  <span className="font-mono text-[12px] font-bold tracking-[0.16em] text-accent">
+                  <span className="text-[12px] font-bold text-accent">
                     0{index + 1}
                   </span>
                   <h3 className="mt-3 text-[16.5px] font-bold tracking-[-0.02em]">
@@ -149,7 +146,6 @@ export default function VideoPage() {
         </div>
       </section>
 
-      <CtaBand />
     </main>
   );
 }

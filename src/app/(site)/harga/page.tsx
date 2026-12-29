@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
 import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
@@ -12,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Paket & Harga",
   description:
-    "Paket Starter, Pro, Bisnis, dan Kustom untuk website dan aplikasi. Harga transparan dengan penawaran tertulis.",
+    "Paket Landing Page, Company Profile, Sistem Internal, dan Custom. Harga estimasi awal dengan penawaran tertulis.",
 };
 
 export default async function HargaPage() {
@@ -24,19 +23,19 @@ export default async function HargaPage() {
         eyebrow="Paket & Harga"
         title={
           <>
-            Harga jelas, <span className="grad-text">tanpa biaya kejutan</span>.
+            Harga estimasi, <span className="text-accent">rincian jelas</span>.
           </>
         }
-        description="Pilih titik awal yang paling dekat dengan kebutuhan Anda. Setiap paket bisa disesuaikan setelah konsultasi, dengan penawaran tertulis sebelum proyek dimulai."
+        description="Pilih paket yang paling dekat dengan kebutuhan Anda. Setiap paket bisa disesuaikan setelah diskusi, dan penawaran tertulis dikirim sebelum proyek dimulai."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Harga" }]}
         actions={
           <>
             <Link href="/kontak" className="btn group">
-              Minta Penawaran
+              Konsultasi gratis
               <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href="/layanan" className="btn btn-ghost">
-              Bandingkan Layanan
+              Lihat layanan
             </Link>
           </>
         }
@@ -50,19 +49,19 @@ export default async function HargaPage() {
           <div>
             <p className="eyebrow">Sebelum Mulai</p>
             <h2 className="mt-4 text-[clamp(26px,3.2vw,40px)] font-extrabold leading-[1.1] tracking-[-0.04em]">
-              Yang perlu Anda tahu soal biaya.
+              Hal yang perlu diketahui soal biaya.
             </h2>
             <p className="mt-4 max-w-[44ch] text-[15.5px] leading-[1.75] text-muted">
-              Setiap proyek berbeda. Kami selalu menuliskan ruang lingkup, asumsi, dan
-              biaya tahunan secara terpisah agar mudah dibandingkan.
+              Setiap proyek berbeda. Ruang lingkup, asumsi, dan biaya tahunan selalu
+              ditulis terpisah supaya mudah dibandingkan.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {[
-              ["Domain & hosting", "Ditagih terpisah sesuai penyedia dan kebutuhan trafik."],
-              ["Revisi desain", "Jumlah revisi tertulis di penawaran, bukan dihitung jam."],
-              ["Pemeliharaan", "Paket bulanan opsional untuk backup, update, dan monitoring."],
-              ["Konten", "Tim kami bisa bantu copywriting dan foto produk bila diperlukan."],
+              ["Domain & hosting", "Ditagih terpisah mengikuti penyedia dan kebutuhan trafik."],
+              ["Revisi desain", "Jumlah revisi ditulis di penawaran, tidak dihitung per jam."],
+              ["Pemeliharaan", "Paket bulanan opsional untuk backup, update, dan pengecekan."],
+              ["Konten", "Kami bisa bantu tulis konten dan foto produk bila diperlukan."],
             ].map(([title, description], index) => (
               <article
                 key={title}
@@ -78,7 +77,6 @@ export default async function HargaPage() {
       </section>
 
       <FaqSection faqs={faqs.slice(0, 5)} />
-      <CtaBand />
     </main>
   );
 }

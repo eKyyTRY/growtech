@@ -5,8 +5,9 @@ import { FaqSection } from "@/components/FaqSection";
 import { Hero } from "@/components/Hero";
 import { LandingMotion } from "@/components/LandingMotion";
 import { Pricing } from "@/components/Pricing";
-import { Process } from "@/components/Process";
+import { Products } from "@/components/Products";
 import { Services } from "@/components/Services";
+import { ShowcaseTabs } from "@/components/ShowcaseTabs";
 import { TrustedBy } from "@/components/TrustedBy";
 import { getFaqs, getPlans, getPosts, getServices } from "@/lib/content";
 
@@ -22,11 +23,16 @@ export default async function HomePage() {
 
   return (
     <LandingMotion>
+      <div className="home-rails" aria-hidden="true">
+        <span className="rail rail-left" />
+        <span className="rail rail-right" />
+      </div>
       <Hero />
       <TrustedBy />
-      <Services services={services} />
+      <ShowcaseTabs />
+      <Services services={services} compact />
       <AppShowcase />
-      <Process />
+      <Products />
       <Pricing plans={plans} />
       <BlogCards posts={posts} />
       <FaqSection faqs={faqs} />

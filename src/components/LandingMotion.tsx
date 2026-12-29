@@ -88,11 +88,11 @@ export function LandingMotion({ children }: { children: ReactNode }) {
           const el = entry.target as HTMLElement;
           observer.unobserve(el);
           delete el.dataset.pending;
-          el.style.animationDelay = `${Math.min(Number(el.dataset.reveal || 0), 8) * 90}ms`;
+          el.style.animationDelay = `${Number(el.dataset.reveal || 0) * 100}ms`;
           el.dataset.shown = "";
         }
       },
-      { rootMargin: "0px 0px -8% 0px" },
+      { rootMargin: `0px 0px -${window.innerHeight * 0.1}px 0px` },
     );
 
     for (const el of blocks) {

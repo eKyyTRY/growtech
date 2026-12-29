@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Artikel dan berita",
-  description: "Tulisan GrowTech seputar website, aplikasi mobile, dan infrastruktur cloud.",
+  description: "Tulisan GrowTech soal website, aplikasi mobile, dan server.",
 };
 
 async function PostList() {
@@ -37,7 +37,7 @@ async function PostList() {
           <div className="transition-transform duration-500 group-hover:-translate-y-1">
             <Thumb cover={post.cover} />
           </div>
-          <div className="mt-4 flex items-center gap-2 font-mono text-[12px] font-medium uppercase tracking-[0.06em] text-faint">
+          <div className="mt-4 flex items-center gap-2 text-[12px] font-medium text-faint">
             <span>{formatDate(post.published_at)}</span>
             <span className="size-1 rounded-full bg-line" />
             <span className="font-semibold text-accent">{post.category}</span>
@@ -48,7 +48,7 @@ async function PostList() {
           <p className="mt-2 line-clamp-2 text-[14px] leading-[1.65] text-muted">
             {post.excerpt}
           </p>
-          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-[12px] font-semibold uppercase tracking-[0.08em]">
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[12px] font-semibold">
             Baca artikel
           </span>
         </Link>
@@ -64,10 +64,10 @@ export default function BlogPage() {
         eyebrow="Blog"
         title={
           <>
-            Catatan dari <span className="grad-text">proyek nyata</span>.
+            Catatan dari <span className="text-accent">proyek nyata</span>.
           </>
         }
-        description="Panduan praktis seputar website, aplikasi mobile, dan infrastruktur, ditulis dari pengalaman mengerjakan proyek, bukan dari tren semata."
+        description="Panduan singkat soal website, aplikasi mobile, dan server. Ditulis dari pengalaman mengerjakan proyek."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Blog" }]}
         meta={["Tanpa jargon", "Berbasis pengalaman", "Diperbarui berkala"]}
       />

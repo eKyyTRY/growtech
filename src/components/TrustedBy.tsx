@@ -1,17 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Icon } from "./Icon";
 
 const fields = [
-  { label: "Retail & F&B", icon: "layers" },
-  { label: "Jasa profesional", icon: "brief" },
-  { label: "Pendidikan", icon: "book" },
-  { label: "Kesehatan", icon: "shield" },
-  { label: "Teknologi", icon: "code" },
-  { label: "Instansi", icon: "globe" },
-  { label: "Manufaktur", icon: "wrench" },
-  { label: "Logistik", icon: "chart" },
+  "Retail & F&B",
+  "Jasa profesional",
+  "Pendidikan",
+  "Kesehatan",
+  "Teknologi",
+  "Instansi",
+  "Manufaktur",
+  "Logistik",
 ];
 
 export function TrustedBy() {
@@ -24,61 +23,42 @@ export function TrustedBy() {
   }, []);
 
   return (
-    <section
-      aria-labelledby="trusted-title"
-      className="border-b border-line bg-page"
-    >
-      <div className="container-x pt-5 pb-3 md:pt-6 md:pb-4">
-        <div className="flex items-center justify-between gap-4" data-reveal="0" data-reveal-dir="left">
+    <section aria-labelledby="trusted-title" className="border-b border-line bg-page">
+      <div className="container-x py-8 md:py-10">
+        <div className="flex items-center justify-between gap-4" data-reveal="0">
           <div>
-            <p className="eyebrow">Fokus layanan</p>
+            <p className="eyebrow">Bidang bisnis</p>
             <h2
               id="trusted-title"
-              className="mt-2 text-[clamp(22px,2.4vw,30px)] font-extrabold leading-tight tracking-[-0.035em]"
+              className="mt-2 text-[clamp(20px,2.2vw,26px)] font-bold leading-tight tracking-[-0.025em]"
             >
-              Solusi untuk berbagai bidang bisnis.
+              Bidang yang sering kami tangani.
             </h2>
           </div>
           <button
             type="button"
             onClick={() => setPaused((value) => !value)}
             aria-pressed={paused}
-            aria-label={paused ? "Lanjutkan animasi" : "Jeda animasi"}
-            title={paused ? "Lanjutkan animasi" : "Jeda animasi"}
-            className="trusted-toggle"
+            className="min-h-11 flex-none rounded-lg border border-line bg-card px-3 text-[12.5px] font-medium text-muted transition-colors hover:border-strong hover:text-ink"
           >
-            <Icon name={paused ? "play" : "pause"} size={16} />
+            {paused ? "Lanjutkan" : "Jeda"}
           </button>
         </div>
 
-        <div
-          className="trusted-marquee mt-4 overflow-hidden border-y border-line py-3"
-          data-reveal="1"
-          data-reveal-dir="fade"
-        >
+        <div className="trusted-marquee mt-5 overflow-hidden border-y border-line py-4" data-reveal="1">
           <div className={`trusted-track ${paused ? "is-paused" : ""}`}>
             {[0, 1].map((copy) => (
-              <div
+              <ul
                 key={copy}
                 className="trusted-group"
                 aria-hidden={copy === 1 ? "true" : undefined}
               >
                 {fields.map((field) => (
-                  <div key={`${copy}-${field.label}`} className="trusted-item">
-                    <span className="trusted-icon">
-                      <Icon name={field.icon} size={17} />
-                    </span>
-                    <span>
-                      <span className="block font-mono text-[12px] uppercase tracking-[0.1em] text-faint">
-                        Bidang
-                      </span>
-                      <span className="block text-[14px] font-semibold text-ink">
-                        {field.label}
-                      </span>
-                    </span>
-                  </div>
+                  <li key={`${copy}-${field}`} className="trusted-item">
+                    {field}
+                  </li>
                 ))}
-              </div>
+              </ul>
             ))}
           </div>
         </div>

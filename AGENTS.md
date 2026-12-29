@@ -11,6 +11,8 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 Skills tersedia di `.agents/skills/`:
 
 - `growtech-fullstack` — panduan utama proyek ini: arsitektur Next.js, PostgreSQL, admin, API, desain, dan workflow verifikasi.
+- `growtech-copywriting` — gaya penulisan bahasa Indonesia yang jelas untuk klien dan tidak terdengar AI; pakai saat menulis atau mengedit teks apa pun di situs.
+- `growtech-mobile` — panduan responsif mobile: breakpoint, grid, overflow, target sentuh, form, navbar, dan verifikasi di layar HP/tablet.
 - `antislop`, `antislop-ui`, `antislop-code`, `antislop-copywriting`, `antislop-human`, `antislop-layoutmobile` — kualitas UI, kode, layout mobile, dan copy agar tidak terasa AI slop.
 - `ryux`, `ui-moments-reference` — desain, build, critique, dan QA antarmuka.
 - `webapp-testing`, `web-artifacts-builder` — testing aplikasi web lokal dan pembuatan artifact.

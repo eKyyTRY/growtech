@@ -1,73 +1,60 @@
 import Link from "next/link";
-import { HeroVisual } from "./HeroVisual";
+import { HeroTitle } from "./HeroTitle";
 
 export function Hero() {
   return (
     <section
       id="top"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden border-b border-line bg-surface"
+      className="relative overflow-hidden border-b border-line bg-surface"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 grid-bg mask-fade opacity-60" />
-        <div className="absolute inset-0 scanlines opacity-70" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="pattern-grid grid-fade absolute inset-0" />
+        <div className="hero-glow absolute inset-0" />
+        <svg
+          className="hero-flow absolute inset-0 h-full w-full"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+        >
+          <defs>
+            <linearGradient id="gt-flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
+              <stop offset="50%" stopColor="currentColor" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#gt-flow-grad)" strokeWidth="0.7">
+            <path d="M -200 200 Q 400 280 1200 200" className="flow-line-anim" style={{ animationDelay: "-2s" }} />
+            <path d="M -200 400 Q 400 320 1200 400" className="flow-line-anim" style={{ animationDelay: "-4s" }} />
+            <path d="M -200 600 Q 400 680 1200 600" className="flow-line-anim" style={{ animationDelay: "-6s" }} />
+            <path d="M -200 800 Q 400 720 1200 800" className="flow-line-anim" style={{ animationDelay: "-8s" }} />
+            <path d="M -200 1000 Q 400 1080 1200 1000" className="flow-line-anim" style={{ animationDelay: "-10s" }} />
+          </g>
+        </svg>
       </div>
 
-      <div className="container-x flex min-h-[calc(100svh-292px)] flex-col px-6 pb-7 pt-16 sm:px-16 md:pt-20">
-        <div className="grid flex-1 items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-          <div className="animate-rise text-center lg:text-left">
-            <p className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 font-mono text-[12px] font-medium tracking-[0.06em] text-faint lg:justify-start">
-              <span className="flex items-center gap-1.5 whitespace-nowrap text-accent">
-                <span className="size-1.5 rounded-full bg-signal" />
-                growtech@studio
-                <span aria-hidden="true" className="text-faint">:~$</span>
-              </span>
-              <span className="uppercase tracking-[0.16em]">studio digital, Indonesia</span>
-            </p>
+      <div className="container-x relative flex flex-col items-center justify-center py-12 text-center sm:min-h-[calc(100svh-260px)] sm:py-20 md:py-28">
+        <p className="eyebrow animate-rise gap-2 rounded-full border border-line bg-card/70 px-3.5 py-1.5 text-[12px] sm:gap-0 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:text-[13px]">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-accent sm:hidden" />
+          Studio digital di Indonesia
+        </p>
 
-            <h1
-              id="hero-title"
-              className="mt-6 text-[clamp(30px,3.6vw,56px)] font-bold leading-[1.06] tracking-[-0.025em] text-balance"
-            >
-              Website, aplikasi &amp; cloud untuk bisnis yang
-              <span className="term-glow grad-text mt-2 block font-mono text-[0.72em] font-semibold uppercase tracking-[-0.02em]">
-                siap tumbuh
-              </span>
-            </h1>
+        <HeroTitle />
 
-            <p className="mx-auto mt-6 max-w-[52ch] text-[15.5px] leading-[1.75] text-muted sm:text-[16.5px] lg:mx-0">
-              Kami membantu bisnis, startup, dan instansi membangun website, aplikasi,
-              dan cloud yang siap tumbuh.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-              <Link href="/kontak" className="btn btn-lg w-full sm:w-auto">
-                Jadwalkan konsultasi
-              </Link>
-              <Link href="/layanan" className="btn btn-lg btn-ghost w-full sm:w-auto">
-                Lihat layanan &amp; harga
-              </Link>
-            </div>
-
-            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[12px] uppercase tracking-[0.08em] text-faint lg:justify-start">
-              <li>Tanpa biaya konsultasi</li>
-              <li aria-hidden="true" className="hidden size-1 rounded-full bg-strong sm:block" />
-              <li>Balasan di hari kerja</li>
-              <li aria-hidden="true" className="hidden size-1 rounded-full bg-strong sm:block" />
-              <li>Serah terima kode</li>
-            </ul>
-          </div>
-
-          <HeroVisual />
+        <div className="animate-rise mt-6 flex w-full flex-col items-center gap-2.5 [animation-delay:340ms] sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
+          <Link href="/kontak" className="btn btn-lg">
+            Konsultasi gratis
+          </Link>
+          <Link href="/layanan" className="btn btn-lg btn-ghost">
+            Lihat layanan<span className="hidden sm:inline"> &amp; harga</span>
+          </Link>
         </div>
 
-        <div className="mt-14 flex items-center justify-between gap-4 font-mono text-[12px] uppercase tracking-[0.2em] text-faint">
-          <span className="flex items-center gap-3">
-            <span className="h-px w-10 bg-strong" />
-            GrowTech Innovation
-          </span>
-          <span className="hidden sm:block">Website · Aplikasi · Cloud</span>
-        </div>
+        <ul className="animate-rise mt-10 hidden flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13px] text-faint [animation-delay:440ms] sm:flex">
+          <li>Tanpa biaya konsultasi</li>
+          <li>Balasan di hari kerja</li>
+          <li>Serah terima kode</li>
+        </ul>
       </div>
     </section>
   );

@@ -6,6 +6,10 @@ export const SITE = {
   email: "halo@growtech.id",
   whatsapp: "6281234567890",
   whatsappDisplay: "+62 8xx-xxxx-xxxx",
+  instagram: "https://www.instagram.com/growtech.id",
+  tiktok: "https://www.tiktok.com/@growtech.id",
+  discord: "https://discord.gg/growtech",
+  github: "https://github.com/eKyyTRY/growtech",
 };
 
 export const whatsappLink = `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(

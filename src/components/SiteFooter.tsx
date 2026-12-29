@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { whatsappLink } from "@/lib/site";
+import { SITE, whatsappLink } from "@/lib/site";
 import { BackToTop } from "./BackToTop";
 import { CtaBand } from "./CtaBand";
 import { CopyEmail } from "./CopyEmail";
@@ -10,17 +10,18 @@ const footerColumns = [
   {
     title: "Layanan",
     links: [
-      ["Pengembangan Website", "/layanan"],
-      ["Aplikasi Mobile", "/aplikasi"],
-      ["Cloud & Infrastruktur", "/layanan"],
-      ["Video Company Profile", "/video"],
-      ["Konsultasi Teknologi", "/layanan"],
+      ["Pengembangan Website", "/layanan/pengembangan-website"],
+      ["Aplikasi Mobile", "/layanan/aplikasi-mobile"],
+      ["Cloud & Infrastruktur", "/layanan/cloud-infrastruktur"],
+      ["Video Company Profile", "/layanan/video-company-profile"],
+      ["Konsultasi Teknologi", "/layanan/konsultasi-teknologi"],
     ],
   },
   {
     title: "Perusahaan",
     links: [
       ["Tentang Kami", "/tentang"],
+      ["Testimoni & Klien", "/testimoni"],
       ["Proses Kerja", "/proses"],
       ["Blog & Insight", "/blog"],
       ["Kontak", "/kontak"],
@@ -39,86 +40,129 @@ const footerColumns = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-20">
+    <footer className="relative z-10 mt-6 sm:mt-10">
       <CtaBand />
 
-      <div className="mt-16 bg-footer text-footerfg">
-        <div className="container-x pb-5 pt-9 md:pt-10">
-          <div className="grid gap-9 lg:grid-cols-[1.55fr_repeat(3,1fr)] lg:gap-10">
+      <div className="mt-5 bg-footer text-footerfg sm:mt-8">
+        <div className="container-x pb-4 pt-6 sm:pt-8">
+          <div className="grid gap-5 sm:gap-8 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
             <div>
-              <Link href="/" className="inline-flex min-h-11 items-center gap-2.5" aria-label="GrowTech Innovation | Beranda">
-                <BrandLogo size={36} />
-                <span className="text-[19px] font-extrabold tracking-[-0.045em]">GrowTech.</span>
+              <Link href="/" className="inline-flex min-h-11 items-center gap-2" aria-label="GrowTech Innovation | Beranda">
+                <BrandLogo size={30} />
+                <span className="text-[18px] font-extrabold tracking-[-0.035em]">GrowTech.</span>
               </Link>
-              <p className="mt-4 max-w-[36ch] text-[14px] leading-[1.7] text-white/75">
-                Studio digital untuk website, aplikasi mobile, dan infrastruktur cloud,
-                dikerjakan oleh satu tim yang berpengalaman.
+              <p className="mt-2 max-w-[34ch] text-[13.5px] leading-[1.65] text-footerfg/90 sm:mt-3">
+                Kami buat website, aplikasi mobile, dan mengurus server.
+                Semua dikerjakan satu tim.
               </p>
 
-              <dl className="mt-6 grid gap-2.5 text-[13.5px]">
-                <div className="flex gap-3">
-                  <dt className="min-w-[72px] font-mono text-[12px] uppercase tracking-[0.08em] text-white/75">Email</dt>
-                  <dd className="font-medium text-white/80">
+              <dl className="mt-3 grid gap-0.5 text-[13px] sm:mt-4 sm:gap-2 lg:gap-1">
+                <div className="flex items-center gap-3">
+                  <dt className="min-w-[68px] text-[12.5px] text-footerfg/90">Email</dt>
+                  <dd className="min-w-0 font-medium text-footerfg/90">
                     <CopyEmail />
                   </dd>
                 </div>
-                <div className="flex gap-3">
-                  <dt className="min-w-[72px] font-mono text-[12px] uppercase tracking-[0.08em] text-white/75">WhatsApp</dt>
-                  <dd className="font-medium text-white/80">
+                <div className="flex items-center gap-3">
+                  <dt className="min-w-[68px] text-[12.5px] text-footerfg/90">WhatsApp</dt>
+                  <dd className="min-w-0 font-medium text-footerfg/90">
                     <a
                       href={whatsappLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center underline-offset-4 hover:underline lg:min-h-8"
                     >
                       Chat via WhatsApp
                     </a>
                   </dd>
                 </div>
-                <div className="flex gap-3">
-                  <dt className="min-w-[72px] font-mono text-[12px] uppercase tracking-[0.08em] text-white/75">Lokasi</dt>
-                  <dd className="font-medium text-white/80">Indonesia</dd>
+                <div className="flex items-center gap-3">
+                  <dt className="min-w-[68px] text-[12.5px] text-footerfg/90">Lokasi</dt>
+                  <dd className="min-w-0 font-medium text-footerfg/90">Indonesia</dd>
                 </div>
               </dl>
+
+              <div className="mt-4 sm:mt-5">
+                <p className="text-[12.5px] font-semibold text-footerfg/70">Media sosial</p>
+                <div className="mt-2 flex items-center gap-2">
+                  {[
+                    { href: SITE.instagram, label: "Instagram", icon: "instagram" },
+                    { href: SITE.tiktok, label: "TikTok", icon: "tiktok" },
+                    { href: SITE.discord, label: "Discord", icon: "discord" },
+                    { href: SITE.github, label: "GitHub", icon: "github" },
+                    { href: whatsappLink, label: "WhatsApp", icon: "whatsapp" },
+                  ].map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label}
+                      title={social.label}
+                      className="inline-flex size-11 items-center justify-center rounded-[10px] border border-footerfg/15 bg-footerfg/5 text-footerfg/85 transition-colors hover:border-footerfg/40 hover:bg-footerfg/10 hover:text-footerfg"
+                    >
+                      <Icon name={social.icon} size={18} />
+                    </a>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {footerColumns.map((column) => (
-              <nav key={column.title} aria-label={column.title}>
-                <h5 className="mb-2.5 font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-white/75">
-                  {column.title}
-                </h5>
-                <ul className="grid gap-1">
-                  {column.links.map(([label, href]) => (
-                    <li key={label}>
-                      <Link
-                        href={href}
-                        className="group inline-flex min-h-11 items-center gap-1.5 text-[14px] text-white/75 transition-colors hover:text-white"
-                      >
-                        <span className="h-px w-0 bg-white/60 transition-all duration-300 group-hover:w-3" />
-                        {label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
+            {/* Mobile: Layanan satu kolom penuh, Perusahaan & Bantuan berdampingan.
+                Desktop (lg): wrapper dilebur (contents) agar kembali 4 kolom seperti semula. */}
+            <div className="grid gap-5 sm:gap-8 lg:contents">
+              {footerColumns.slice(0, 1).map((column) => (
+                <nav key={column.title} aria-label={column.title}>
+                  <h5 className="mb-1 text-[13px] font-semibold text-footerfg/90 sm:mb-2">
+                    {column.title}
+                  </h5>
+                  <ul className="grid gap-0.5 sm:gap-1">
+                    {column.links.map(([label, href]) => (
+                      <li key={label}>
+                        <Link
+                          href={href}
+                          className="inline-flex min-h-11 items-center text-[13.5px] text-footerfg/90 transition-colors hover:text-footerfg lg:min-h-8"
+                        >
+                          {label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
+
+              <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-8 sm:gap-y-8 lg:contents">
+                {footerColumns.slice(1).map((column) => (
+                  <nav key={column.title} aria-label={column.title} className="min-w-0">
+                    <h5 className="mb-1 text-[13px] font-semibold text-footerfg/90 sm:mb-2">
+                      {column.title}
+                    </h5>
+                    <ul className="grid gap-0.5 sm:gap-1">
+                      {column.links.map(([label, href]) => (
+                        <li key={label}>
+                          <Link
+                            href={href}
+                            className="inline-flex min-h-11 items-center text-[13.5px] leading-snug text-footerfg/90 transition-colors hover:text-footerfg lg:min-h-8"
+                          >
+                            {label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="mt-6 flex flex-col gap-4 border-t border-white/10 pt-4 font-mono text-[12px] tracking-[0.04em] text-white/75 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-3 border-t border-footerfg/10 pt-3 text-[12.5px] text-footerfg/90 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-4">
             <span>© 2026 GrowTech Innovation. Seluruh hak cipta dilindungi.</span>
-            <div className="flex flex-wrap items-center gap-5">
-              <Link href="/kebijakan-privasi" className="inline-flex min-h-11 items-center transition-colors hover:text-white/80">
+            <div className="flex flex-wrap items-center gap-4">
+              <Link href="/kebijakan-privasi" className="inline-flex min-h-11 items-center transition-colors hover:text-footerfg lg:min-h-8">
                 Privasi
               </Link>
-              <Link href="/syarat-ketentuan" className="inline-flex min-h-11 items-center transition-colors hover:text-white/80">
+              <Link href="/syarat-ketentuan" className="inline-flex min-h-11 items-center transition-colors hover:text-footerfg lg:min-h-8">
                 Ketentuan
-              </Link>
-              <Link
-                href="/admin"
-                className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-white/80"
-              >
-                <Icon name="lock" size={11} />
-                Admin
               </Link>
               <BackToTop />
             </div>

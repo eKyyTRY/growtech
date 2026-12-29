@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/CtaBand";
 import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
@@ -11,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Pertanyaan yang sering diajukan seputar pengerjaan website, aplikasi, harga, dan dukungan GrowTech.",
+    "Jawaban untuk pertanyaan umum seputar pengerjaan website, aplikasi, harga, dan dukungan GrowTech.",
 };
 
 export default async function FaqPage() {
@@ -23,10 +22,10 @@ export default async function FaqPage() {
         eyebrow="FAQ"
         title={
           <>
-            Jawaban cepat untuk <span className="grad-text">pertanyaan umum</span>.
+            Pertanyaan yang sering <span className="text-accent">ditanyakan</span>.
           </>
         }
-        description="Kami rangkum hal yang paling sering ditanyakan sebelum memulai proyek. Kalau belum terjawab, tim kami siap membantu lewat WhatsApp atau email."
+        description="Kami kumpulkan pertanyaan yang paling sering muncul sebelum proyek dimulai. Kalau belum terjawab, hubungi kami lewat WhatsApp atau email."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "FAQ" }]}
         actions={
           <Link href="/kontak" className="btn group">
@@ -37,7 +36,6 @@ export default async function FaqPage() {
       />
 
       <FaqSection faqs={faqs} showIntro={false} />
-      <CtaBand />
     </main>
   );
 }

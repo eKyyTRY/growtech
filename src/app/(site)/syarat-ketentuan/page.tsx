@@ -10,7 +10,7 @@ export default function SyaratKetentuanPage() {
   return (
     <LegalDoc
       eyebrow="Syarat & Ketentuan"
-      title="Aturan main yang jelas sejak awal."
+      title="Ketentuan kerja sama."
       description="Dokumen ini mengatur penggunaan situs GrowTech dan dasar kerja sama untuk proyek yang kami kerjakan. Setiap proyek tetap memiliki penawaran tertulis tersendiri."
       updated="11 Desember 2026"
       sections={[

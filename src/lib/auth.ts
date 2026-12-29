@@ -1,29 +1,12 @@
-import {
-  createHash,
-  createHmac,
-  randomBytes,
-  scrypt,
-  timingSafeEqual,
-  type ScryptOptions,
-} from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import argon2 from "argon2";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { pool, query } from "@/lib/db";
-import { SITE } from "@/lib/site";
 
 const COOKIE_NAME = "gt_admin";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
 const RESET_TOKEN_MINUTES = 15;
-const SCRYPT_N = 16384;
-const SCRYPT_R = 8;
-const SCRYPT_P = 1;
-const SCRYPT_KEY_LENGTH = 64;
-const SCRYPT_OPTIONS: ScryptOptions = {
-  N: SCRYPT_N,
-  r: SCRYPT_R,
-  p: SCRYPT_P,
-  maxmem: 64 * 1024 * 1024,
-};
 
 type AdminCredential = {
   id: number;
@@ -33,11 +16,11 @@ type AdminCredential = {
 };
 
 function adminPassword(): string {
-  return process.env.ADMIN_PASSWORD ?? "growtech";
+  return process.env.ADMIN_PASSWORD ?? "password123";
 }
 
 function defaultAdminEmail(): string {
-  return (process.env.ADMIN_EMAIL?.trim() || SITE.email).toLowerCase();
+  return (process.env.ADMIN_EMAIL?.trim() || "growtechinnovationid@gmail.com").toLowerCase();
 }
 
 function sessionSecret(): string {
@@ -64,52 +47,14 @@ function safeEqualText(a: string, b: string): boolean {
   return timingSafeEqual(left, right);
 }
 
-function deriveKey(
-  password: string,
-  salt: Buffer,
-  keyLength: number,
-  options: ScryptOptions
-): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    scrypt(password, salt, keyLength, options, (error, derivedKey) => {
-      if (error) reject(error);
-      else resolve(derivedKey);
-    });
-  });
-}
-
 async function hashPassword(password: string): Promise<string> {
-  const salt = randomBytes(16);
-  const derived = await deriveKey(password, salt, SCRYPT_KEY_LENGTH, SCRYPT_OPTIONS);
-  return [
-    "scrypt",
-    SCRYPT_N,
-    SCRYPT_R,
-    SCRYPT_P,
-    salt.toString("base64url"),
-    derived.toString("base64url"),
-  ].join("$");
+  return argon2.hash(password, { type: argon2.argon2id });
 }
 
 async function verifyPasswordHash(password: string, stored: string): Promise<boolean> {
-  const parts = stored.split("$");
-  if (parts.length !== 6 || parts[0] !== "scrypt") return false;
-  const n = Number(parts[1]);
-  const r = Number(parts[2]);
-  const p = Number(parts[3]);
-  if (!Number.isInteger(n) || !Number.isInteger(r) || !Number.isInteger(p)) return false;
-  if (n <= 0 || r <= 0 || p <= 0 || n > 1_048_576 || r > 32 || p > 16) return false;
+  if (!stored.startsWith("$argon2id$")) return false;
   try {
-    const salt = Buffer.from(parts[4], "base64url");
-    const expected = Buffer.from(parts[5], "base64url");
-    if (salt.length < 8 || expected.length < 16) return false;
-    const derived = await deriveKey(password, salt, expected.length, {
-      N: n,
-      r,
-      p,
-      maxmem: 64 * 1024 * 1024,
-    });
-    return safeEqual(derived.toString("base64url"), expected.toString("base64url"));
+    return await argon2.verify(stored, password);
   } catch {
     return false;
   }
@@ -131,7 +76,7 @@ export async function ensureAdminCredential(): Promise<AdminCredential> {
   const created = await query<AdminCredential>(
     "select id, email, password_hash, session_version from admin_credentials where id = 1"
   );
-  if (!created[0]) throw new Error("Kredensial admin tidak dapat dibuat.");
+  if (!created[0]) throw new Error("Kredensial tidak dapat dibuat.");
   return created[0];
 }
 
@@ -139,6 +84,13 @@ export async function verifyPassword(input: string): Promise<boolean> {
   if (typeof input !== "string" || input.length === 0 || input.length > 256) return false;
   const credential = await ensureAdminCredential();
   return verifyPasswordHash(input, credential.password_hash);
+}
+
+export async function verifyLogin(emailInput: string, passwordInput: string): Promise<boolean> {
+  const credential = await ensureAdminCredential();
+  const emailOk = safeEqualText(emailInput.trim().toLowerCase(), credential.email.trim().toLowerCase());
+  const passwordOk = await verifyPassword(passwordInput);
+  return emailOk && passwordOk;
 }
 
 export function validateNewPassword(
@@ -164,22 +116,26 @@ export async function updateAdminPassword(password: string): Promise<number> {
      returning session_version`,
     [hash]
   );
-  if (!rows[0]) throw new Error("Kredensial admin tidak ditemukan.");
+  if (!rows[0]) throw new Error("Kredensial tidak ditemukan.");
   return rows[0].session_version;
 }
 
-export async function createSession(version?: number): Promise<void> {
+export async function createSession(version?: number, remember = true): Promise<void> {
   const sessionVersion = version ?? (await ensureAdminCredential()).session_version;
   const expires = Date.now() + MAX_AGE_SECONDS * 1000;
   const payload = `${expires}.${sessionVersion}`;
   const token = `${payload}.${sign(payload)}`;
-  (await cookies()).set(COOKIE_NAME, token, {
+  const options = {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "lax" as const,
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: MAX_AGE_SECONDS,
-  });
+  };
+  (await cookies()).set(
+    COOKIE_NAME,
+    token,
+    remember ? { ...options, maxAge: MAX_AGE_SECONDS } : options
+  );
 }
 
 export async function destroySession(): Promise<void> {
@@ -211,7 +167,7 @@ export async function isAdmin(): Promise<boolean> {
 }
 
 export async function requireAdmin(): Promise<void> {
-  if (!(await isAdmin())) redirect("/admin/login");
+  if (!(await isAdmin())) redirect("/login");
 }
 
 /* ------------------------------------------------------------------ */

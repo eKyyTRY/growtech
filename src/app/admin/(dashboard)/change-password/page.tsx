@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 type PageProps = { searchParams: Promise<{ saved?: string; error?: string }> };
 
 const securityNotes = [
-  "Password disimpan sebagai hash scrypt dengan salt acak, bukan teks asli.",
+  "Password disimpan sebagai hash Argon2id dengan salt acak, bukan teks asli.",
   "Cookie sesi memakai HttpOnly, SameSite=Lax, Secure di produksi, dan tanda tangan HMAC-SHA256.",
   "Perubahan password menaikkan versi sesi sehingga cookie sesi lama dan perangkat lain langsung tidak berlaku.",
   "Tautan reset berlaku 15 menit, sekali pakai, dan disimpan sebagai hash token di database.",

@@ -50,17 +50,18 @@ export function AdminFormSkeleton({ fields = 5 }: { fields?: number }) {
 
 export function AuthCardSkeleton({ fields = 1 }: { fields?: number }) {
   return (
-    <main className="grid min-h-screen place-items-center bg-page px-5 py-16">
+    <main className="auth-shell grid min-h-screen place-items-center bg-page px-5 py-16">
       <div className="w-full max-w-[420px]" aria-busy="true" aria-live="polite">
         <p className="sr-only">Memuat halaman...</p>
-        <div className="mb-8 flex flex-col items-center" aria-hidden="true">
+        <div className="mb-6 flex flex-col items-center" aria-hidden="true">
           <div className="h-5 w-28 rounded bg-soft" />
-          <div className="mt-3 h-3 w-24 rounded bg-soft" />
+          <div className="mt-2 h-3 w-24 rounded bg-soft" />
         </div>
-        <div className="card p-6 md:p-8" aria-hidden="true">
-          <div className="h-7 w-40 rounded bg-soft" />
-          <div className="mt-3 h-4 w-full rounded bg-soft" />
-          <div className="mt-6 grid gap-4">
+        <div className="card p-7 md:p-9" aria-hidden="true">
+          <div className="mx-auto size-12 rounded-2xl bg-soft" />
+          <div className="mx-auto mt-5 h-7 w-48 rounded bg-soft" />
+          <div className="mx-auto mt-3 h-4 w-64 max-w-full rounded bg-soft" />
+          <div className="mt-7 grid gap-4">
             {Array.from({ length: fields }).map((_, index) => (
               <div key={index}>
                 <div className="h-3 w-24 rounded bg-soft" />
@@ -68,7 +69,7 @@ export function AuthCardSkeleton({ fields = 1 }: { fields?: number }) {
               </div>
             ))}
           </div>
-          <div className="mt-6 h-11 w-full rounded-xl bg-soft" />
+          <div className="mt-6 h-12 w-full rounded-xl bg-soft" />
         </div>
       </div>
     </main>

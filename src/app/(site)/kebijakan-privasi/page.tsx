@@ -11,7 +11,7 @@ export default function KebijakanPrivasiPage() {
   return (
     <LegalDoc
       eyebrow="Kebijakan Privasi"
-      title="Data Anda, kami jaga dengan serius."
+      title="Cara kami menjaga data Anda."
       description="Dokumen ini menjelaskan data apa yang kami kumpulkan lewat situs dan formulir kontak, bagaimana data itu dipakai, serta hak Anda atas data tersebut."
       updated="11 Desember 2026"
       sections={[

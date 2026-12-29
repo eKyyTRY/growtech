@@ -48,7 +48,7 @@ export function HeroVisual() {
               <div className="relative rounded-[17px] bg-[#0b0b0b] px-[8px] pb-[9px] pt-[15px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]">
                 <span
                   aria-hidden="true"
-                  className="absolute left-1/2 top-[7px] size-[5px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#6b7a70,#1c251f)] ring-1 ring-black"
+                  className="absolute left-1/2 top-[7px] size-[5px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#9a9a9a,#222222)] ring-1 ring-black"
                 />
                 <div className="relative aspect-[3/2] overflow-hidden rounded-[8px] bg-alt">
                   <div ref={photo} className="absolute inset-0 will-change-transform">
