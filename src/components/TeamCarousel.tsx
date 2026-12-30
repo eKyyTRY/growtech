@@ -243,7 +243,7 @@ const stackGroups: { label: string; items: Tech[] }[] = [
   },
 ];
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 2000;
 
 function TechChip({ tech }: { tech: Tech }) {
   return (
