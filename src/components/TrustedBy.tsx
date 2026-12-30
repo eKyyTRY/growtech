@@ -25,7 +25,11 @@ export function TrustedBy() {
   return (
     <section aria-labelledby="trusted-title" className="border-b border-line bg-page">
       <div className="container-x py-8 md:py-10">
-        <div className="flex items-center justify-between gap-4" data-reveal="0">
+        <div
+          className="flex items-center justify-between gap-4"
+          data-reveal="0"
+          suppressHydrationWarning
+        >
           <div>
             <p className="eyebrow">Bidang bisnis</p>
             <h2
@@ -45,7 +49,11 @@ export function TrustedBy() {
           </button>
         </div>
 
-        <div className="trusted-marquee mt-5 overflow-hidden border-y border-line py-4" data-reveal="1">
+        <div
+          className="trusted-marquee mt-5 overflow-hidden border-y border-line py-4"
+          data-reveal="1"
+          suppressHydrationWarning
+        >
           <div className={`trusted-track ${paused ? "is-paused" : ""}`}>
             {[0, 1].map((copy) => (
               <ul

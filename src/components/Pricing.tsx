@@ -11,7 +11,29 @@ const assurances = [
 
 const planIcons = ["rocket", "globe", "dashboard", "layers"];
 
+function splitPrice(price: string) {
+  const parts = price.split(/\s*[–—]\s*|\s+-\s+/);
+  if (parts.length < 2) return { from: price, to: null };
+  return { from: parts[0], to: parts.slice(1).join(" – ") };
+}
+
+function Money({ value }: { value: string }) {
+  const match = value.match(/^(Rp)(.+)$/);
+  if (!match) return <>{value}</>;
+  return (
+    <>
+      <span className="mr-0.5 align-baseline text-[0.62em] font-bold tracking-normal opacity-70">
+        {match[1]}
+      </span>
+      {match[2]}
+    </>
+  );
+}
+
 export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?: boolean }) {
+  const markedIndex = plans.findIndex((plan) => plan.highlighted);
+  const featuredIndex = markedIndex >= 0 ? markedIndex : plans.length - 1;
+
   return (
     <section
       id="harga"
@@ -29,12 +51,13 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
       <div className="container-x relative">
         {showIntro && (
           <div
-            className="mb-5 flex flex-col gap-5 md:mb-8 md:flex-row md:items-end md:justify-between"
-            data-reveal="0"
-            data-reveal-dir="left"
-          >
+            className="mb-6 flex flex-col gap-5 md:mb-9 md:flex-row md:items-end md:justify-between"
+            data-reveal="0">
             <div className="max-w-[680px]">
-              <p className="eyebrow">Paket &amp; Harga</p>
+              <p className="eyebrow inline-flex items-center gap-2">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
+                Paket &amp; Harga
+              </p>
               <h2 className="mt-3 text-[clamp(28px,3.6vw,46px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">
                 Pilih paket yang paling dekat dengan kebutuhan Anda.
               </h2>
@@ -44,7 +67,7 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
               </p>
             </div>
 
-            <div className="hidden flex-none items-center gap-3 rounded-2xl border border-line bg-page px-4 py-3 md:flex">
+            <div className="hidden flex-none items-center gap-3 rounded-2xl border border-line bg-card/80 px-4 py-3 backdrop-blur-sm md:flex">
               <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
                 <Icon name="shield" size={18} />
               </span>
@@ -63,102 +86,179 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
             </p>
           </div>
         ) : (
-          /* Mobile: daftar ramping dengan garis pemisah. Desktop: grid 4 kolom. */
-          <div className="border-t border-line md:grid md:grid-cols-2 md:gap-4 md:border-t-0 xl:grid-cols-4">
-            {plans.map((plan, index) => (
-              <article
-                key={plan.id}
-                className="group relative flex flex-col border-b border-line py-6 md:rounded-2xl md:border md:border-line md:bg-page md:p-6 md:transition md:duration-300 md:hover:border-strong"
-                data-reveal={index + 1}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-5 top-0 hidden h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100 md:block"
-                />
+          <>
+            {plans.length > 1 && (
+              <p className="mb-3 flex items-center gap-2 text-[12px] font-medium text-faint md:hidden">
+                <Icon name="arrow" size={13} />
+                Geser untuk melihat paket lainnya
+              </p>
+            )}
+            <div data-reveal-group
+              className="pricing-track flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+            {plans.map((plan, index) => {
+              const isFeatured = index === featuredIndex;
+              const { from, to } = splitPrice(plan.price);
+              const chip = isFeatured ? "border-accent-fg/15 bg-accent-fg/10 text-accent-fg/85" : "border-line bg-card/80 text-muted";
+              const mutedText = isFeatured ? "text-accent-fg/70" : "text-muted";
+              const faintText = isFeatured ? "text-accent-fg/55" : "text-faint";
+              const borderLine = isFeatured ? "border-accent-fg/15" : "border-line";
 
-                <div className="hidden items-center justify-between md:flex">
-                  <span className="text-[12.5px] font-semibold text-faint">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="grid size-9 place-items-center rounded-xl border border-line bg-card text-accent transition-colors group-hover:border-accent/40">
-                    <Icon name={planIcons[index % planIcons.length]} size={17} />
-                  </span>
-                </div>
+              return (
+                <article
+                  key={plan.id}
+                  className={`group relative flex w-[85%] min-w-0 flex-none snap-start flex-col overflow-hidden rounded-[26px] border p-5 transition-[border-color,box-shadow,transform] duration-300 motion-safe:hover:-translate-y-1 sm:p-6 md:w-auto xl:p-5 2xl:p-6 ${
+                    isFeatured
+                      ? "border-accent bg-accent text-accent-fg shadow-[0_32px_70px_-38px_rgba(0,0,0,0.65)] hover:shadow-[0_38px_80px_-36px_rgba(0,0,0,0.7)]"
+                      : "border-line bg-gradient-to-b from-card to-page hover:border-strong hover:shadow-[0_26px_60px_-34px_rgba(0,0,0,0.4)]"
+                  }`}
+                  data-reveal={index + 1}
+                >
+                  <div
+                    aria-hidden="true"
+                    className={`pattern-dots pointer-events-none absolute inset-0 opacity-[0.14] ${isFeatured ? "invert" : ""}`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute -right-16 -top-20 size-44 rounded-full blur-2xl transition-opacity duration-500 ${
+                      isFeatured ? "bg-accent-fg/10" : "bg-accent-soft opacity-0 group-hover:opacity-80"
+                    }`}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-x-6 top-0 h-px origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100 ${
+                      isFeatured ? "bg-accent-fg/50" : "bg-accent"
+                    }`}
+                  />
 
-                <h3 className="text-[17px] font-bold tracking-[-0.025em] md:mt-4 md:text-[19px]">
-                  {plan.name}
-                </h3>
-                <p className="mt-0.5 text-[13px] leading-[1.5] text-muted md:mt-1">
-                  {plan.audience}
-                </p>
-
-                <div className="mt-3.5 flex flex-wrap items-baseline gap-x-1.5 md:mt-4">
-                  <b className="text-[clamp(21px,5.4vw,24px)] font-extrabold leading-[1.12] tracking-[-0.035em] md:text-[clamp(24px,2.2vw,29px)]">
-                    {plan.price}
-                  </b>
-                  {plan.price_note && (
-                    <span className="text-[13px] text-faint md:text-[12.5px]">{plan.price_note}</span>
-                  )}
-                </div>
-
-                {/* Mobile: fitur jadi chips ringkas. Desktop: daftar bullet. */}
-                <ul className="mt-4 flex flex-wrap gap-1.5 md:hidden">
-                  {plan.features.slice(0, 4).map((feature) => (
-                    <li
-                      key={feature}
-                      className="rounded-full border border-line bg-page px-3 py-1.5 text-[12px] leading-none text-muted"
+                  <div className="relative flex items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className={`text-[12px] font-semibold tabular-nums tracking-[0.12em] ${faintText}`}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {isFeatured && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-fg/20 bg-accent-fg/10 px-2.5 py-1 text-[12px] font-semibold leading-none text-accent-fg">
+                          <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+                          {plan.highlighted ? "Pilihan populer" : "Dibuat khusus"}
+                        </span>
+                      )}
+                    </span>
+                    <span
+                      className={`grid size-10 flex-none place-items-center rounded-2xl border transition-transform duration-300 group-hover:scale-105 ${
+                        isFeatured
+                          ? "border-accent-fg/15 bg-accent-fg/10 text-accent-fg"
+                          : "border-line bg-card text-accent"
+                      }`}
                     >
-                      {feature}
-                    </li>
-                  ))}
-                  {plan.features.length > 4 && (
-                    <li className="rounded-full border border-line bg-page px-3 py-1.5 text-[12px] leading-none text-muted">
-                      Lainnya...
-                    </li>
-                  )}
-                </ul>
+                      <Icon name={planIcons[index % planIcons.length]} size={18} />
+                    </span>
+                  </div>
 
-                <ul className="mt-5 hidden flex-1 content-start gap-2.5 md:grid">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-[13.5px] leading-[1.5] text-muted">
-                      <Icon name="check" size={15} className="mt-0.5 flex-none text-accent" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                  <h3 className="relative mt-4 text-[19px] font-bold tracking-[-0.03em] md:text-[20px]">
+                    {plan.name}
+                  </h3>
+                  <p className={`relative mt-1 text-[13px] leading-[1.5] md:min-h-[39px] ${mutedText}`}>
+                    {plan.audience}
+                  </p>
 
-                <div className="mt-auto pt-5">
-                  <Link
-                    href="/kontak"
-                    className="inline-flex min-h-11 items-center justify-center rounded-full border border-line px-5 text-[13.5px] font-semibold text-ink transition-colors hover:border-strong hover:bg-soft md:hidden"
-                  >
-                    {plan.cta_label}
-                  </Link>
-                  <Link href="/kontak" className="btn group/cta hidden w-full md:inline-flex">
-                    {plan.cta_label}
-                    <Icon
-                      name="arrow"
-                      size={15}
-                      className="transition-transform group-hover/cta:translate-x-1"
-                    />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+                  <div className={`relative mt-5 border-t border-dashed pt-4 ${borderLine}`}>
+                    <p className={`text-[12px] font-semibold uppercase tracking-[0.12em] ${faintText}`}>
+                      {to ? "Estimasi proyek" : "Biaya"}
+                    </p>
+                    <div className="mt-1.5">
+                      <b className="block text-[clamp(26px,2.4vw,32px)] font-extrabold leading-[1.05] tracking-[-0.04em] tabular-nums">
+                        <Money value={from} />
+                      </b>
+                      {(to || plan.price_note) && (
+                        <span className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
+                          {to && (
+                            <span className={`text-[17px] font-bold leading-tight tracking-[-0.025em] tabular-nums ${isFeatured ? "text-accent-fg" : "text-ink"}`}>
+                              <span className={`mr-1 font-medium ${faintText}`}>–</span>
+                              <Money value={to} />
+                            </span>
+                          )}
+                          {plan.price_note && (
+                            <span className={`text-[12.5px] font-medium ${faintText}`}>
+                              {plan.price_note}
+                            </span>
+                          )}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Mobile: fitur jadi chips ringkas. Desktop: daftar centang. */}
+                  <ul className="relative mt-4 flex flex-wrap gap-1.5 md:hidden">
+                    {plan.features.slice(0, 4).map((feature) => (
+                      <li
+                        key={feature}
+                        className={`rounded-full border px-2.5 py-1.5 text-[12px] leading-none ${chip}`}
+                      >
+                        {feature}
+                      </li>
+                    ))}
+                    {plan.features.length > 4 && (
+                      <li className={`rounded-full border px-2.5 py-1.5 text-[12px] leading-none ${chip}`}>
+                        +{plan.features.length - 4} lainnya
+                      </li>
+                    )}
+                  </ul>
+
+                  <ul className="relative mt-5 hidden flex-1 content-start gap-2.5 md:grid">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className={`flex items-start gap-2.5 text-[13.5px] leading-[1.45] ${isFeatured ? "text-accent-fg/80" : "text-muted"}`}
+                      >
+                        <span
+                          className={`mt-px grid size-[18px] flex-none place-items-center rounded-full ${
+                            isFeatured ? "bg-accent-fg/15 text-accent-fg" : "bg-accent-soft text-accent"
+                          }`}
+                        >
+                          <Icon name="check" size={11} />
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="relative mt-auto pt-6">
+                    <Link
+                      href="/kontak"
+                      className={`group/cta flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-[12px] font-semibold leading-tight transition-colors sm:px-4 2xl:text-[12.5px] ${
+                        isFeatured
+                          ? "border-transparent bg-accent-fg text-accent hover:bg-accent-fg/90"
+                          : "border-transparent bg-accent text-accent-fg hover:bg-accent-2"
+                      }`}
+                    >
+                      <span className="min-w-0 text-left">{plan.cta_label}</span>
+                      <span
+                        className={`grid size-7 flex-none place-items-center rounded-full transition-transform duration-300 group-hover/cta:translate-x-0.5 ${
+                          isFeatured ? "bg-accent/10 text-accent" : "bg-accent-fg/10 text-accent-fg"
+                        }`}
+                      >
+                        <Icon name="arrow" size={13} />
+                      </span>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+            </div>
+          </>
         )}
 
         <div
-          className="mt-5 grid divide-y divide-line border-y border-line md:mt-6 md:grid-cols-3 md:gap-3 md:divide-y-0 md:border-0"
-          data-reveal="0"
-        >
+          className="mt-6 grid overflow-hidden rounded-[22px] border border-line bg-page/70 backdrop-blur-sm md:grid-cols-3"
+          data-reveal="0">
           {assurances.map(([title, description], index) => (
             <div
               key={title}
-              className="flex items-start gap-3 py-3.5 md:rounded-xl md:border md:border-line md:bg-page md:p-5"
+              className={`flex items-start gap-3 p-4 md:p-5 ${
+                index > 0 ? "border-t border-line md:border-l md:border-t-0" : ""
+              }`}
             >
-              <span className="grid size-7 flex-none place-items-center rounded-lg bg-accent-soft text-accent md:size-8">
-                <Icon name={index === 2 ? "shield" : "check"} size={15} />
+              <span className="grid size-9 flex-none place-items-center rounded-xl bg-accent-soft text-accent">
+                <Icon name={index === 2 ? "shield" : "check"} size={16} />
               </span>
               <div>
                 <h4 className="text-[13.5px] font-semibold md:text-[14px]">{title}</h4>

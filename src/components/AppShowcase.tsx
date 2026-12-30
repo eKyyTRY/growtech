@@ -43,7 +43,7 @@ export function AppShowcase({ showIntro = true }: { showIntro?: boolean }) {
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <div>
           {showIntro ? (
-            <div data-reveal="0" data-reveal-dir="left">
+            <div data-reveal="0">
               <p className="eyebrow">Aplikasi Mobile</p>
               <h2 className="mt-3 text-[clamp(30px,3.9vw,46px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">
                 Aplikasi Android dan iOS yang mudah dipakai.
@@ -91,9 +91,7 @@ export function AppShowcase({ showIntro = true }: { showIntro?: boolean }) {
         <div
           className="relative mx-auto w-full max-w-[420px]"
           aria-hidden="true"
-          data-reveal="2"
-          data-reveal-dir="right"
-        >
+          data-reveal="2">
           <div className="relative overflow-hidden rounded-[32px] border border-line bg-[#050b07] px-4 pb-5 pt-9 sm:px-8 sm:pb-6 sm:pt-10">
             <div className="phone-aura pointer-events-none absolute inset-0" />
             <div className="pattern-dots pointer-events-none absolute inset-0 opacity-20" />

@@ -1,57 +1,289 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
-const team = [
+type Tech = { name: string; slug: string };
+
+type Member = {
+  name: string;
+  initials: string;
+  role: string;
+  tagline: string;
+  bio: string;
+  stack: Tech[];
+};
+
+const team: Member[] = [
   {
-    initials: "MF",
-    name: "Moh. Febri Nurdiansyah",
+    name: "Febri",
+    initials: "FB",
     role: "Chief Marketing Officer",
+    tagline: "Strategi & pertumbuhan",
     bio: "Mengatur strategi pemasaran, konten, dan cara GrowTech memperkenalkan layanan ke calon klien. Fokusnya memastikan pesan yang disampaikan sesuai kebutuhan bisnis dan mudah dipahami.",
+    stack: [
+      { name: "Meta Ads", slug: "meta" },
+      { name: "Google Ads", slug: "googleads" },
+      { name: "Google Analytics", slug: "googleanalytics" },
+      { name: "Semrush", slug: "semrush" },
+      { name: "Mailchimp", slug: "mailchimp" },
+      { name: "Buffer", slug: "buffer" },
+      { name: "Canva", slug: "canva" },
+      { name: "Notion", slug: "notion" },
+    ],
   },
   {
-    initials: "MR",
-    name: "Muhamad Rezky Ananda Putra",
+    name: "Eky",
+    initials: "EK",
     role: "Chief Technology Officer",
+    tagline: "Kode & arsitektur",
     bio: "Mengarahkan pilihan teknologi dan mutu pengerjaan proyek. Ikut meninjau struktur aplikasi, keamanan, dan kesiapan sistem sebelum dirilis ke pengguna.",
+    stack: [
+      { name: "TypeScript", slug: "ts" },
+      { name: "JavaScript", slug: "js" },
+      { name: "React", slug: "react" },
+      { name: "Next.js", slug: "nextjs" },
+      { name: "Node.js", slug: "nodejs" },
+      { name: "NestJS", slug: "nestjs" },
+      { name: "PostgreSQL", slug: "postgres" },
+      { name: "Prisma", slug: "prisma" },
+      { name: "Redis", slug: "redis" },
+      { name: "Docker", slug: "docker" },
+      { name: "Cloudflare", slug: "cloudflare" },
+      { name: "Git", slug: "git" },
+    ],
   },
   {
-    initials: "MF",
-    name: "Muhammad Fikri Sabilillah",
+    name: "Fikri",
+    initials: "FK",
     role: "Chief Financial Officer",
+    tagline: "Biaya & penawaran",
     bio: "Mengatur perhitungan biaya proyek, penawaran, dan alur pembayaran. Memastikan rincian biaya ditulis jelas dan disepakati sebelum pekerjaan dimulai.",
+    stack: [
+      { name: "Excel", slug: "excel" },
+      { name: "Google Sheets", slug: "sheets" },
+      { name: "QuickBooks", slug: "quickbooks" },
+      { name: "Xero", slug: "xero" },
+      { name: "Stripe", slug: "stripe" },
+      { name: "Wise", slug: "wise" },
+      { name: "Airtable", slug: "airtable" },
+      { name: "Notion", slug: "notion" },
+    ],
   },
   {
-    initials: "AB",
-    name: "Aswin Bagas Dewa Nala",
+    name: "Bagas",
+    initials: "BG",
     role: "Leader of Social Media Specialist",
+    tagline: "Konten & media sosial",
     bio: "Memimpin tim konten media sosial untuk klien. Menyusun jadwal unggahan, gaya visual, dan laporan performa supaya brand tetap aktif dan konsisten.",
+    stack: [
+      { name: "TikTok", slug: "tiktok" },
+      { name: "Instagram", slug: "instagram" },
+      { name: "Meta Ads", slug: "meta" },
+      { name: "YouTube", slug: "youtube" },
+      { name: "CapCut", slug: "capcut" },
+      { name: "Canva", slug: "canva" },
+      { name: "Buffer", slug: "buffer" },
+      { name: "Hootsuite", slug: "hootsuite" },
+    ],
   },
   {
-    initials: "MH",
-    name: "M. Hanif Fadlurrohman Hidayatullah",
+    name: "Hanif",
+    initials: "HN",
     role: "Leader of UI/UX Designer",
+    tagline: "Antarmuka & pengalaman",
     bio: "Memimpin proses desain antarmuka, dari wireframe sampai prototipe. Memastikan alur mudah dipahami dan tampilan konsisten di setiap halaman.",
+    stack: [
+      { name: "Figma", slug: "figma" },
+      { name: "Sketch", slug: "sketch" },
+      { name: "Framer", slug: "framer" },
+      { name: "Webflow", slug: "webflow" },
+      { name: "Photoshop", slug: "ps" },
+      { name: "Illustrator", slug: "ai" },
+      { name: "After Effects", slug: "ae" },
+      { name: "Premiere Pro", slug: "pr" },
+      { name: "Tailwind CSS", slug: "tailwind" },
+    ],
   },
   {
-    initials: "DP",
-    name: "Dhani Putra Setiyawan",
+    name: "Dhani",
+    initials: "DN",
     role: "Calon Network System Administrator",
+    tagline: "Server & jaringan",
     bio: "Membantu menyiapkan dan memantau server, domain, serta backup. Belajar langsung menangani konfigurasi jaringan dan keamanan dasar bersama tim.",
+    stack: [
+      { name: "Linux", slug: "linux" },
+      { name: "Ubuntu", slug: "ubuntu" },
+      { name: "Debian", slug: "debian" },
+      { name: "Nginx", slug: "nginx" },
+      { name: "Bash", slug: "bash" },
+      { name: "Cloudflare", slug: "cloudflare" },
+      { name: "Proxmox", slug: "proxmox" },
+      { name: "Docker", slug: "docker" },
+      { name: "Tailscale", slug: "tailscale" },
+      { name: "Grafana", slug: "grafana" },
+      { name: "Prometheus", slug: "prometheus" },
+      { name: "Wireshark", slug: "wireshark" },
+      { name: "Hetzner", slug: "hetzner" },
+    ],
   },
 ];
 
+const stackGroups: { label: string; items: Tech[] }[] = [
+  {
+    label: "Frontend",
+    items: [
+      { name: "TypeScript", slug: "ts" },
+      { name: "JavaScript", slug: "js" },
+      { name: "React", slug: "react" },
+      { name: "Next.js", slug: "nextjs" },
+      { name: "Vue", slug: "vue" },
+      { name: "Angular", slug: "angular" },
+      { name: "Nuxt", slug: "nuxt" },
+      { name: "Svelte", slug: "svelte" },
+      { name: "Astro", slug: "astro" },
+      { name: "Vite", slug: "vite" },
+      { name: "Tailwind CSS", slug: "tailwind" },
+      { name: "Sass", slug: "sass" },
+      { name: "HTML", slug: "html" },
+      { name: "CSS", slug: "css" },
+    ],
+  },
+  {
+    label: "Backend & Data",
+    items: [
+      { name: "Node.js", slug: "nodejs" },
+      { name: "NestJS", slug: "nestjs" },
+      { name: "PHP", slug: "php" },
+      { name: "Laravel", slug: "laravel" },
+      { name: "Python", slug: "python" },
+      { name: "Go", slug: "go" },
+      { name: "Rust", slug: "rust" },
+      { name: "Java", slug: "java" },
+      { name: "PostgreSQL", slug: "postgres" },
+      { name: "MySQL", slug: "mysql" },
+      { name: "MongoDB", slug: "mongodb" },
+      { name: "Redis", slug: "redis" },
+      { name: "Prisma", slug: "prisma" },
+      { name: "GraphQL", slug: "graphql" },
+      { name: "Supabase", slug: "supabase" },
+      { name: "Firebase", slug: "firebase" },
+    ],
+  },
+  {
+    label: "Mobile",
+    items: [
+      { name: "Flutter", slug: "flutter" },
+      { name: "Dart", slug: "dart" },
+      { name: "Kotlin", slug: "kotlin" },
+      { name: "Swift", slug: "swift" },
+      { name: "React Native", slug: "react" },
+    ],
+  },
+  {
+    label: "Cloud & DevOps",
+    items: [
+      { name: "Docker", slug: "docker" },
+      { name: "Kubernetes", slug: "kubernetes" },
+      { name: "Terraform", slug: "terraform" },
+      { name: "AWS", slug: "aws" },
+      { name: "Google Cloud", slug: "googlecloud" },
+      { name: "Azure", slug: "azure" },
+      { name: "Cloudflare", slug: "cloudflare" },
+      { name: "Vercel", slug: "vercel" },
+      { name: "Nginx", slug: "nginx" },
+      { name: "Linux", slug: "linux" },
+      { name: "Ubuntu", slug: "ubuntu" },
+      { name: "Debian", slug: "debian" },
+      { name: "Bash", slug: "bash" },
+      { name: "Git", slug: "git" },
+      { name: "GitHub", slug: "github" },
+      { name: "Grafana", slug: "grafana" },
+      { name: "Prometheus", slug: "prometheus" },
+      { name: "Postman", slug: "postman" },
+    ],
+  },
+  {
+    label: "Desain & Konten",
+    items: [
+      { name: "Figma", slug: "figma" },
+      { name: "Sketch", slug: "sketch" },
+      { name: "Framer", slug: "framer" },
+      { name: "Webflow", slug: "webflow" },
+      { name: "Photoshop", slug: "ps" },
+      { name: "Illustrator", slug: "ai" },
+      { name: "After Effects", slug: "ae" },
+      { name: "Premiere Pro", slug: "pr" },
+      { name: "Canva", slug: "canva" },
+      { name: "CapCut", slug: "capcut" },
+    ],
+  },
+  {
+    label: "Marketing & Bisnis",
+    items: [
+      { name: "Meta Ads", slug: "meta" },
+      { name: "Google Ads", slug: "googleads" },
+      { name: "Google Analytics", slug: "googleanalytics" },
+      { name: "Semrush", slug: "semrush" },
+      { name: "Mailchimp", slug: "mailchimp" },
+      { name: "Buffer", slug: "buffer" },
+      { name: "Hootsuite", slug: "hootsuite" },
+      { name: "TikTok", slug: "tiktok" },
+      { name: "Instagram", slug: "instagram" },
+      { name: "YouTube", slug: "youtube" },
+      { name: "Excel", slug: "excel" },
+      { name: "Google Sheets", slug: "sheets" },
+      { name: "QuickBooks", slug: "quickbooks" },
+      { name: "Xero", slug: "xero" },
+      { name: "Stripe", slug: "stripe" },
+      { name: "Wise", slug: "wise" },
+      { name: "Airtable", slug: "airtable" },
+      { name: "Notion", slug: "notion" },
+    ],
+  },
+];
+
+const AUTOPLAY_MS = 6000;
+
+function TechChip({ tech }: { tech: Tech }) {
+  return (
+    <li
+      title={tech.name}
+      className="group/tech inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-3 text-[13px] font-medium text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/tech/${tech.slug}.svg`}
+        alt=""
+        width={22}
+        height={22}
+        loading="lazy"
+        className="size-[22px] flex-none rounded-[5px] transition-transform duration-200 group-hover/tech:scale-110"
+      />
+      {tech.name}
+    </li>
+  );
+}
+
 export function TeamCarousel() {
   const [index, setIndex] = useState(0);
-  const member = team[index];
+  const [paused, setPaused] = useState(false);
 
   const go = (step: number) => {
     setIndex((current) => (current + step + team.length) % team.length);
   };
 
+  useEffect(() => {
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => {
+      setIndex((current) => (current + 1) % team.length);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [index, paused]);
+
   return (
-    <section id="tim" className="scroll-mt-32 border-t border-line pt-12">
+    <section id="tim" className="min-w-0 scroll-mt-32 border-t border-line pt-12">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-md bg-accent-soft px-2.5 py-1 text-[12px] font-semibold text-accent">
@@ -90,33 +322,72 @@ export function TeamCarousel() {
         </div>
       </div>
 
-      <div className="mt-6">
-        <div
-          key={index}
-          className="animate-rise relative overflow-hidden rounded-2xl border border-line bg-card p-6 shadow-[0_24px_48px_-40px_rgba(6,19,11,0.45)] md:p-8"
-        >
-          <div aria-hidden="true" className="pattern-dots pointer-events-none absolute inset-0 opacity-20" />
-          <span aria-hidden="true" className="spec-mark -left-[6px] -top-[6px] hidden md:block" />
-          <span aria-hidden="true" className="spec-mark -bottom-[6px] -right-[6px] hidden md:block" />
+      <div
+        className="mt-6"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onFocus={() => setPaused(true)}
+        onBlur={() => setPaused(false)}
+      >
+        <div className="overflow-hidden rounded-2xl">
+          <div
+            className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
+          >
+            {team.map((member, memberIndex) => {
+              const isActive = memberIndex === index;
+              return (
+                <article key={member.name} aria-hidden={!isActive} className="w-full shrink-0">
+                  <div className="relative overflow-hidden rounded-2xl border border-line bg-[#08090a] p-6 text-white md:p-8">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_top_left,black_10%,transparent_72%)]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-20 -top-24 size-72 rounded-full bg-emerald-400/10 blur-3xl"
+                    />
 
-          <div className="relative grid gap-6 sm:grid-cols-[210px_1fr] sm:gap-8 md:grid-cols-[230px_1fr]">
-            <div className="flex flex-col items-center justify-center text-center">
-              <span className="relative grid size-28 place-items-center rounded-full border border-line bg-accent-soft text-[28px] font-extrabold tracking-[-0.03em] text-accent">
-                <span aria-hidden="true" className="absolute inset-1.5 rounded-full border border-accent/25" />
-                {member.initials}
-              </span>
-              <h3 className="mt-4 text-[17px] font-bold leading-[1.3] tracking-[-0.02em]">
-                {member.name}
-              </h3>
-              <p className="mt-1.5 text-[12px] font-semibold leading-snug text-accent">
-                {member.role}
-              </p>
-            </div>
+                    <div className="relative">
+                      <div className="flex flex-wrap items-center gap-4">
+                        <span className="grid size-[72px] flex-none place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.10] to-white/[0.02] text-[24px] font-bold tracking-[-0.03em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                          {member.initials}
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="text-[22px] font-bold leading-tight tracking-[-0.03em] md:text-[24px]">
+                            {member.name}
+                          </h3>
+                          <p className="mt-1 text-[14px] text-white/65">{member.role}</p>
+                          <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-emerald-300/70">
+                            {member.tagline}
+                          </p>
+                        </div>
+                      </div>
 
-            <div className="border-t border-line pt-5 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
-              <p className="text-[12px] font-semibold text-faint">Peran di GrowTech</p>
-              <p className="mt-3 text-[15px] leading-[1.85] text-muted">{member.bio}</p>
-            </div>
+                      <p className="mt-6 max-w-[70ch] text-[15px] leading-[1.85] text-white/70">
+                        {member.bio}
+                      </p>
+
+                      <div className="mt-6 border-t border-white/10 pt-5">
+                        <div className="flex items-center justify-between gap-3">
+                          <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/40">
+                            Tech Stack
+                          </p>
+                          <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[12px] font-medium text-white/50">
+                            {member.stack.length} tools
+                          </span>
+                        </div>
+                        <ul className="mt-4 flex flex-wrap gap-2">
+                          {member.stack.map((tech) => (
+                            <TechChip key={tech.name} tech={tech} />
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
 
@@ -129,11 +400,60 @@ export function TeamCarousel() {
               aria-label={`Tampilkan ${item.name}`}
               aria-current={itemIndex === index}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                itemIndex === index
-                  ? "w-8 bg-accent"
-                  : "w-4 bg-strong hover:bg-faint"
+                itemIndex === index ? "w-8 bg-accent" : "w-4 bg-strong hover:bg-faint"
               }`}
             />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-14">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow">Teknologi</p>
+            <h2 className="mt-2 text-[clamp(22px,2.6vw,30px)] font-extrabold leading-[1.15] tracking-[-0.03em]">
+              Stack yang kami kuasai.
+            </h2>
+          </div>
+          <p className="max-w-[42ch] text-[13.5px] leading-[1.65] text-muted">
+            Dari frontend, backend, mobile, cloud, desain, sampai pemasaran. Kami pilih
+            teknologi yang paling pas untuk kebutuhan tiap proyek.
+          </p>
+        </div>
+
+        <div className="mt-7 grid gap-4">
+          {stackGroups.map((group) => (
+            <div
+              key={group.label}
+              className="rounded-2xl border border-line bg-card p-4 md:p-5"
+            >
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-[13px] font-bold uppercase tracking-[0.12em] text-ink">
+                  {group.label}
+                </h3>
+                <span className="text-[12px] text-faint">{group.items.length} teknologi</span>
+              </div>
+              <ul className="mt-3.5 flex flex-wrap gap-2">
+                {group.items.map((tech) => (
+                  <li
+                    key={`${group.label}-${tech.name}`}
+                    title={tech.name}
+                    className="group/tech flex items-center gap-2 rounded-lg border border-line bg-page py-1.5 pl-1.5 pr-2.5 text-[12.5px] font-medium text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-strong hover:text-ink"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/tech/${tech.slug}.svg`}
+                      alt=""
+                      width={20}
+                      height={20}
+                      loading="lazy"
+                      className="size-5 flex-none rounded-[4px] transition-transform duration-200 group-hover/tech:scale-110"
+                    />
+                    {tech.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
       </div>

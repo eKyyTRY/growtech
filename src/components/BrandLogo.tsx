@@ -22,9 +22,6 @@ export function BrandLogo({
         priority={priority}
         className="size-full"
       />
-      <span aria-hidden="true" className="brand-logo-shine">
-        <span className="brand-logo-streak" />
-      </span>
     </span>
   );
 }

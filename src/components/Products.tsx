@@ -108,9 +108,7 @@ export function Products() {
       <div className="container-x relative">
         <div
           className="relative mb-4 flex flex-col items-start justify-between gap-3 border-b border-line pb-4 sm:mb-6 sm:flex-row sm:items-end sm:gap-4 sm:pb-5"
-          data-reveal="0"
-          data-reveal-dir="left"
-        >
+          data-reveal="0">
           <div className="max-w-[620px]">
             <p className="eyebrow hidden md:inline-flex">Karya sendiri</p>
             <h2 className="text-[clamp(28px,3.6vw,46px)] font-extrabold leading-[1.1] tracking-[-0.035em] md:mt-3">
@@ -124,8 +122,7 @@ export function Products() {
           <div className="flex flex-wrap items-center gap-3">
             <span
               className="inline-flex flex-none items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-[12px] font-semibold text-muted"
-              data-reveal="1"
-            >
+              data-reveal="1">
               <span className="size-1.5 rounded-full bg-accent" />
               3 produk aktif
             </span>
@@ -145,7 +142,9 @@ export function Products() {
         </div>
 
         {/* Mobile: kartu ringkas yang bisa digeser. Desktop: grid 3 kolom. */}
-        <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+        <div
+          data-reveal-group
+          className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {products.map((product, index) => (
             <article
               key={product.name}

@@ -25,7 +25,7 @@ export function Process({ showIntro = true }: { showIntro?: boolean }) {
     <section id="proses" className="section-y relative overflow-hidden">
       <div className="container-x">
         {showIntro && (
-          <div className="mb-12 grid items-end gap-8 lg:grid-cols-[1fr_auto]" data-reveal="0" data-reveal-dir="left">
+          <div className="mb-12 grid items-end gap-8 lg:grid-cols-[1fr_auto]" data-reveal="0">
             <div className="max-w-[640px]">
               <p className="eyebrow">Proses Kerja</p>
               <h2 className="mt-3 text-[clamp(30px,3.9vw,48px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">

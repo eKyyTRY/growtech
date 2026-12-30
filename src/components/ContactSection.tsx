@@ -39,7 +39,7 @@ export function ContactSection({
       <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
       <div className="container-x relative">
         <div className="mx-auto grid max-w-[1000px] gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
-          <div data-reveal="0" data-reveal-dir="left">
+          <div className="relative" data-reveal="0">
             {showIntro && (
               <>
                 <p className="eyebrow">Hubungi Kami</p>
@@ -96,7 +96,7 @@ export function ContactSection({
             </div>
           </div>
 
-          <div className="relative" data-reveal="2" data-reveal-dir="right">
+          <div className="relative" data-reveal="2">
             <ContactForm services={services.map(({ id, title }) => ({ id, title }))} />
           </div>
         </div>

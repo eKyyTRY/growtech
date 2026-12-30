@@ -43,8 +43,8 @@ npm run dev
 - Dark mode tanpa flash (skrip tema pra-render)
 - Command palette pencarian halaman & artikel
 - Mega menu desktop + navigasi mobile
-- Scroll progress bar dan tombol kembali ke atas
-- Animasi count-up, rotating word, dan reveal
+- Tombol kembali ke atas
+- Animasi reveal dan rotasi judul hero
 - Floating WhatsApp CTA
 - Aksesibilitas: skip link, fokus terlihat, `aria` lengkap
 
@@ -56,7 +56,7 @@ npm run dev
 - Konten dari PostgreSQL, bukan hardcode
 - Panel admin untuk CRUD artikel, layanan, paket, FAQ, dan pesan masuk
 - Autentikasi cookie bertanda tangan + rate limit login
-- Video company profile berbasis Remotion + player di halaman `/video`
+- Video company profile berbasis Remotion + player di halaman layanan video
 - API route kontak dengan validasi sisi server
 - Type-safe query layer (`src/lib/content.ts`)
 - Desain token-based (CSS variables + Tailwind v4)
@@ -78,7 +78,7 @@ npm run dev
 | Bahasa | TypeScript 5.9 (strict) |
 | Database | PostgreSQL 16 via `embedded-postgres` |
 | Driver | `pg` (connection pool) |
-| Font | Space Grotesk, Inter, JetBrains Mono |
+| Font | Plus Jakarta Sans |
 
 ---
 
@@ -86,17 +86,17 @@ npm run dev
 
 | Rute | Isi |
 | --- | --- |
-| `/` | Hero, statistik, layanan, studi aplikasi, proses, harga, artikel, FAQ, kontak |
+| `/` | Hero, bidang bisnis, studi layanan, daftar layanan, studi aplikasi, produk, harga, artikel, FAQ, kontak |
 | `/layanan` | Detail kapabilitas: web, mobile, cloud, konsultasi |
-| `/aplikasi` | Studi alur kerja aplikasi mobile |
+| `/layanan/[slug]` | Halaman detail per layanan (website, aplikasi mobile, cloud, konsultasi, video) |
 | `/proses` | Empat tahap kerja dari ide sampai rilis |
-| `/harga` | Paket Starter, Pro, Bisnis, dan Kustom |
+| `/harga` | Paket harga dari database |
 | `/tentang` | Tim dan cara kerja |
+| `/testimoni` | Daftar klien dan testimoni |
 | `/blog` | Daftar artikel |
 | `/blog/[slug]` | Detail artikel |
 | `/faq` | Pertanyaan yang sering diajukan |
 | `/kontak` | Form kontak + kanal WhatsApp/email |
-| `/video` | Layanan video company profile + player animasi Remotion |
 | `/kebijakan-privasi`, `/syarat-ketentuan` | Dokumen legal |
 | `/admin` | Panel admin: ringkasan, artikel, layanan, paket, FAQ, pesan masuk |
 
@@ -187,7 +187,7 @@ Sesi disimpan pada cookie `httpOnly` bertanda tangan HMAC selama 7 hari. Login d
 
 Animasi company profile dibuat dengan [Remotion](https://remotion.dev) di folder `remotion/`.
 
-- **Preview interaktif:** halaman `/video` memakai `@remotion/player`, jadi video bisa diputar tanpa render.
+- **Preview interaktif:** halaman `/layanan/video-company-profile` memakai `@remotion/player`, jadi video bisa diputar tanpa render.
 - **Studio:** `npm run video:studio` membuka timeline visual untuk mengedit teks, warna, dan timing.
 - **Render MP4:** `npm run video:render` menghasilkan `out/company-profile.mp4` (1920×1080, 30 fps, 24 detik).
 

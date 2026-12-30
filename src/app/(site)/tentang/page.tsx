@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSidebar, DocsToc, type DocsItem } from "@/components/DocsNav";
 import { Icon } from "@/components/Icon";
+import { SITE } from "@/lib/site";
 import { TeamCarousel } from "@/components/TeamCarousel";
 
 export const metadata: Metadata = {
@@ -40,7 +41,7 @@ const profile = [
   ["Tanggal Berdiri", "Oktober 2026"],
   ["Bentuk", "Studio digital (tim)"],
   ["Domisili", "Indonesia"],
-  ["Email", "halo@growtech.id"],
+  ["Email", SITE.email],
   ["Status Legalitas", "Dokumen sedang disiapkan dan akan diperbarui di halaman ini"],
 ] as const;
 

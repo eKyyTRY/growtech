@@ -35,9 +35,3 @@ export type Faq = {
   answer: string;
 };
 
-export type SearchItem = {
-  label: string;
-  description: string;
-  href: string;
-  group: string;
-};

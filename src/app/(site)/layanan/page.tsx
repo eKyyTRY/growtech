@@ -115,7 +115,7 @@ export default async function LayananPage() {
       <section className="section-y relative overflow-hidden">
         <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
         <div className="container-x relative grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div data-reveal="0" data-reveal-dir="left">
+          <div data-reveal="0">
             <p className="eyebrow">Kapabilitas</p>
             <h2 className="mt-3 text-[clamp(28px,3.4vw,42px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">
               Tiga kelompok layanan untuk kebutuhan bisnis.
@@ -200,7 +200,7 @@ export default async function LayananPage() {
             <span aria-hidden="true" className="spec-mark -bottom-[6px] -left-[6px]" />
             <span aria-hidden="true" className="spec-mark -bottom-[6px] -right-[6px]" />
             <div className="grid overflow-hidden rounded-2xl lg:grid-cols-[0.85fr_1.15fr]">
-              <div className="p-7 md:p-9" data-reveal="0" data-reveal-dir="left">
+              <div className="p-7 md:p-9" data-reveal="0">
                 <p className="eyebrow">Arsitektur aplikasi</p>
                 <h2 className="mt-3 text-[clamp(26px,3vw,38px)] font-extrabold leading-[1.12] tracking-[-0.035em]">
                   Kode dan akses sepenuhnya milik Anda.

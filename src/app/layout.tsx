@@ -26,6 +26,8 @@ export const metadata: Metadata = {
 
 const themeScript = `try{var t=localStorage.getItem("gt-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark")}catch(e){}`;
 
+const revealScript = `try{var p=location.pathname;if(!/^\\/(admin|login|forgot-password|reset-password)(\\/|$)/.test(p)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.reveal="on"}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" data-scroll-behavior="smooth" suppressHydrationWarning>
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
       <body>{children}</body>
     </html>

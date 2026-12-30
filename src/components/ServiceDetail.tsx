@@ -98,7 +98,7 @@ function SectionHeading({
   desc?: string;
 }) {
   return (
-    <div className="mb-8 max-w-[640px]" data-reveal="0" data-reveal-dir="left">
+    <div className="mb-8 max-w-[640px]" data-reveal="0">
       <p className="eyebrow">{eyebrow}</p>
       <h2 className="mt-3 text-[clamp(26px,3.2vw,40px)] font-extrabold leading-[1.12] tracking-[-0.035em] text-balance">
         {title}
@@ -396,7 +396,7 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
           <div className="relative rounded-2xl border border-line bg-card">
             <Corners />
             <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
-              <div className="p-7 md:p-11" data-reveal="0" data-reveal-dir="left">
+              <div className="p-7 md:p-11" data-reveal="0">
                 <h2 className="max-w-[560px] text-[clamp(26px,3.2vw,40px)] font-extrabold leading-[1.12] tracking-[-0.035em] text-balance">
                   {service.cta.titleLead}{" "}
                   <span className="text-muted">{service.cta.titleMuted}</span>

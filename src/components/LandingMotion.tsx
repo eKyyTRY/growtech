@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 function useWheelInertia() {
   useEffect(() => {
@@ -70,55 +70,7 @@ function useWheelInertia() {
 }
 
 export function LandingMotion({ children }: { children: ReactNode }) {
-  const main = useRef<HTMLElement>(null);
   useWheelInertia();
 
-  useLayoutEffect(() => {
-    const root = main.current;
-    if (!root) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduced.matches || !("IntersectionObserver" in window)) return;
-
-    const blocks = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]"));
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const el = entry.target as HTMLElement;
-          observer.unobserve(el);
-          delete el.dataset.pending;
-          el.style.animationDelay = `${Number(el.dataset.reveal || 0) * 100}ms`;
-          el.dataset.shown = "";
-        }
-      },
-      { rootMargin: `0px 0px -${window.innerHeight * 0.1}px 0px` },
-    );
-
-    for (const el of blocks) {
-      el.dataset.pending = "";
-      observer.observe(el);
-    }
-
-    function stop() {
-      observer.disconnect();
-      for (const el of blocks) {
-        delete el.dataset.pending;
-        delete el.dataset.shown;
-        el.style.removeProperty("animation-delay");
-      }
-    }
-
-    reduced.addEventListener("change", stop, { once: true });
-    return () => {
-      reduced.removeEventListener("change", stop);
-      stop();
-    };
-  }, []);
-
-  return (
-    <main ref={main} className="landing-page">
-      {children}
-    </main>
-  );
+  return <main className="landing-page">{children}</main>;
 }

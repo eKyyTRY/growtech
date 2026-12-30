@@ -18,7 +18,7 @@ export function FaqSection({ faqs, showIntro = true }: { faqs: Faq[]; showIntro?
     >
       <SectionDecor />
       <div className="container-x relative grid gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)] xl:gap-16">
-        <div className="self-start" data-reveal="0" data-sticky-col>
+        <div className="self-start" data-reveal="0" data-sticky-col suppressHydrationWarning>
           {showIntro && (
             <>
               <p className="eyebrow">FAQ</p>
@@ -67,6 +67,7 @@ export function FaqSection({ faqs, showIntro = true }: { faqs: Faq[]; showIntro?
               <div
                 key={faq.id}
                 data-reveal={index + 1}
+                suppressHydrationWarning
                 className={`border-line transition-colors ${
                   index > 0 ? "border-t" : ""
                 } ${isOpen ? "bg-soft/40" : ""}`}

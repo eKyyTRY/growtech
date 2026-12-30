@@ -13,9 +13,7 @@ export function BlogCards({ posts, showAll = true }: { posts: Post[]; showAll?: 
       <div className="container-x relative">
         <div
           className="relative mb-4 flex flex-col items-start justify-between gap-2 border-b border-line pb-4 sm:mb-6 sm:flex-row sm:items-end sm:gap-5 sm:pb-5"
-          data-reveal="0"
-          data-reveal-dir="left"
-        >
+          data-reveal="0">
           <div className="max-w-[620px]">
             <p className="eyebrow hidden md:inline-flex">Insight</p>
             <h2 className="text-[clamp(28px,3.6vw,46px)] font-extrabold leading-[1.1] tracking-[-0.035em] md:mt-3">
@@ -47,7 +45,9 @@ export function BlogCards({ posts, showAll = true }: { posts: Post[]; showAll?: 
           </div>
         ) : (
           /* Mobile: kartu ringkas yang bisa digeser. Desktop: grid 3 kolom. */
-          <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-x-5 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0">
+          <div
+            data-reveal-group
+            className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-x-5 md:gap-y-10 md:overflow-visible md:px-0 md:pb-0">
             {posts.map((post, index) => (
               <Link
                 key={post.id}

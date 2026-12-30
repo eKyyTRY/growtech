@@ -47,7 +47,7 @@ function WebsitePreview() {
   ] as const;
 
   return (
-    <div className="flex h-full flex-col px-4 py-4 sm:px-6 sm:py-5 xl:px-8 xl:py-6">
+    <div className="flex h-full flex-col px-4 py-5 sm:px-6 sm:py-6 xl:px-10 xl:py-8">
       <div className="flex items-center justify-between">
         <span className="text-[13px] font-extrabold tracking-[-0.03em] text-white sm:text-[14px]">
           GrowTech.
@@ -67,7 +67,7 @@ function WebsitePreview() {
           <span className="size-1.5 rounded-full bg-[#6ee79a]" />
           Studio digital di Indonesia
         </span>
-        <p className="mt-3 max-w-[18ch] text-[24px] font-extrabold leading-[1.06] tracking-[-0.035em] text-balance text-white sm:mt-4 sm:text-[30px] sm:tracking-[-0.04em] xl:text-[34px]">
+        <p className="mt-3 max-w-[18ch] text-[24px] font-extrabold leading-[1.06] tracking-[-0.035em] text-balance text-white sm:mt-4 sm:text-[30px] sm:tracking-[-0.04em] xl:text-[36px]">
           Website yang cepat &amp; meyakinkan.
         </p>
         <p className="mt-2 max-w-[38ch] text-[12px] leading-relaxed text-white/50 sm:mt-2.5 sm:max-w-[40ch]">
@@ -347,7 +347,7 @@ export function ShowcaseTabs() {
         className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
       />
       <div className="container-x relative">
-        <div className="max-w-[860px]" data-reveal="0" data-reveal-dir="left">
+        <div className="max-w-[860px]" data-reveal="0" suppressHydrationWarning>
           <p className="eyebrow">Produk Digital</p>
           <h2
             id="showcase-title"
@@ -364,7 +364,7 @@ export function ShowcaseTabs() {
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <div className="min-w-0" data-reveal="1" data-reveal-dir="left">
+          <div className="min-w-0" data-reveal="1" suppressHydrationWarning>
             <p className="max-w-[46ch] text-[14.5px] leading-[1.55] tracking-[-0.01em] text-muted sm:text-[16px] lg:max-w-[30ch] lg:text-[20px] lg:leading-[1.45] lg:tracking-[-0.02em] lg:text-ink xl:text-[23px]">
               GrowTech membantu bisnis di Indonesia meluncurkan website, aplikasi, dan
               sistem yang rapi sejak hari pertama.
@@ -483,24 +483,40 @@ export function ShowcaseTabs() {
             </p>
           </div>
 
-          <div className="relative min-w-0" data-reveal="2" data-reveal-dir="right">
+          <div className="relative min-w-0" data-reveal="2" suppressHydrationWarning>
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -inset-6 rounded-[36px] bg-[radial-gradient(60%_60%_at_50%_50%,color-mix(in_srgb,var(--accent-soft)_85%,transparent),transparent_75%)] blur-2xl"
             />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-px rounded-[22px] bg-gradient-to-b from-white/[0.12] via-white/[0.04] to-transparent sm:rounded-[26px]"
+            />
 
-            <div className="relative overflow-hidden rounded-[20px] border border-white/70 bg-white p-1.5 shadow-[0_36px_80px_-45px_rgba(0,0,0,0.55)] sm:rounded-[22px] sm:p-2">
-              <div className="flex items-center gap-1.5 px-2 pb-2 pt-1 sm:gap-2 sm:px-2.5 sm:pb-3 sm:pt-1.5">
-                <span className="size-2.5 rounded-full bg-[#ff5f57] sm:size-3" />
-                <span className="size-2.5 rounded-full bg-[#febc2e] sm:size-3" />
-                <span className="size-2.5 rounded-full bg-[#28c840] sm:size-3" />
+            <div className="relative overflow-hidden rounded-[21px] bg-[#0a0e0c] shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_50px_100px_-40px_rgba(0,0,0,0.85)] sm:rounded-[25px]">
+              <div className="flex items-center gap-3 border-b border-white/[0.06] bg-gradient-to-b from-white/[0.06] to-white/[0.02] px-3 py-2.5 sm:px-4 sm:py-3">
+                <div className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-[#ff5f57]/80 sm:size-3" />
+                  <span className="size-2.5 rounded-full bg-[#febc2e]/80 sm:size-3" />
+                  <span className="size-2.5 rounded-full bg-[#28c840]/80 sm:size-3" />
+                </div>
+
+                <div className="mx-auto flex min-w-0 items-center gap-2 rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1 text-[12px] text-white/45 sm:px-4">
+                  <Icon name="lock" size={12} className="flex-none text-white/35" />
+                  <span className="truncate">growtech.id</span>
+                  <span className="hidden text-white/25 sm:inline">/landing</span>
+                </div>
+
+                <span className="hidden text-white/30 sm:block">
+                  <Icon name="refresh" size={13} />
+                </span>
               </div>
 
               <div
                 id="showcase-preview"
                 role="tabpanel"
                 aria-labelledby={`showcase-tab-${active}`}
-                className="relative h-[350px] overflow-hidden rounded-[14px] bg-[#060a08] text-white sm:h-[400px] xl:h-[440px]"
+                className="relative h-[350px] overflow-hidden bg-[#060a08] text-white sm:h-[400px] xl:h-[440px]"
               >
                 <div
                   aria-hidden="true"

@@ -49,7 +49,11 @@ export function Services({
       <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
       <div className="container-x relative">
         {showIntro && (
-          <div className="mb-10 grid items-end gap-8 lg:grid-cols-[1fr_auto]" data-reveal="0" data-reveal-dir="left">
+          <div
+            className="mb-10 grid items-end gap-8 lg:grid-cols-[1fr_auto]"
+            data-reveal="0"
+            suppressHydrationWarning
+          >
             <div className="max-w-[680px]">
               <p className="eyebrow">Layanan Kami</p>
               <h2 className="mt-3 text-[clamp(30px,3.9vw,48px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">
@@ -70,7 +74,11 @@ export function Services({
         )}
 
         {!compact && (
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4" data-reveal="1">
+        <div
+          className="mb-8 flex flex-wrap items-center justify-between gap-4"
+          data-reveal="1"
+          suppressHydrationWarning
+        >
           <div className="inline-flex flex-wrap rounded-xl border border-line bg-card p-1">
             {CATEGORIES.map((cat) => {
               const isActive = active === cat.key;
@@ -110,6 +118,7 @@ export function Services({
                 key={service.id}
                 className="group flex flex-col rounded-2xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-strong hover:shadow-[0_18px_36px_-28px_rgba(6,19,11,0.4)]"
                 data-reveal={index + 1}
+                suppressHydrationWarning
               >
                 <span className="text-[12.5px] font-semibold text-accent">
                   {service.category}
