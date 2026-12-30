@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
+import { sendNewPartnerNotification } from "@/lib/mail";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
        returning id`,
       [name, email, phone || null, company || null, website || null, message]
     );
+    await sendNewPartnerNotification({ name, email, phone, company, website, message }).catch(() => {});
     return NextResponse.json({ ok: true, id: result.rows[0].id }, { status: 201 });
   } catch (error) {
     console.error("gagal menyimpan pendaftaran partner:", error);

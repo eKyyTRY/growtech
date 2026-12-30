@@ -75,3 +75,86 @@ function logResetUrl(url: string): "log" {
   console.info("[auth] Tautan reset password (mode pengembangan):", url);
   return "log";
 }
+
+
+async function sendAdminEmail(subject: string, lines: string[]): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const { getSiteSettings } = await import("@/lib/settings");
+  const settings = await getSiteSettings();
+  const to = process.env.ADMIN_NOTIFICATION_EMAIL?.trim() || settings.email;
+  const text = lines.join("\n");
+
+  if (!apiKey) {
+    if (process.env.NODE_ENV !== "production") {
+      console.info(`[mail] ${subject} (mode pengembangan, tidak dikirim):\n${text}`);
+    }
+    return;
+  }
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: process.env.MAIL_FROM?.trim() || "GrowTech <onboarding@resend.dev>",
+        to: [to],
+        subject,
+        text,
+      }),
+    });
+    if (!response.ok) {
+      console.error(`[mail] Resend menolak notifikasi dengan status ${response.status}.`);
+    }
+  } catch {
+    console.error("[mail] Gagal mengirim notifikasi admin.");
+  }
+}
+
+export async function sendNewLeadNotification(lead: {
+  name: string;
+  email: string;
+  phone?: string | null;
+  service?: string | null;
+  message: string;
+}): Promise<void> {
+  await sendAdminEmail(`Pesan masuk baru: ${lead.name}`, [
+    "Ada pesan baru dari formulir kontak GrowTech.",
+    "",
+    `Nama: ${lead.name}`,
+    `Email: ${lead.email}`,
+    `WhatsApp: ${lead.phone || "-"}`,
+    `Layanan: ${lead.service || "-"}`,
+    "",
+    "Pesan:",
+    lead.message,
+    "",
+    "Buka panel admin untuk membalas dan mengubah status.",
+  ]);
+}
+
+export async function sendNewPartnerNotification(application: {
+  name: string;
+  email: string;
+  phone?: string | null;
+  company?: string | null;
+  website?: string | null;
+  message: string;
+}): Promise<void> {
+  await sendAdminEmail(`Pendaftar partner baru: ${application.name}`, [
+    "Ada pendaftaran partner baru di GrowTech.",
+    "",
+    `Nama: ${application.name}`,
+    `Email: ${application.email}`,
+    `WhatsApp: ${application.phone || "-"}`,
+    `Perusahaan: ${application.company || "-"}`,
+    `Website: ${application.website || "-"}`,
+    "",
+    "Pesan:",
+    application.message,
+    "",
+    "Buka panel admin untuk meninjau pendaftaran ini.",
+  ]);
+}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsSidebar, DocsToc, type DocsItem } from "@/components/DocsNav";
 import { Icon } from "@/components/Icon";
-import { SITE } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 import { TeamCarousel } from "@/components/TeamCarousel";
 
 export const metadata: Metadata = {
@@ -35,19 +35,23 @@ const missions = [
   "Menciptakan produk digital yang bermanfaat dan bernilai tambah.",
 ];
 
-const profile = [
+const profile = (email: string) => [
   ["Nama Perusahaan", "GrowTech Innovation"],
   ["Bidang Usaha", "Pengembangan website, aplikasi mobile, cloud, dan video company profile"],
   ["Tanggal Berdiri", "Oktober 2026"],
   ["Bentuk", "Studio digital (tim)"],
   ["Domisili", "Indonesia"],
-  ["Email", SITE.email],
+  ["Email", email],
   ["Status Legalitas", "Dokumen sedang disiapkan dan akan diperbarui di halaman ini"],
 ] as const;
 
 
 
-export default function TentangPage() {
+export const dynamic = "force-dynamic";
+
+export default async function TentangPage() {
+  const settings = await getSiteSettings();
+
   return (
     <main>
       {/* Header halaman */}
@@ -325,7 +329,7 @@ export default function TentangPage() {
                     </div>
 
                     <dl className="relative grid gap-6 border-l border-line pl-7">
-                      {profile.map(([label, value]) => (
+                      {profile(settings.email).map(([label, value]) => (
                         <div key={label} className="relative grid gap-1 sm:grid-cols-[170px_1fr] sm:gap-5">
                           <span className="absolute -left-[34px] top-1.5 size-3 rounded-full border-2 border-accent bg-card" />
                           <dt className="text-[14px] font-semibold text-ink">{label}</dt>
@@ -361,7 +365,7 @@ export default function TentangPage() {
                       </h2>
                       <p className="mt-3 text-[14.5px] leading-[1.75] text-white/65">
                         Kalau Anda ingin membahas kebutuhan sistem atau rencana pengembangan,
-                        kami terbuka untuk diskusi awal. Konsultasi gratis, tanpa komitmen.
+                        kami terbuka untuk diskusi awal. Konsultasi gratis, tidak harus lanjut kerja sama.
                       </p>
                       <div className="mt-6 flex flex-wrap items-center gap-3">
                         <Link

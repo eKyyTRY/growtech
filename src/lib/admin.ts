@@ -12,6 +12,7 @@ export type PostInput = {
   category: string;
   cover: string;
   published_at: string;
+  is_published: boolean;
 };
 
 export type ServiceInput = {
@@ -83,6 +84,30 @@ export type FaqInput = {
   question: string;
   answer: string;
   sort_order: number;
+};
+
+export type TestimonialInput = {
+  quote: string;
+  name: string;
+  role: string;
+  initials: string;
+  sort_order: number;
+  is_published: boolean;
+};
+
+export type MediaItem = {
+  id: number;
+  filename: string;
+  mime: string;
+  size: number;
+  created_at: string;
+};
+
+export type AdminActivity = {
+  id: number;
+  action: string;
+  detail: string;
+  created_at: string;
 };
 
 export type Lead = {
@@ -167,7 +192,10 @@ function isoDate(value: string): string {
 }
 
 function cover(value: string): string {
-  return (COVERS as readonly string[]).includes(value) ? value : COVERS[0];
+  const trimmed = value.trim();
+  if ((COVERS as readonly string[]).includes(trimmed)) return trimmed;
+  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed.slice(0, 300);
+  return COVERS[0];
 }
 
 /* ------------------------------------------------------------------ */
@@ -178,6 +206,7 @@ export type AdminStats = {
   services: number;
   plans: number;
   posts: number;
+  drafts: number;
   faqs: number;
   leads: number;
   new_leads: number;
@@ -185,6 +214,8 @@ export type AdminStats = {
   careers: number;
   partners: number;
   new_partners: number;
+  testimonials: number;
+  media: number;
 };
 
 export async function getAdminStats(): Promise<AdminStats> {
@@ -193,13 +224,16 @@ export async function getAdminStats(): Promise<AdminStats> {
        (select count(*) from services)::int as services,
        (select count(*) from plans)::int as plans,
        (select count(*) from posts)::int as posts,
+       (select count(*) from posts where is_published = false)::int as drafts,
        (select count(*) from faqs)::int as faqs,
        (select count(*) from leads)::int as leads,
        (select count(*) from leads where status = 'baru')::int as new_leads,
        (select count(*) from projects)::int as projects,
        (select count(*) from careers)::int as careers,
        (select count(*) from partner_applications)::int as partners,
-       (select count(*) from partner_applications where status = 'baru')::int as new_partners`
+       (select count(*) from partner_applications where status = 'baru')::int as new_partners,
+       (select count(*) from testimonials)::int as testimonials,
+       (select count(*) from media)::int as media`
   );
   return rows[0];
 }
@@ -210,7 +244,7 @@ export async function getAdminStats(): Promise<AdminStats> {
 
 export async function getAdminPost(id: number) {
   const rows = await query<PostInput & { id: number }>(
-    `select id, slug, title, excerpt, body, category, cover,
+    `select id, slug, title, excerpt, body, category, cover, is_published,
             to_char(published_at, 'YYYY-MM-DD') as published_at
      from posts where id = $1`,
     [id]
@@ -223,8 +257,8 @@ export async function createPost(input: PostInput): Promise<number> {
   const body = required(input.body, "Isi artikel", 20);
   const excerpt = required(input.excerpt, "Ringkasan", 10);
   const rows = await query<{ id: number }>(
-    `insert into posts (slug, title, excerpt, body, category, cover, published_at)
-     values ($1, $2, $3, $4, $5, $6, $7)
+    `insert into posts (slug, title, excerpt, body, category, cover, published_at, is_published)
+     values ($1, $2, $3, $4, $5, $6, $7, $8)
      returning id`,
     [
       postSlug(input),
@@ -234,6 +268,7 @@ export async function createPost(input: PostInput): Promise<number> {
       required(input.category, "Kategori"),
       cover(input.cover),
       isoDate(input.published_at),
+      input.is_published,
     ]
   );
   return rows[0].id;
@@ -246,8 +281,8 @@ export async function updatePost(id: number, input: PostInput): Promise<void> {
   const rows = await query<{ id: number }>(
     `update posts
      set slug = $1, title = $2, excerpt = $3, body = $4, category = $5,
-         cover = $6, published_at = $7, updated_at = now()
-     where id = $8
+         cover = $6, published_at = $7, is_published = $8, updated_at = now()
+     where id = $9
      returning id`,
     [
       postSlug(input),
@@ -257,6 +292,7 @@ export async function updatePost(id: number, input: PostInput): Promise<void> {
       required(input.category, "Kategori"),
       cover(input.cover),
       isoDate(input.published_at),
+      input.is_published,
       id,
     ]
   );
@@ -633,4 +669,222 @@ export async function updateLeadStatus(id: number, status: string): Promise<void
 
 export async function deleteLead(id: number): Promise<void> {
   await query("delete from leads where id = $1", [id]);
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Testimoni                                                           */
+/* ------------------------------------------------------------------ */
+
+export async function getAdminTestimonial(id: number) {
+  const rows = await query<TestimonialInput & { id: number }>(
+    `select id, quote, name, role, initials, sort_order, is_published
+     from testimonials where id = $1`,
+    [id]
+  );
+  return rows[0] ?? null;
+}
+
+export async function getAdminTestimonials(): Promise<(TestimonialInput & { id: number })[]> {
+  return query<TestimonialInput & { id: number }>(
+    `select id, quote, name, role, initials, sort_order, is_published
+     from testimonials order by sort_order, id`
+  );
+}
+
+function defaultInitials(name: string): string {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+export async function createTestimonial(input: TestimonialInput): Promise<number> {
+  const name = required(input.name, "Nama klien", 2);
+  const rows = await query<{ id: number }>(
+    `insert into testimonials (quote, name, role, initials, sort_order, is_published)
+     values ($1, $2, $3, $4, $5, $6)
+     returning id`,
+    [
+      required(input.quote, "Ulasan", 10),
+      name,
+      required(input.role, "Peran / bisnis", 2),
+      input.initials.trim().slice(0, 3).toUpperCase() || defaultInitials(name),
+      input.sort_order,
+      input.is_published,
+    ]
+  );
+  return rows[0].id;
+}
+
+export async function updateTestimonial(id: number, input: TestimonialInput): Promise<void> {
+  const name = required(input.name, "Nama klien", 2);
+  const rows = await query<{ id: number }>(
+    `update testimonials
+     set quote = $1, name = $2, role = $3, initials = $4, sort_order = $5,
+         is_published = $6, updated_at = now()
+     where id = $7
+     returning id`,
+    [
+      required(input.quote, "Ulasan", 10),
+      name,
+      required(input.role, "Peran / bisnis", 2),
+      input.initials.trim().slice(0, 3).toUpperCase() || defaultInitials(name),
+      input.sort_order,
+      input.is_published,
+      id,
+    ]
+  );
+  if (rows.length === 0) throw new Error("Testimoni tidak ditemukan.");
+}
+
+export async function deleteTestimonial(id: number): Promise<void> {
+  await query("delete from testimonials where id = $1", [id]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Pengaturan situs                                                    */
+/* ------------------------------------------------------------------ */
+
+export async function updateSiteSettings(input: {
+  email: string;
+  whatsapp: string;
+  instagram: string;
+  tiktok: string;
+  discord: string;
+  github: string;
+  consultation_url: string;
+}): Promise<void> {
+  const email = required(input.email, "Email", 5);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Format email tidak valid.");
+  }
+  const whatsapp = input.whatsapp.replace(/[^0-9]/g, "");
+  if (whatsapp.length < 8 || whatsapp.length > 15) {
+    throw new Error("Nomor WhatsApp harus 8–15 digit angka.");
+  }
+  const urlFields = [
+    ["Instagram", input.instagram],
+    ["TikTok", input.tiktok],
+    ["Discord", input.discord],
+    ["GitHub", input.github],
+    ["URL konsultasi", input.consultation_url],
+  ] as const;
+  for (const [label, value] of urlFields) {
+    if (value && !/^https?:\/\//i.test(value)) {
+      throw new Error(`${label} harus diawali http:// atau https://.`);
+    }
+  }
+  await query(
+    `insert into site_settings
+       (id, email, whatsapp, instagram, tiktok, discord, github, consultation_url, updated_at)
+     values (1, $1, $2, $3, $4, $5, $6, $7, now())
+     on conflict (id) do update set
+       email = excluded.email,
+       whatsapp = excluded.whatsapp,
+       instagram = excluded.instagram,
+       tiktok = excluded.tiktok,
+       discord = excluded.discord,
+       github = excluded.github,
+       consultation_url = excluded.consultation_url,
+       updated_at = now()`,
+    [
+      email,
+      whatsapp,
+      input.instagram.trim(),
+      input.tiktok.trim(),
+      input.discord.trim(),
+      input.github.trim(),
+      input.consultation_url.trim(),
+    ]
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Media                                                               */
+/* ------------------------------------------------------------------ */
+
+const MEDIA_MIME = ["image/jpeg", "image/png", "image/webp", "image/gif"] as const;
+const MEDIA_MAX_BYTES = 3 * 1024 * 1024;
+
+export async function getMediaList(): Promise<MediaItem[]> {
+  return query<MediaItem>(
+    `select id, filename, mime, size,
+            to_char(created_at, 'YYYY-MM-DD HH24:MI') as created_at
+     from media order by created_at desc, id desc`
+  );
+}
+
+export async function getMediaFile(id: number) {
+  const rows = await query<{ filename: string; mime: string; size: number; data: Buffer }>(
+    "select filename, mime, size, data from media where id = $1",
+    [id]
+  );
+  return rows[0] ?? null;
+}
+
+export async function createMedia(file: {
+  filename: string;
+  mime: string;
+  size: number;
+  data: Buffer;
+}): Promise<number> {
+  if (!(MEDIA_MIME as readonly string[]).includes(file.mime)) {
+    throw new Error("Format gambar harus JPG, PNG, WEBP, atau GIF.");
+  }
+  if (file.size <= 0) throw new Error("Berkas gambar kosong.");
+  if (file.size > MEDIA_MAX_BYTES) throw new Error("Ukuran gambar maksimal 3 MB.");
+  const rows = await query<{ id: number }>(
+    `insert into media (filename, mime, size, data)
+     values ($1, $2, $3, $4)
+     returning id`,
+    [
+      file.filename.trim().slice(0, 160) || "gambar",
+      file.mime,
+      file.size,
+      file.data,
+    ]
+  );
+  return rows[0].id;
+}
+
+export async function uploadMediaFromForm(file: File): Promise<{ id: number; url: string }> {
+  const buffer = Buffer.from(await file.arrayBuffer());
+  const id = await createMedia({
+    filename: file.name,
+    mime: file.type,
+    size: file.size,
+    data: buffer,
+  });
+  return { id, url: `/api/media/${id}` };
+}
+
+export async function deleteMedia(id: number): Promise<void> {
+  await query("delete from media where id = $1", [id]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Aktivitas admin                                                     */
+/* ------------------------------------------------------------------ */
+
+export async function logActivity(action: string, detail = ""): Promise<void> {
+  try {
+    await query(
+      "insert into admin_activity (action, detail) values ($1, $2)",
+      [action.slice(0, 120), detail.slice(0, 240)]
+    );
+  } catch (error) {
+    console.error("[admin] gagal mencatat aktivitas:", error);
+  }
+}
+
+export async function getAdminActivity(limit = 8): Promise<AdminActivity[]> {
+  return query<AdminActivity>(
+    `select id, action, detail,
+            to_char(created_at, 'YYYY-MM-DD HH24:MI') as created_at
+     from admin_activity order by created_at desc, id desc limit $1`,
+    [limit]
+  );
 }

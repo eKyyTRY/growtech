@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { BrandLogo } from "./BrandLogo";
-import { SITE, whatsappLink } from "@/lib/site";
+import { SectionGrid } from "./SiteBackdrop";
+import { SITE, whatsappLinkWithMessage, WHATSAPP_DEFAULT_MESSAGE } from "@/lib/site";
+import type { SiteSettings } from "@/lib/settings";
 
 type MegaItem = {
   icon: string;
@@ -106,7 +108,25 @@ const mobileSections = [
   },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ settings }: { settings?: SiteSettings }) {
+  const email = settings?.email || SITE.email;
+  const whatsapp = settings?.whatsapp || SITE.whatsapp;
+  const whatsappLink = whatsappLinkWithMessage(WHATSAPP_DEFAULT_MESSAGE, whatsapp);
+  const menus = {
+    layanan: megaMenus.layanan,
+    perusahaan: megaMenus.perusahaan.map((group) =>
+      group.heading === "Bantuan"
+        ? {
+            ...group,
+            items: group.items.map((item) =>
+              item.href.startsWith("mailto:")
+                ? { ...item, label: email, href: `mailto:${email}` }
+                : item
+            ),
+          }
+        : group
+    ),
+  };
   const [openMega, setOpenMega] = useState<MegaKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<string | null>(null);
@@ -212,7 +232,7 @@ export function SiteHeader() {
         <div className="container-x flex min-h-11 items-center justify-between gap-4 text-[12.5px]">
           <p className="flex min-w-0 items-center gap-2.5">
             <span className="truncate opacity-80">
-              Konsultasi awal gratis, tanpa komitmen.
+              Konsultasi awal gratis, tidak harus lanjut kerja sama.
             </span>
           </p>
           <Link
@@ -344,7 +364,10 @@ export function SiteHeader() {
 
             <button
               type="button"
-              onClick={() => setMobileOpen(true)}
+              onClick={() => {
+                setMobileSection("Layanan");
+                setMobileOpen(true);
+              }}
               aria-label="Buka menu"
               aria-expanded={mobileOpen}
               className="grid size-11 place-items-center rounded-xl border border-line bg-soft text-ink lg:hidden"
@@ -364,7 +387,7 @@ export function SiteHeader() {
           >
             <div className="container-x py-6">
               <div className="relative grid gap-6 overflow-hidden rounded-2xl border border-line bg-card p-6 lg:grid-cols-[1.35fr_1.35fr_0.9fr]">
-                <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
+                <SectionGrid />
                 {megaMenus[openMega].map((column) => (
                   <div key={column.heading} className="relative">
                     <h4 className="mb-3 inline-flex items-center gap-2 text-[13px] font-semibold text-faint">
@@ -433,14 +456,11 @@ export function SiteHeader() {
             type="button"
             aria-label="Tutup menu"
             onClick={() => setMobileOpen(false)}
-            className="absolute inset-0 bg-surface backdrop-blur-3xl backdrop-saturate-150"
+            className="absolute inset-0 bg-ink/25 backdrop-blur-md"
           />
 
           <div className="animate-drop absolute inset-x-0 top-0 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-b-[28px] border-b border-line bg-surface text-ink shadow-[0_32px_70px_-28px_rgba(0,0,0,0.55)]">
-            <div
-              aria-hidden="true"
-              className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0 opacity-70"
-            />
+            <SectionGrid className="opacity-70" />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-accent/15 blur-3xl"
@@ -539,15 +559,26 @@ export function SiteHeader() {
 
             <div className="relative flex flex-none items-center justify-between border-t border-line px-5 py-3.5">
               <span className="text-[12.5px] text-faint">© GrowTech 2026</span>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="Ganti tema"
-                className="grid size-10 place-items-center rounded-full border border-line bg-card text-muted transition-colors hover:border-strong hover:text-ink"
-              >
-                <Icon name="sun" size={17} className="dark:hidden" />
-                <Icon name="moon" size={17} className="hidden dark:block" />
-              </button>
+              <div className="flex items-center gap-2">
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat WhatsApp"
+                  className="grid size-10 place-items-center rounded-full border border-line bg-card text-[#25D366] transition-colors hover:border-strong"
+                >
+                  <Icon name="whatsapp" size={17} />
+                </a>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label="Ganti tema"
+                  className="grid size-10 place-items-center rounded-full border border-line bg-card text-muted transition-colors hover:border-strong hover:text-ink"
+                >
+                  <Icon name="sun" size={17} className="dark:hidden" />
+                  <Icon name="moon" size={17} className="hidden dark:block" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

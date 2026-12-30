@@ -7,6 +7,7 @@ import { ProjectVisual } from "@/components/ProjectVisual";
 import { getProjects } from "@/lib/content";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ProyekPage() {
-  const projects = await getProjects();
+  const [projects, settings] = await Promise.all([getProjects(), getSiteSettings()]);
 
   return (
     <main>
@@ -44,7 +45,7 @@ export default async function ProyekPage() {
               <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <a
-              href={whatsappLinkFor({ page: "proyek" })}
+              href={whatsappLinkFor({ page: "proyek" }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"

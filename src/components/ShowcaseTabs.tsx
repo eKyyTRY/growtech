@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactElement } from "react";
 import { Icon } from "./Icon";
+import { SectionGrid } from "./SiteBackdrop";
 
 const ROTATE_MS = 4000;
 
@@ -342,10 +343,7 @@ export function ShowcaseTabs() {
       aria-labelledby="showcase-title"
       className="section-y relative overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
-      />
+        <SectionGrid />
       <div className="container-x relative">
         <div className="max-w-[860px]" data-reveal="0" suppressHydrationWarning>
           <p className="eyebrow">Produk Digital</p>

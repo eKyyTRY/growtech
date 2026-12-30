@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./Icon";
+import { SectionGrid } from "./SiteBackdrop";
 
 const products = [
   {
@@ -102,7 +103,7 @@ function ProductBanner({ product }: { product: (typeof products)[number] }) {
 export function Products() {
   return (
     <section id="produk" className="section-y relative overflow-hidden">
-      <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
+      <SectionGrid />
       <span aria-hidden="true" className="spec-mark bottom-8 right-4 hidden xl:block" />
 
       <div className="container-x relative">

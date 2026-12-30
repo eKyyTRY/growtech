@@ -8,6 +8,7 @@ import {
   createPasswordResetToken,
   createSession,
   destroySession,
+  getAdminEmail,
   isAdmin,
   recordFailedAttempt,
   recordForgotAttempt,
@@ -16,6 +17,7 @@ import {
   tooManyAttempts,
   tooManyForgotAttempts,
   tooManyResetAttempts,
+  updateAdminEmail,
   updateAdminPassword,
   validateNewPassword,
   verifyLogin,
@@ -29,6 +31,9 @@ import {
   createPost,
   createProject,
   createService,
+  createTestimonial,
+  deleteMedia,
+  deleteTestimonial,
   deleteCareer,
   deleteFaq,
   deleteLead,
@@ -41,6 +46,7 @@ import {
   formInt,
   formLines,
   formText,
+  logActivity,
   updateCareer,
   updateFaq,
   updateLeadStatus,
@@ -49,6 +55,9 @@ import {
   updatePost,
   updateProject,
   updateService,
+  updateSiteSettings,
+  updateTestimonial,
+  uploadMediaFromForm,
 } from "@/lib/admin";
 
 const POSTS = "/admin/posts";
@@ -59,6 +68,9 @@ const LEADS = "/admin/leads";
 const PROJECTS = "/admin/projects";
 const CAREERS = "/admin/careers";
 const PARTNERS = "/admin/partners";
+const TESTIMONIALS = "/admin/testimonials";
+const SETTINGS = "/admin/settings";
+const MEDIA = "/admin/media";
 
 function message(error: unknown): string {
   if (error instanceof Error) {
@@ -96,10 +108,12 @@ export async function loginAction(formData: FormData): Promise<void> {
 
   await clearAttempts();
   await createSession(undefined, formBool(formData, "remember"));
+  await logActivity("Masuk ke panel admin", email);
   redirect("/admin");
 }
 
 export async function logoutAction(): Promise<void> {
+  await logActivity("Keluar dari panel admin");
   await destroySession();
   redirect("/login");
 }
@@ -182,7 +196,20 @@ export async function changePasswordAction(formData: FormData): Promise<void> {
   await clearAttempts();
   const version = await updateAdminPassword(password);
   await createSession(version);
+  await logActivity("Mengubah password admin");
   back("/admin/change-password", "saved", "Password berhasil diubah. Sesi lain telah dikeluarkan.");
+}
+
+export async function changeEmailAction(formData: FormData): Promise<void> {
+  await guard();
+  const email = formText(formData, "email", 160);
+  try {
+    const saved = await updateAdminEmail(email);
+    await logActivity("Mengubah email admin", saved);
+  } catch (error) {
+    back("/admin/change-password", "error", message(error));
+  }
+  back("/admin/change-password", "saved", "Email admin berhasil diperbarui.");
 }
 
 /* ------------------------------------------------------------------ */
@@ -198,9 +225,19 @@ export async function savePostAction(formData: FormData): Promise<void> {
     excerpt: formText(formData, "excerpt", 300),
     body: formText(formData, "body", 20000),
     category: formText(formData, "category", 80),
-    cover: formText(formData, "cover", 20),
+    cover: formText(formData, "cover", 300),
     published_at: formText(formData, "published_at", 10),
+    is_published: formBool(formData, "is_published"),
   };
+
+  const coverFile = formData.get("cover_file");
+  if (coverFile instanceof File && coverFile.size > 0) {
+    try {
+      input.cover = (await uploadMediaFromForm(coverFile)).url;
+    } catch (error) {
+      back(POSTS, "error", message(error));
+    }
+  }
 
   try {
     if (id) await updatePost(id, input);
@@ -209,8 +246,10 @@ export async function savePostAction(formData: FormData): Promise<void> {
     back(POSTS, "error", message(error));
   }
 
+  await logActivity(id ? "Memperbarui artikel" : "Membuat artikel", input.title);
   revalidatePath("/");
   revalidatePath("/blog");
+  revalidatePath("/admin");
   revalidatePath(POSTS);
   back(POSTS, "saved", id ? "Artikel diperbarui." : "Artikel dibuat.");
 }
@@ -222,8 +261,10 @@ export async function deletePostAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(POSTS, "error", message(error));
   }
+  await logActivity("Menghapus artikel");
   revalidatePath("/");
   revalidatePath("/blog");
+  revalidatePath("/admin");
   revalidatePath(POSTS);
   back(POSTS, "saved", "Artikel dihapus.");
 }
@@ -251,8 +292,10 @@ export async function saveServiceAction(formData: FormData): Promise<void> {
     back(SERVICES, "error", message(error));
   }
 
+  await logActivity(id ? "Memperbarui layanan" : "Menambah layanan", input.title);
   revalidatePath("/");
   revalidatePath("/layanan");
+  revalidatePath("/admin");
   revalidatePath(SERVICES);
   back(SERVICES, "saved", id ? "Layanan diperbarui." : "Layanan dibuat.");
 }
@@ -264,8 +307,10 @@ export async function deleteServiceAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(SERVICES, "error", message(error));
   }
+  await logActivity("Menghapus layanan");
   revalidatePath("/");
   revalidatePath("/layanan");
+  revalidatePath("/admin");
   revalidatePath(SERVICES);
   back(SERVICES, "saved", "Layanan dihapus.");
 }
@@ -297,9 +342,11 @@ export async function savePlanAction(formData: FormData): Promise<void> {
     back(PLANS, "error", message(error));
   }
 
+  await logActivity(id ? "Memperbarui paket" : "Menambah paket", input.name);
   revalidatePath("/");
   revalidatePath("/harga");
   revalidatePath("/maintenance");
+  revalidatePath("/admin");
   revalidatePath(PLANS);
   back(PLANS, "saved", id ? "Paket diperbarui." : "Paket dibuat.");
 }
@@ -311,9 +358,11 @@ export async function deletePlanAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(PLANS, "error", message(error));
   }
+  await logActivity("Menghapus paket");
   revalidatePath("/");
   revalidatePath("/harga");
   revalidatePath("/maintenance");
+  revalidatePath("/admin");
   revalidatePath(PLANS);
   back(PLANS, "saved", "Paket dihapus.");
 }
@@ -336,13 +385,31 @@ export async function saveProjectAction(formData: FormData): Promise<void> {
     result: formText(formData, "result", 3000),
     services: formLines(formData, "services", 12),
     stack: formLines(formData, "stack", 20),
-    cover: formText(formData, "cover", 20),
+    cover: formText(formData, "cover", 300),
     logo: formText(formData, "logo", 300),
     url: formText(formData, "url", 300),
     year: formText(formData, "year", 12),
     published_at: formText(formData, "published_at", 10),
     sort_order: formInt(formData, "sort_order"),
   };
+
+  const coverFile = formData.get("cover_file");
+  if (coverFile instanceof File && coverFile.size > 0) {
+    try {
+      input.cover = (await uploadMediaFromForm(coverFile)).url;
+    } catch (error) {
+      back(PROJECTS, "error", message(error));
+    }
+  }
+
+  const logoFile = formData.get("logo_file");
+  if (logoFile instanceof File && logoFile.size > 0) {
+    try {
+      input.logo = (await uploadMediaFromForm(logoFile)).url;
+    } catch (error) {
+      back(PROJECTS, "error", message(error));
+    }
+  }
 
   try {
     if (id) await updateProject(id, input);
@@ -351,8 +418,10 @@ export async function saveProjectAction(formData: FormData): Promise<void> {
     back(PROJECTS, "error", message(error));
   }
 
+  await logActivity(id ? "Memperbarui proyek" : "Menambah proyek", input.title);
   revalidatePath("/");
   revalidatePath("/proyek");
+  revalidatePath("/admin");
   revalidatePath(PROJECTS);
   back(PROJECTS, "saved", id ? "Proyek diperbarui." : "Proyek dibuat.");
 }
@@ -364,8 +433,10 @@ export async function deleteProjectAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(PROJECTS, "error", message(error));
   }
+  await logActivity("Menghapus proyek");
   revalidatePath("/");
   revalidatePath("/proyek");
+  revalidatePath("/admin");
   revalidatePath(PROJECTS);
   back(PROJECTS, "saved", "Proyek dihapus.");
 }
@@ -396,7 +467,9 @@ export async function saveCareerAction(formData: FormData): Promise<void> {
     back(CAREERS, "error", message(error));
   }
 
+  await logActivity(id ? "Memperbarui lowongan" : "Menambah lowongan", input.title);
   revalidatePath("/karir");
+  revalidatePath("/admin");
   revalidatePath(CAREERS);
   back(CAREERS, "saved", id ? "Lowongan diperbarui." : "Lowongan dibuat.");
 }
@@ -408,7 +481,9 @@ export async function deleteCareerAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(CAREERS, "error", message(error));
   }
+  await logActivity("Menghapus lowongan");
   revalidatePath("/karir");
+  revalidatePath("/admin");
   revalidatePath(CAREERS);
   back(CAREERS, "saved", "Lowongan dihapus.");
 }
@@ -427,6 +502,8 @@ export async function updatePartnerAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(PARTNERS, "error", message(error));
   }
+  await logActivity("Memperbarui status pendaftar partner");
+  revalidatePath("/admin");
   revalidatePath(PARTNERS);
   back(PARTNERS, "saved", "Status pendaftar diperbarui.");
 }
@@ -438,6 +515,8 @@ export async function deletePartnerAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(PARTNERS, "error", message(error));
   }
+  await logActivity("Menghapus pendaftar partner");
+  revalidatePath("/admin");
   revalidatePath(PARTNERS);
   back(PARTNERS, "saved", "Pendaftar dihapus.");
 }
@@ -462,8 +541,10 @@ export async function saveFaqAction(formData: FormData): Promise<void> {
     back(FAQS, "error", message(error));
   }
 
+  await logActivity(id ? "Memperbarui FAQ" : "Menambah FAQ", input.question);
   revalidatePath("/");
   revalidatePath("/faq");
+  revalidatePath("/admin");
   revalidatePath(FAQS);
   back(FAQS, "saved", id ? "FAQ diperbarui." : "FAQ dibuat.");
 }
@@ -475,8 +556,10 @@ export async function deleteFaqAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(FAQS, "error", message(error));
   }
+  await logActivity("Menghapus FAQ");
   revalidatePath("/");
   revalidatePath("/faq");
+  revalidatePath("/admin");
   revalidatePath(FAQS);
   back(FAQS, "saved", "FAQ dihapus.");
 }
@@ -495,6 +578,8 @@ export async function updateLeadAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(LEADS, "error", message(error));
   }
+  await logActivity("Memperbarui status pesan masuk");
+  revalidatePath("/admin");
   revalidatePath(LEADS);
   back(LEADS, "saved", "Status pesan diperbarui.");
 }
@@ -506,6 +591,116 @@ export async function deleteLeadAction(formData: FormData): Promise<void> {
   } catch (error) {
     back(LEADS, "error", message(error));
   }
+  await logActivity("Menghapus pesan masuk");
+  revalidatePath("/admin");
   revalidatePath(LEADS);
   back(LEADS, "saved", "Pesan dihapus.");
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Testimoni                                                           */
+/* ------------------------------------------------------------------ */
+
+export async function saveTestimonialAction(formData: FormData): Promise<void> {
+  await guard();
+  const id = formInt(formData, "id");
+  const input = {
+    quote: formText(formData, "quote", 1200),
+    name: formText(formData, "name", 120),
+    role: formText(formData, "role", 160),
+    initials: formText(formData, "initials", 4),
+    sort_order: formInt(formData, "sort_order"),
+    is_published: formBool(formData, "is_published"),
+  };
+
+  try {
+    if (id) await updateTestimonial(id, input);
+    else await createTestimonial(input);
+  } catch (error) {
+    back(TESTIMONIALS, "error", message(error));
+  }
+
+  await logActivity(id ? "Memperbarui testimoni" : "Menambah testimoni", input.name);
+  revalidatePath("/testimoni");
+  revalidatePath("/admin");
+  revalidatePath(TESTIMONIALS);
+  back(TESTIMONIALS, "saved", id ? "Testimoni diperbarui." : "Testimoni ditambahkan.");
+}
+
+export async function deleteTestimonialAction(formData: FormData): Promise<void> {
+  await guard();
+  try {
+    await deleteTestimonial(formInt(formData, "id"));
+  } catch (error) {
+    back(TESTIMONIALS, "error", message(error));
+  }
+  await logActivity("Menghapus testimoni");
+  revalidatePath("/testimoni");
+  revalidatePath("/admin");
+  revalidatePath(TESTIMONIALS);
+  back(TESTIMONIALS, "saved", "Testimoni dihapus.");
+}
+
+/* ------------------------------------------------------------------ */
+/* Pengaturan situs                                                    */
+/* ------------------------------------------------------------------ */
+
+export async function saveSettingsAction(formData: FormData): Promise<void> {
+  await guard();
+  const input = {
+    email: formText(formData, "email", 160),
+    whatsapp: formText(formData, "whatsapp", 30),
+    instagram: formText(formData, "instagram", 300),
+    tiktok: formText(formData, "tiktok", 300),
+    discord: formText(formData, "discord", 300),
+    github: formText(formData, "github", 300),
+    consultation_url: formText(formData, "consultation_url", 300),
+  };
+
+  try {
+    await updateSiteSettings(input);
+  } catch (error) {
+    back(SETTINGS, "error", message(error));
+  }
+
+  await logActivity("Memperbarui pengaturan situs");
+  revalidatePath("/", "layout");
+  revalidatePath(SETTINGS);
+  back(SETTINGS, "saved", "Pengaturan situs disimpan.");
+}
+
+/* ------------------------------------------------------------------ */
+/* Media                                                               */
+/* ------------------------------------------------------------------ */
+
+export async function uploadMediaAction(formData: FormData): Promise<void> {
+  await guard();
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) {
+    back(MEDIA, "error", "Pilih gambar terlebih dahulu.");
+  }
+
+  try {
+    const saved = await uploadMediaFromForm(file);
+    await logActivity("Mengunggah media", file.name);
+    revalidatePath("/admin");
+    revalidatePath(MEDIA);
+    back(MEDIA, "saved", `Gambar diunggah. Salin URL: ${saved.url}`);
+  } catch (error) {
+    back(MEDIA, "error", message(error));
+  }
+}
+
+export async function deleteMediaAction(formData: FormData): Promise<void> {
+  await guard();
+  try {
+    await deleteMedia(formInt(formData, "id"));
+  } catch (error) {
+    back(MEDIA, "error", message(error));
+  }
+  await logActivity("Menghapus media");
+  revalidatePath("/admin");
+  revalidatePath(MEDIA);
+  back(MEDIA, "saved", "Media dihapus.");
 }

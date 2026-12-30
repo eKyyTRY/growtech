@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Icon } from "./Icon";
-import { SectionDecor } from "./SiteBackdrop";
+import { SectionDecor, SectionGrid } from "./SiteBackdrop";
 import type { Plan } from "@/lib/types";
 
 const assurances = [
@@ -22,7 +22,7 @@ function Money({ value }: { value: string }) {
   if (!match) return <>{value}</>;
   return (
     <>
-      <span className="mr-0.5 align-baseline text-[0.62em] font-bold tracking-normal opacity-70">
+      <span className="mr-0.5 align-baseline text-[12px] font-bold tracking-normal opacity-70">
         {match[1]}
       </span>
       {match[2]}
@@ -49,7 +49,7 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
         showIntro ? "section-y" : "py-8 md:py-12"
       }`}
     >
-      <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
+      <SectionGrid />
       <SectionDecor />
       <div
         aria-hidden="true"

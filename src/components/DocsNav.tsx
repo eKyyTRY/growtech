@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { servicePages } from "@/lib/service-pages";
 import { Icon } from "./Icon";
@@ -43,15 +43,27 @@ const pageLinks = [
 
 export function DocsSidebar({ items }: { items: DocsItem[] }) {
   const active = useActiveSection(items);
+  const mobileNavRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const current = mobileNavRef.current?.querySelector<HTMLElement>('[data-active="true"]');
+    current?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [active]);
 
   return (
     <>
       {/* Navigasi mobile */}
-      <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 xl:hidden">
+      <nav
+        ref={mobileNavRef}
+        aria-label="Bagian halaman"
+        className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] xl:hidden [&::-webkit-scrollbar]:hidden"
+      >
         {items.map((item) => (
           <a
             key={item.id}
             href={`#${item.id}`}
+            data-active={active === item.id ? "true" : undefined}
+            aria-current={active === item.id ? "location" : undefined}
             className={`inline-flex min-h-11 flex-none items-center gap-2 rounded-full border px-3.5 text-[12.5px] font-medium transition-colors ${
               active === item.id
                 ? "border-accent/40 bg-accent-soft text-accent"
@@ -64,7 +76,7 @@ export function DocsSidebar({ items }: { items: DocsItem[] }) {
             {item.label}
           </a>
         ))}
-      </div>
+      </nav>
 
       {/* Sidebar desktop */}
       <aside className="hidden xl:sticky xl:top-28 xl:block xl:self-start">

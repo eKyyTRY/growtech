@@ -266,14 +266,14 @@ npm run db:leads
 
 ## Deployment
 
-Proyek mendeteksi lingkungan Vercel dan **melewati PostgreSQL lokal**, sehingga cukup menyediakan database terkelola.
+Proyek mendeteksi lingkungan Vercel/Netlify dan **melewati PostgreSQL lokal**, sehingga cukup menyediakan database terkelola.
 
-1. Buat database di Neon / Supabase / Vercel Postgres.
-2. Set `DATABASE_URL`, `ADMIN_PASSWORD`, dan `AUTH_SECRET` di environment Vercel.
-3. Jalankan `scripts/schema.sql` sekali ke database tersebut (opsional: `scripts/seed.mjs`).
+1. Buat database di Neon / Supabase / Railway.
+2. Set `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, dan `AUTH_SECRET` di environment hosting. Opsional: `NEXT_PUBLIC_SITE_URL`, `APP_URL`, `RESEND_API_KEY`, `MAIL_FROM`.
+3. Jalankan `scripts/schema.sql` sekali ke database tersebut, lalu `node scripts/seed.mjs` untuk data awal.
 4. Deploy — `next build` berjalan otomatis.
 
-> Di lingkungan serverless, pool koneksi dibatasi (`max: 3`) agar aman terhadap banyak instance.
+> Tanpa `DATABASE_URL` yang bisa dijangkau dari server, halaman yang membaca konten akan menampilkan "Halaman ini gagal dimuat." Di lingkungan serverless, pool koneksi dibatasi (`max: 3`) agar aman terhadap banyak instance.
 
 ---
 

@@ -21,14 +21,19 @@ export default async function ResetPasswordPage({ searchParams }: PageProps) {
 
   return (
     <AuthShell>
-      <div className="card p-7 md:p-9">
-        <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-line bg-soft text-ink">
-          <Icon name="lock" size={22} />
+      <div className="rounded-[26px] border border-line bg-card p-6 shadow-[0_34px_80px_-58px_rgba(0,0,0,0.5)] sm:p-8">
+        <div className="mx-auto grid size-11 place-items-center rounded-2xl bg-accent text-accent-fg">
+          <Icon name="lock" size={20} />
         </div>
 
-        <h1 className="mt-5 text-center text-[24px] font-extrabold tracking-[-0.035em] text-ink">
-          Buat password baru
-        </h1>
+        <div className="mt-5 text-center">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-faint">
+            Pemulihan Akun
+          </p>
+          <h1 className="mt-0.5 text-[23px] font-extrabold leading-tight tracking-[-0.035em] text-ink">
+            Buat password baru
+          </h1>
+        </div>
 
         {!valid ? (
           <>
@@ -66,7 +71,7 @@ export default async function ResetPasswordPage({ searchParams }: PageProps) {
                 minLength={10}
                 maxLength={128}
                 autoFocus
-                className="admin-input"
+                className="auth-field"
                 placeholder="Minimal 10 karakter"
               />
 
@@ -81,11 +86,11 @@ export default async function ResetPasswordPage({ searchParams }: PageProps) {
                 required
                 minLength={10}
                 maxLength={128}
-                className="admin-input"
+                className="auth-field"
                 placeholder="Ulangi password baru"
               />
 
-              <button type="submit" className="btn mt-6 h-12 w-full">
+              <button type="submit" className="btn btn-lg mt-5 w-full">
                 Simpan password baru
               </button>
             </form>

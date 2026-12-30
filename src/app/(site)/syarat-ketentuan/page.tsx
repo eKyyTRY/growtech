@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { LegalDoc } from "@/components/LegalDoc";
+import { getSiteSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan",
   description: "Ketentuan penggunaan situs dan layanan GrowTech Innovation.",
 };
 
-export default function SyaratKetentuanPage() {
+export const dynamic = "force-dynamic";
+
+export default async function SyaratKetentuanPage() {
+  await getSiteSettings();
+
   return (
     <LegalDoc
       eyebrow="Syarat & Ketentuan"

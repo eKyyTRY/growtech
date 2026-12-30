@@ -15,17 +15,17 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-page">
+    <div className="admin-shell min-h-screen bg-page">
       <header className="sticky top-0 z-40 border-b border-line bg-surface">
-        <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-4 px-5">
+        <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5">
           <Link href="/admin" className="inline-flex min-h-11 items-center text-[14px] font-extrabold tracking-[-0.03em]">
             GrowTech<span className="text-accent">.</span>{" "}
-            <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-faint">
+            <span className="hidden font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-faint sm:inline">
               Admin
             </span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <Link href="/" className="admin-btn">
               Lihat situs
             </Link>
@@ -38,7 +38,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-5 py-8 lg:flex-row">
+      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-4 py-6 sm:gap-8 sm:px-5 sm:py-8 lg:flex-row">
         <aside className="shrink-0 lg:w-[200px]">
           <AdminNav />
         </aside>

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "./Icon";
-import { SectionDecor } from "./SiteBackdrop";
+import { SectionDecor, SectionGrid } from "./SiteBackdrop";
 
 type Crumb = { label: string; href?: string };
 
@@ -22,10 +22,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-line">
-      <div
-        aria-hidden="true"
-        className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
-      />
+      <SectionGrid />
       <SectionDecor />
       <div
         aria-hidden="true"

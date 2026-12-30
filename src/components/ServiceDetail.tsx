@@ -3,8 +3,10 @@ import type { ServicePageData } from "@/lib/service-pages";
 import { servicePages } from "@/lib/service-pages";
 import { AppShowcase } from "./AppShowcase";
 import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 import { Icon } from "./Icon";
 import { VideoPlayer } from "./VideoPlayer";
+import { SectionGrid } from "./SiteBackdrop";
 
 function Corners() {
   return (
@@ -109,14 +111,17 @@ function SectionHeading({
   );
 }
 
-export function ServiceDetail({ service }: { service: ServicePageData }) {
-  const related = servicePages.filter((item) => item.slug !== service.slug);
+export async function ServiceDetail({ service }: { service: ServicePageData }) {
+  const [settings, related] = await Promise.all([
+    getSiteSettings(),
+    Promise.resolve(servicePages.filter((item) => item.slug !== service.slug)),
+  ]);
 
   return (
     <main>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-line">
-        <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
+        <SectionGrid />
         <div
           aria-hidden="true"
           className="hero-glow pointer-events-none absolute inset-x-0 -top-28 h-72 opacity-70"
@@ -159,7 +164,7 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
                   <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
                 </Link>
                 <a
-                  href={whatsappLinkFor({ service: service.name })}
+                  href={whatsappLinkFor({ service: service.name }, settings.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-ghost"
@@ -189,7 +194,7 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
 
       {/* Spesifikasi kapabilitas */}
       <section className="section-y relative overflow-hidden">
-        <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
+        <SectionGrid />
         <div className="container-x relative">
           <SectionHeading
             eyebrow="Spesifikasi kapabilitas"

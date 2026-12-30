@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
+import { getTestimonials } from "@/lib/content";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Testimoni & Klien",
@@ -10,29 +13,7 @@ export const metadata: Metadata = {
     "Cerita klien dan bisnis yang sudah bekerja sama dengan GrowTech Innovation.",
 };
 
-const testimonials = [
-  {
-    quote:
-      "Awalnya cuma mau bikin landing page buat promo, tapi tim GrowTech ikut bantu rapihin alur order. Sekarang pesanan masuknya lebih rapi dan admin nggak perlu catat manual lagi.",
-    name: "Rizky Pratama",
-    role: "Owner Kopi Senja",
-    initials: "RP",
-  },
-  {
-    quote:
-      "Dashboard internal kami jadi tepat waktu, dan yang paling ngebantu tuh laporan progres tiap minggu yang jelas. Pas serah terima, dokumentasinya juga lengkap banget.",
-    name: "Dinda Maharani",
-    role: "Manajer Operasional Aruna Studio",
-    initials: "DM",
-  },
-  {
-    quote:
-      "Domain, server, sampai aplikasi diurus satu tim, jadi nggak ribet pindah-pindah vendor. Komunikasinya cepet dan kalau ada yang perlu dibenerin langsung ditangani.",
-    name: "Bagas Nugroho",
-    role: "Pendiri Nara Jasa",
-    initials: "BN",
-  },
-];
+
 
 const clients = [
   {
@@ -55,7 +36,8 @@ const clients = [
   },
 ];
 
-export default function TestimoniPage() {
+export default async function TestimoniPage() {
+  const testimonials = await getTestimonials();
   return (
     <main>
       <PageHero

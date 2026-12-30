@@ -107,6 +107,24 @@ export function validateNewPassword(
   return null;
 }
 
+export async function updateAdminEmail(emailInput: string): Promise<string> {
+  const email = emailInput.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Format email admin tidak valid.");
+  }
+  if (email.length > 160) throw new Error("Email admin maksimal 160 karakter.");
+  await ensureAdminCredential();
+  await query(
+    "update admin_credentials set email = $1, updated_at = now() where id = 1",
+    [email]
+  );
+  return email;
+}
+
+export async function getAdminEmail(): Promise<string> {
+  return (await ensureAdminCredential()).email;
+}
+
 export async function updateAdminPassword(password: string): Promise<number> {
   const hash = await hashPassword(password);
   const rows = await query<{ session_version: number }>(

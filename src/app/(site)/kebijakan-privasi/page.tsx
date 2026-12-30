@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import { LegalDoc } from "@/components/LegalDoc";
-import { SITE } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi",
   description: "Bagaimana GrowTech mengumpulkan, memakai, dan melindungi data Anda.",
 };
 
-export default function KebijakanPrivasiPage() {
+export const dynamic = "force-dynamic";
+
+export default async function KebijakanPrivasiPage() {
+  const settings = await getSiteSettings();
+
   return (
     <LegalDoc
       eyebrow="Kebijakan Privasi"
@@ -39,7 +43,7 @@ export default function KebijakanPrivasiPage() {
         {
           heading: "Hak Anda",
           paragraphs: [
-            `Anda dapat meminta salinan, koreksi, atau penghapusan data yang kami simpan dengan mengirim email ke ${SITE.email}.`,
+            `Anda dapat meminta salinan, koreksi, atau penghapusan data yang kami simpan dengan mengirim email ke ${settings.email}.`,
             "Permintaan akan kami proses dalam waktu yang wajar setelah identitas Anda terverifikasi.",
           ],
         },

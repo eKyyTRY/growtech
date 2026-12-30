@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { whatsappLink } from "@/lib/site";
+import { whatsappLink, whatsappLinkWithMessage, WHATSAPP_DEFAULT_MESSAGE } from "@/lib/site";
+import type { SiteSettings } from "@/lib/settings";
 import { Icon } from "./Icon";
 import { BrandLogo } from "./BrandLogo";
 
-export function FloatingWhatsApp() {
+export function FloatingWhatsApp({ settings }: { settings?: SiteSettings }) {
+  const waLink = whatsappLinkWithMessage(WHATSAPP_DEFAULT_MESSAGE, settings?.whatsapp || undefined);
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const [nearFooter, setNearFooter] = useState(false);
@@ -75,10 +77,10 @@ export function FloatingWhatsApp() {
               Halo, ada yang bisa kami bantu? Ceritakan kebutuhan proyek Anda.
             </div>
             <p className="mt-2 text-[12px] text-faint">
-              Konsultasi awal gratis, tanpa komitmen
+              Konsultasi awal gratis, tidak harus lanjut kerja sama
             </p>
             <a
-              href={whatsappLink}
+              href={waLink}
               target="_blank"
               rel="noreferrer"
               className="btn btn-sm mt-4 w-full"

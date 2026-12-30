@@ -4,8 +4,10 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { PartnerForm } from "@/components/PartnerForm";
+import { SectionGrid } from "@/components/SiteBackdrop";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -72,7 +74,9 @@ const commissionPoints = [
   "Proyek yang berasal dari klien lama Anda tidak otomatis menjadi referral, kecuali disepakati lain.",
 ];
 
-export default function PartnerPage() {
+export default async function PartnerPage() {
+  const settings = await getSiteSettings();
+
   return (
     <main>
       <JsonLd
@@ -101,7 +105,7 @@ export default function PartnerPage() {
               />
             </a>
             <a
-              href={whatsappLinkFor({ page: "program partner" })}
+              href={whatsappLinkFor({ page: "program partner" }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"
@@ -115,10 +119,7 @@ export default function PartnerPage() {
       />
 
       <section className="section-y relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
-        />
+        <SectionGrid />
         <div className="container-x relative">
           <div className="max-w-[640px]">
             <p className="eyebrow">Cocok untuk</p>
@@ -165,17 +166,21 @@ export default function PartnerPage() {
       </section>
 
       <section className="relative overflow-hidden border-y border-line bg-card py-12 md:py-16">
-        <div
-          aria-hidden="true"
-          className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
-        />
+        <SectionGrid />
         <div className="container-x relative">
-          <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-[620px]">
-              <p className="eyebrow">Cara kerja</p>
+              <p className="eyebrow inline-flex items-center gap-2">
+                <span className="size-1.5 rounded-full bg-accent" />
+                Cara kerja
+              </p>
               <h2 className="mt-3 text-[clamp(25px,3vw,38px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">
                 Alur kemitraan dari daftar sampai komisi.
               </h2>
+              <p className="mt-3 max-w-[54ch] text-[14.5px] leading-[1.7] text-muted">
+                Tiap tahap punya kesepakatan yang jelas, jadi Anda tahu kapan klien mulai
+                berjalan dan kapan komisi cair.
+              </p>
             </div>
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-page px-3.5 py-1.5 text-[12px] font-semibold text-muted">
               <span className="size-1.5 rounded-full bg-accent" />
@@ -183,29 +188,54 @@ export default function PartnerPage() {
             </span>
           </div>
 
-          <ol className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {steps.map((step, index) => (
-              <li
-                key={step.title}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-page p-4 md:p-5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-1 -top-3 text-[64px] font-extrabold leading-none tracking-[-0.06em] text-line/60 transition-colors group-hover:text-accent-soft"
+          <ol className="relative mt-9 grid gap-8 lg:grid-cols-5 lg:gap-5">
+            {steps.map((step, index) => {
+              const isLast = index === steps.length - 1;
+              return (
+                <li
+                  key={step.title}
+                  className="relative flex gap-4 lg:flex-col lg:gap-0"
+                  data-reveal={index}
                 >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span className="relative grid size-8 place-items-center rounded-full bg-accent-soft text-[12px] font-bold tabular-nums text-accent">
-                  {index + 1}
-                </span>
-                <h3 className="relative mt-4 text-[15px] font-bold leading-tight tracking-[-0.02em]">
-                  {step.title}
-                </h3>
-                <p className="relative mt-1.5 text-[13px] leading-[1.6] text-muted">
-                  {step.description}
-                </p>
-              </li>
-            ))}
+                  {!isLast && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -bottom-8 left-[21px] top-11 w-px border-l border-dashed border-strong/70 lg:hidden"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-11 right-[-20px] top-[21px] hidden h-px border-t border-dashed border-strong/70 lg:block"
+                      />
+                    </>
+                  )}
+                  <span
+                    className={`relative z-10 grid size-11 flex-none place-items-center rounded-full border text-[13px] font-bold tabular-nums shadow-[0_0_0_4px_var(--card)] ${
+                      isLast
+                        ? "border-accent bg-accent text-accent-fg"
+                        : "border-line bg-card text-ink"
+                    }`}
+                  >
+                    {index + 1}
+                  </span>
+                  <div className="group relative min-w-0 flex-1 overflow-hidden rounded-2xl border border-line bg-page p-4 transition-[border-color,box-shadow,transform] duration-300 hover:border-strong hover:shadow-[0_24px_54px_-38px_rgba(0,0,0,0.45)] motion-safe:hover:-translate-y-0.5 md:p-5 lg:mt-5">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-5 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
+                    />
+                    <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-faint">
+                      Langkah {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-1.5 text-[15px] font-bold leading-tight tracking-[-0.02em]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-[1.65] text-muted">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
       </section>

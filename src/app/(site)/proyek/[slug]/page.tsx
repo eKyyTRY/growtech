@@ -8,6 +8,7 @@ import { ProjectVisual } from "@/components/ProjectVisual";
 import { getProject, getProjects } from "@/lib/content";
 import { breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
 import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,7 @@ const sectionMeta: Record<string, { icon: string; heading: string }> = {
 
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const project = await getProject(slug);
+  const [project, settings] = await Promise.all([getProject(slug), getSiteSettings()]);
   if (!project) notFound();
 
   const others = (await getProjects()).filter((item) => item.id !== project.id).slice(0, 2);
@@ -76,7 +77,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </a>
             )}
             <a
-              href={whatsappLinkFor({ page: `proyek ${project.title}` })}
+              href={whatsappLinkFor({ page: `proyek ${project.title}` }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"
@@ -207,7 +208,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       <Icon name="arrow" size={14} />
                     </Link>
                     <a
-                      href={whatsappLinkFor({ page: `proyek ${project.title}` })}
+                      href={whatsappLinkFor({ page: `proyek ${project.title}` }, settings.whatsapp)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-footerfg/25 bg-footerfg/5 px-4 text-[13px] font-semibold text-footerfg transition-colors hover:bg-footerfg/10"

@@ -243,7 +243,7 @@ const stackGroups: { label: string; items: Tech[] }[] = [
   },
 ];
 
-const AUTOPLAY_MS = 2000;
+const AUTOPLAY_MS = 5000;
 
 function TechChip({ tech }: { tech: Tech }) {
   return (
@@ -388,7 +388,7 @@ export function TeamCarousel() {
                   key={member.name}
                   aria-hidden={!isActive}
                   inert={!isActive}
-                  className={`col-start-1 row-start-1 min-w-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[transform,opacity] motion-reduce:transition-none ${
+                  className={`col-start-1 row-start-1 min-w-0 transition-[transform,opacity] duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] will-change-[transform,opacity] motion-reduce:transition-none ${
                     isActive
                       ? "z-10 opacity-100"
                       : "pointer-events-none opacity-0"

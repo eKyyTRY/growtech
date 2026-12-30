@@ -83,6 +83,15 @@ export function SiteBackdrop() {
   );
 }
 
+export function SectionGrid({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pattern-grid grid-fade-soft pointer-events-none absolute inset-0 ${className}`}
+    />
+  );
+}
+
 export function SectionDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">

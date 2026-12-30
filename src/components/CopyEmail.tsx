@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { SITE } from "@/lib/site";
 
-export function CopyEmail() {
-  const email = SITE.email;
+
+export function CopyEmail({ email = "halo@growtech.id" }: { email?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {

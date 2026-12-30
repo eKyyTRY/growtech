@@ -5,7 +5,8 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { SITE, whatsappLinkFor } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,9 @@ const quickStart = [
   ["Kenali halaman penting", "Catat alamat domain, halaman kontak, dan nomor WhatsApp bisnis yang terpasang di situs."],
 ];
 
-export default function PanduanPage() {
+export default async function PanduanPage() {
+  const settings = await getSiteSettings();
+
   return (
     <main>
       <JsonLd
@@ -56,7 +59,7 @@ export default function PanduanPage() {
         actions={
           <>
             <a
-              href={whatsappLinkFor({ page: "panduan klien" })}
+              href={whatsappLinkFor({ page: "panduan klien" }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn group"
@@ -262,7 +265,7 @@ export default function PanduanPage() {
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2.5">
                     <a
-                      href={whatsappLinkFor({ page: "panduan klien" })}
+                      href={whatsappLinkFor({ page: "panduan klien" }, settings.whatsapp)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-sm"
@@ -270,9 +273,9 @@ export default function PanduanPage() {
                       <Icon name="whatsapp" size={15} />
                       WhatsApp
                     </a>
-                    <a href={`mailto:${SITE.email}`} className="btn btn-sm btn-ghost">
+                    <a href={`mailto:${settings.email}`} className="btn btn-sm btn-ghost">
                       <Icon name="mail" size={15} />
-                      {SITE.email}
+                      {settings.email}
                     </a>
                     <Link href="/faq" className="btn btn-sm btn-ghost">
                       Lihat FAQ

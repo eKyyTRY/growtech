@@ -39,10 +39,38 @@ loadEnv(path.join(root, ".env.local"));
 
 const PORT = Number(process.env.PGPORT || 5433);
 const DATA = path.resolve(root, process.env.PGDATA || ".pgdata");
-const DB_NAME = process.env.PGDATABASE || "growtech";
+function normalizeDatabaseUrl(value) {
+  try {
+    const url = new URL(value);
+    url.searchParams.delete("channel_binding");
+    return url.toString();
+  } catch {
+    return value;
+  }
+}
+
 const DB_USER = "postgres";
-const DATABASE_URL =
-  process.env.DATABASE_URL || `postgresql://${DB_USER}@127.0.0.1:${PORT}/${DB_NAME}`;
+const DATABASE_URL = normalizeDatabaseUrl(
+  process.env.DATABASE_URL ||
+    `postgresql://${DB_USER}@127.0.0.1:${PORT}/${process.env.PGDATABASE || "growtech"}`
+);
+const DB_NAME = (() => {
+  try {
+    const fromUrl = new URL(DATABASE_URL).pathname.replace(/^\//, "");
+    if (fromUrl) return fromUrl;
+  } catch {}
+  return process.env.PGDATABASE || "growtech";
+})();
+
+// `pg` mendahulukan env PG* di atas connection string. Saat memakai database
+// eksternal (Neon/Supabase), PGPORT dari .env.local tidak boleh menimpa port URL.
+if (!usesLocalDatabase()) {
+  delete process.env.PGPORT;
+  delete process.env.PGHOST;
+  delete process.env.PGUSER;
+  delete process.env.PGPASSWORD;
+  delete process.env.PGDATABASE;
+}
 
 const nativeDir = path.join(
   root,
@@ -103,11 +131,20 @@ function ensureCluster() {
   }
 }
 
+function usesLocalDatabase() {
+  try {
+    const host = new URL(DATABASE_URL).hostname;
+    return host === "127.0.0.1" || host === "localhost" || host === "::1";
+  } catch {
+    return false;
+  }
+}
+
 function start() {
-  // Di Vercel tidak ada proses lokal yang persisten, gunakan Postgres terkelola
-  // lewat DATABASE_URL (Neon, Supabase, Vercel Postgres, dan sejenisnya).
-  if (process.env.VERCEL) {
-    console.log("→ Vercel terdeteksi: lewati PostgreSQL lokal.");
+  // Di hosting serverless (Vercel/Netlify) tidak ada proses lokal yang persisten.
+  // Jika DATABASE_URL mengarah ke database terkelola, lewati PostgreSQL lokal.
+  if (process.env.VERCEL || process.env.NETLIFY || !usesLocalDatabase()) {
+    console.log("→ Hosting/database eksternal terdeteksi: lewati PostgreSQL lokal.");
     return;
   }
   ensureCluster();
@@ -201,9 +238,12 @@ async function seed() {
 }
 
 async function migrate() {
-  start();
-  await waitUntilReady();
-  await ensureDatabase();
+  const local = usesLocalDatabase() && !process.env.VERCEL && !process.env.NETLIFY;
+  if (local) {
+    start();
+    await waitUntilReady();
+    await ensureDatabase();
+  }
   await applySchema();
 }
 
@@ -251,6 +291,8 @@ if (!commands[command]) {
 }
 
 Promise.resolve(commands[command]()).catch((error) => {
-  console.error("✗", error.message);
+  console.error("✗", error?.message || error?.code || String(error));
+  if (error?.errors) console.error(error.errors.map((e) => e.message || e.code).join("\n"));
+  if (process.env.DEBUG_DB) console.error(error?.stack);
   process.exit(1);
 });

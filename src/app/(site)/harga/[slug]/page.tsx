@@ -7,7 +7,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { getFaqs, getPlan, getPlans } from "@/lib/content";
 import { breadcrumbJsonLd, offerJsonLd } from "@/lib/seo";
-import { SITE, whatsappLinkFor } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -80,13 +81,13 @@ function Corners() {
 
 export default async function PlanDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const plan = await getPlan(slug);
+  const [plan, settings] = await Promise.all([getPlan(slug), getSiteSettings()]);
   if (!plan) notFound();
 
   const isMaintenance = plan.category === "maintenance";
   const [siblings, faqs] = await Promise.all([getPlans(plan.category), getFaqs()]);
   const others = siblings.filter((item) => item.id !== plan.id).slice(0, 3);
-  const waHref = whatsappLinkFor({ plan: plan.name });
+  const waHref = whatsappLinkFor({ plan: plan.name }, settings.whatsapp);
   const icon = planIcons[plan.slug] ?? (isMaintenance ? "shield" : "layers");
   const crumbs = [
     { label: "Beranda", href: "/" },
@@ -117,9 +118,9 @@ export default async function PlanDetailPage({ params }: PageProps) {
             <Link href="/kontak" className="btn btn-ghost">
               Isi formulir kontak
             </Link>
-            {SITE.consultationUrl && (
+            {settings.consultationUrl && (
               <a
-                href={SITE.consultationUrl}
+                href={settings.consultationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-[13.5px] font-semibold text-accent hover:underline"

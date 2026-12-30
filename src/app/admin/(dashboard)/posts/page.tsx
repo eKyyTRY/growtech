@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 type PageProps = { searchParams: Promise<{ saved?: string; error?: string }> };
 
 export default async function AdminPostsPage({ searchParams }: PageProps) {
-  const [posts, params] = await Promise.all([getPosts(), searchParams]);
+  const [posts, params] = await Promise.all([getPosts(undefined, true), searchParams]);
 
   return (
     <div>
@@ -41,10 +41,24 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
               </tr>
             </thead>
             <tbody>
-              {posts.map((post) => (
+              {posts.map((post) => {
+                const scheduled =
+                  post.is_published && post.published_at > new Date().toISOString().slice(0, 10);
+                return (
                 <tr key={post.id}>
                   <td>
-                    <p className="font-semibold">{post.title}</p>
+                    <p className="font-semibold">
+                      {post.title}
+                      {!post.is_published ? (
+                        <span className="ml-2 rounded-full bg-soft px-2 py-0.5 font-mono text-[12px] text-faint">
+                          draft
+                        </span>
+                      ) : scheduled ? (
+                        <span className="ml-2 rounded-full border border-accent/30 bg-accent-soft px-2 py-0.5 font-mono text-[12px] text-accent">
+                          terjadwal
+                        </span>
+                      ) : null}
+                    </p>
                     <p className="font-mono text-[12px] text-faint">/blog/{post.slug}</p>
                   </td>
                   <td className="text-muted">{post.category}</td>
@@ -60,7 +74,8 @@ export default async function AdminPostsPage({ searchParams }: PageProps) {
                     </div>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

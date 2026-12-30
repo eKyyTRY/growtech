@@ -14,7 +14,7 @@ export function ProjectForm({ project }: Props) {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <form action={saveProjectAction} className="card p-6 md:p-8">
+    <form action={saveProjectAction} encType="multipart/form-data" className="card p-6 md:p-8">
       {project && <input type="hidden" name="id" value={project.id} />}
 
       <FormGrid>
@@ -64,9 +64,25 @@ export function ProjectForm({ project }: Props) {
             name="logo"
             defaultValue={project?.logo}
             placeholder="/products/nama-logo.png"
-            hint="Path gambar di folder public. Tampil sebagai visual kartu proyek."
+            hint="Path gambar di folder public atau URL dari menu Media."
           />
         </FormGrid>
+      </div>
+
+      <div className="mt-5">
+        <label className="admin-label" htmlFor="logo_file">
+          Atau unggah logo baru
+        </label>
+        <input
+          id="logo_file"
+          name="logo_file"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          className="admin-input pt-[10px]"
+        />
+        <p className="admin-help">
+          Opsional. Jika diisi, logo ini menggantikan path di atas. Maksimal 3 MB.
+        </p>
       </div>
 
       <div className="mt-5">
@@ -139,6 +155,22 @@ export function ProjectForm({ project }: Props) {
             defaultValue={project?.published_at ?? today}
           />
         </FormGrid>
+      </div>
+
+      <div className="mt-5">
+        <label className="admin-label" htmlFor="cover_file">
+          Atau unggah cover baru
+        </label>
+        <input
+          id="cover_file"
+          name="cover_file"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif"
+          className="admin-input pt-[10px]"
+        />
+        <p className="admin-help">
+          Opsional. Menggantikan pilihan cover di atas. Maksimal 3 MB.
+        </p>
       </div>
 
       <div className="mt-5">

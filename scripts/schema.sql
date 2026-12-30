@@ -143,3 +143,55 @@ create index if not exists partner_applications_created_at_idx on partner_applic
 -- Logo dan kategori proyek untuk tampilan portofolio produk.
 alter table projects add column if not exists logo text not null default '';
 alter table projects add column if not exists category text not null default '';
+
+-- Testimoni klien (dikelola dari panel admin).
+create table if not exists testimonials (
+  id serial primary key,
+  quote text not null,
+  name text not null,
+  role text not null,
+  initials text not null default '',
+  sort_order int not null default 0,
+  is_published boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- Pengaturan kontak & sosial media situs.
+create table if not exists site_settings (
+  id smallint primary key default 1 check (id = 1),
+  email text not null default 'halo@growtech.id',
+  whatsapp text not null default '6281234567890',
+  instagram text not null default 'https://www.instagram.com/growtech.id',
+  tiktok text not null default 'https://www.tiktok.com/@growtech.id',
+  discord text not null default 'https://discord.gg/growtech',
+  github text not null default 'https://github.com/eKyyTRY/growtech',
+  consultation_url text not null default '',
+  updated_at timestamptz not null default now()
+);
+
+insert into site_settings (id) values (1) on conflict (id) do nothing;
+
+-- Media library sederhana: berkas gambar disimpan di database.
+create table if not exists media (
+  id serial primary key,
+  filename text not null,
+  mime text not null,
+  size int not null,
+  data bytea not null,
+  created_at timestamptz not null default now()
+);
+
+-- Catatan aktivitas admin.
+create table if not exists admin_activity (
+  id serial primary key,
+  action text not null,
+  detail text not null default '',
+  created_at timestamptz not null default now()
+);
+
+create index if not exists admin_activity_created_at_idx on admin_activity (created_at desc);
+create index if not exists media_created_at_idx on media (created_at desc);
+
+-- Status terbit artikel (draft/publish).
+alter table posts add column if not exists is_published boolean not null default true;

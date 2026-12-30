@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { changePasswordAction } from "@/app/admin/actions";
+import { changeEmailAction, changePasswordAction } from "@/app/admin/actions";
+import { Flash } from "@/components/admin/Flash";
+import { getAdminEmail } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Ubah Password Admin",
+  title: "Akun & Keamanan Admin",
   robots: { index: false, follow: false },
 };
 
@@ -19,83 +21,100 @@ const securityNotes = [
 ];
 
 export default async function ChangePasswordPage({ searchParams }: PageProps) {
-  const { saved, error } = await searchParams;
+  const [params, email] = await Promise.all([searchParams, getAdminEmail()]);
+  const { saved, error } = params;
 
   return (
     <div>
       <div>
-        <h1 className="text-[26px] font-extrabold tracking-[-0.035em]">Ubah password</h1>
+        <h1 className="text-[26px] font-extrabold tracking-[-0.035em]">Akun &amp; keamanan</h1>
         <p className="mt-1 text-[13.5px] text-muted">
-          Perbarui password admin dan keluarkan sesi lain yang masih aktif.
+          Kelola email login, password admin, dan sesi yang masih aktif.
         </p>
       </div>
 
+      <Flash saved={saved} error={error} />
+
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
-        <form action={changePasswordAction} className="card p-6">
-          <h2 className="text-[17px] font-bold tracking-[-0.02em]">Password admin</h2>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
-            Minimal 10 karakter dan berbeda dari password saat ini.
-          </p>
-
-          {saved && (
-            <p className="admin-flash admin-flash-ok" role="status">
-              {saved}
+        <div className="grid content-start gap-6">
+          <form action={changeEmailAction} className="card p-6">
+            <h2 className="text-[17px] font-bold tracking-[-0.02em]">Email admin</h2>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+              Email ini dipakai untuk login ke panel admin dan menerima tautan reset password.
             </p>
-          )}
-          {error && (
-            <p className="admin-flash admin-flash-error" role="alert">
-              {error}
+            <label className="admin-label mt-5" htmlFor="email">
+              Email login
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autoComplete="username"
+              required
+              maxLength={160}
+              defaultValue={email}
+              className="admin-input"
+            />
+            <button type="submit" className="btn mt-5">
+              Simpan email
+            </button>
+          </form>
+
+          <form action={changePasswordAction} className="card p-6">
+            <h2 className="text-[17px] font-bold tracking-[-0.02em]">Password admin</h2>
+            <p className="mt-1 text-[12.5px] leading-relaxed text-muted">
+              Minimal 10 karakter dan berbeda dari password saat ini.
             </p>
-          )}
 
-          <label className="admin-label mt-6" htmlFor="current_password">
-            Password saat ini
-          </label>
-          <input
-            id="current_password"
-            name="current_password"
-            type="password"
-            autoComplete="current-password"
-            required
-            className="admin-input"
-          />
+            <label className="admin-label mt-5" htmlFor="current_password">
+              Password saat ini
+            </label>
+            <input
+              id="current_password"
+              name="current_password"
+              type="password"
+              autoComplete="current-password"
+              required
+              className="admin-input"
+            />
 
-          <label className="admin-label mt-4" htmlFor="new_password">
-            Password baru
-          </label>
-          <input
-            id="new_password"
-            name="new_password"
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={10}
-            maxLength={128}
-            className="admin-input"
-            placeholder="Minimal 10 karakter"
-          />
+            <label className="admin-label mt-4" htmlFor="new_password">
+              Password baru
+            </label>
+            <input
+              id="new_password"
+              name="new_password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={10}
+              maxLength={128}
+              className="admin-input"
+              placeholder="Minimal 10 karakter"
+            />
 
-          <label className="admin-label mt-4" htmlFor="confirm_password">
-            Konfirmasi password baru
-          </label>
-          <input
-            id="confirm_password"
-            name="confirm_password"
-            type="password"
-            autoComplete="new-password"
-            required
-            minLength={10}
-            maxLength={128}
-            className="admin-input"
-            placeholder="Ulangi password baru"
-          />
+            <label className="admin-label mt-4" htmlFor="confirm_password">
+              Konfirmasi password baru
+            </label>
+            <input
+              id="confirm_password"
+              name="confirm_password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={10}
+              maxLength={128}
+              className="admin-input"
+              placeholder="Ulangi password baru"
+            />
 
-          <button type="submit" className="btn mt-6">
-            Simpan password
-          </button>
-        </form>
+            <button type="submit" className="btn mt-6">
+              Simpan password
+            </button>
+          </form>
+        </div>
 
-        <aside className="card p-6">
+        <aside className="card h-fit p-6">
           <h2 className="text-[17px] font-bold tracking-[-0.02em]">Keamanan yang aktif</h2>
           <ul className="mt-4 grid gap-3 text-[12.5px] leading-relaxed text-muted">
             {securityNotes.map((note) => (

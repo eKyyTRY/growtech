@@ -3,8 +3,11 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { SiteBackdrop } from "@/components/SiteBackdrop";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getSiteSettings } from "@/lib/settings";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSiteSettings();
+
   return (
     <div className="site-shell">
       <SiteBackdrop />
@@ -15,10 +18,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       >
         Lewati ke konten
       </a>
-      <SiteHeader />
+      <SiteHeader settings={settings} />
       <div id="main" className="relative z-10">{children}</div>
-      <SiteFooter />
-      <FloatingWhatsApp />
+      <SiteFooter settings={settings} />
+      <FloatingWhatsApp settings={settings} />
     </div>
   );
 }

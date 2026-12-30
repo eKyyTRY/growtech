@@ -8,7 +8,9 @@ const covers: Record<string, string> = {
 };
 
 export function Thumb({ cover }: { cover: string }) {
-  const src = covers[cover] ?? covers.code;
+  const src =
+    covers[cover] ??
+    (cover.startsWith("/") && !cover.startsWith("//") ? cover : covers.code);
 
   return (
     <div className="thumb-dark group/thumb relative aspect-[16/10] overflow-hidden rounded-2xl border border-line">

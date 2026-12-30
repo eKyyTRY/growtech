@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetail } from "@/components/ServiceDetail";
 import { getServicePage, servicePages } from "@/lib/service-pages";
+import { getSiteSettings } from "@/lib/settings";
+
+export const dynamic = "force-dynamic";
 
 type PageProps = { params: Promise<{ slug: string }> };
 

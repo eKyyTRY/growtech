@@ -1,9 +1,9 @@
-import { SITE } from "@/lib/site";
 import { PageHero } from "./PageHero";
+import { getSiteSettings } from "@/lib/settings";
 
 type Section = { heading: string; paragraphs: string[] };
 
-export function LegalDoc({
+export async function LegalDoc({
   eyebrow,
   title,
   description,
@@ -16,6 +16,8 @@ export function LegalDoc({
   updated: string;
   sections: Section[];
 }) {
+  const settings = await getSiteSettings();
+
   return (
     <main>
       <PageHero
@@ -46,8 +48,8 @@ export function LegalDoc({
 
           <p className="mt-10 rounded-2xl border border-line bg-soft px-5 py-4 text-[13.5px] leading-[1.7] text-muted">
             Pertanyaan tentang dokumen ini? Hubungi kami di{" "}
-            <a href={`mailto:${SITE.email}`} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
-              {SITE.email}
+            <a href={`mailto:${settings.email}`} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
+              {settings.email}
             </a>
             .
           </p>

@@ -29,6 +29,7 @@ export type Post = {
   category: string;
   cover: string;
   published_at: string;
+  is_published: boolean;
 };
 
 export type Faq = {
@@ -54,6 +55,14 @@ export type Project = {
   url: string;
   year: string;
   published_at: string;
+};
+
+export type Testimonial = {
+  id: number;
+  quote: string;
+  name: string;
+  role: string;
+  initials: string;
 };
 
 export type Career = {

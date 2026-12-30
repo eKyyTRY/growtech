@@ -1,5 +1,5 @@
 import { query } from "@/lib/db";
-import type { Career, Faq, Plan, Post, Project, Service } from "@/lib/types";
+import type { Career, Faq, Plan, Post, Project, Service, Testimonial } from "@/lib/types";
 
 export async function getServices(): Promise<Service[]> {
   return query<Service>(
@@ -40,11 +40,15 @@ export async function getFaqs(): Promise<Faq[]> {
   );
 }
 
-export async function getPosts(limit?: number): Promise<Post[]> {
+export async function getPosts(limit?: number, includeDrafts = false): Promise<Post[]> {
+  const where = includeDrafts
+    ? ""
+    : "where is_published = true and published_at <= current_date";
   return query<Post>(
-    `select id, slug, title, excerpt, body, category, cover,
+    `select id, slug, title, excerpt, body, category, cover, is_published,
             to_char(published_at, 'YYYY-MM-DD') as published_at
-     from posts order by published_at desc, id desc
+     from posts ${where}
+     order by published_at desc, id desc
      ${limit ? "limit $1" : ""}`,
     limit ? [limit] : []
   );
@@ -52,12 +56,20 @@ export async function getPosts(limit?: number): Promise<Post[]> {
 
 export async function getPost(slug: string): Promise<Post | null> {
   const rows = await query<Post>(
-    `select id, slug, title, excerpt, body, category, cover,
+    `select id, slug, title, excerpt, body, category, cover, is_published,
             to_char(published_at, 'YYYY-MM-DD') as published_at
-     from posts where slug = $1`,
+     from posts where slug = $1 and is_published = true and published_at <= current_date`,
     [slug]
   );
   return rows[0] ?? null;
+}
+
+export async function getTestimonials(): Promise<Testimonial[]> {
+  return query<Testimonial>(
+    `select id, quote, name, role, initials
+     from testimonials where is_published = true
+     order by sort_order, id`
+  );
 }
 
 export async function getProjects(limit?: number): Promise<Project[]> {

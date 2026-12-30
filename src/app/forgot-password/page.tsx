@@ -21,16 +21,19 @@ export default async function ForgotPasswordPage({ searchParams }: PageProps) {
 
   return (
     <AuthShell>
-      <div className="card p-7 md:p-9">
-        <div className="mx-auto grid size-12 place-items-center rounded-2xl border border-line bg-soft text-ink">
-          <Icon name="mail" size={22} />
+      <div className="rounded-[26px] border border-line bg-card p-6 shadow-[0_34px_80px_-58px_rgba(0,0,0,0.5)] sm:p-8">
+        <div className="mx-auto grid size-11 place-items-center rounded-2xl bg-accent text-accent-fg">
+          <Icon name="mail" size={20} />
         </div>
 
         <div className="mt-5 text-center">
-          <h1 className="text-[24px] font-extrabold tracking-[-0.035em] text-ink">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-faint">
+            Pemulihan Akun
+          </p>
+          <h1 className="mt-0.5 text-[23px] font-extrabold leading-tight tracking-[-0.035em] text-ink">
             Lupa password
           </h1>
-          <p className="mt-2 text-[13px] leading-relaxed text-muted">
+          <p className="mt-3 text-[13.5px] leading-relaxed text-muted">
             Masukkan email Anda. Jika terdaftar, kami membuat tautan reset yang berlaku 15 menit.
           </p>
         </div>
@@ -58,14 +61,14 @@ export default async function ForgotPasswordPage({ searchParams }: PageProps) {
             required
             autoFocus
             maxLength={160}
-            className="admin-input"
-            placeholder="nama@gmail.com"
+            className="auth-field"
+            placeholder="nama@email.com"
           />
           <p className="admin-help">
             Tanpa layanan email, tautan dicatat di log server saat mode pengembangan.
           </p>
 
-          <button type="submit" className="btn mt-6 h-12 w-full">
+          <button type="submit" className="btn btn-lg mt-5 w-full">
             Kirim tautan reset
           </button>
         </form>

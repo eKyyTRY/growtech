@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Icon } from "./Icon";
+import { SectionGrid } from "./SiteBackdrop";
 import type { Service } from "@/lib/types";
 
 const CATEGORIES = [
@@ -46,7 +47,7 @@ export function Services({
 
   return (
     <section id="layanan" className="section-y relative overflow-hidden">
-      <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
+      <SectionGrid />
       <div className="container-x relative">
         {showIntro && (
           <div

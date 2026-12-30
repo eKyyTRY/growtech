@@ -2,12 +2,13 @@ import Link from "next/link";
 import { formatDate } from "@/lib/content";
 import type { Post } from "@/lib/types";
 import { Icon } from "./Icon";
+import { SectionGrid } from "./SiteBackdrop";
 import { Thumb } from "./Thumb";
 
 export function BlogCards({ posts, showAll = true }: { posts: Post[]; showAll?: boolean }) {
   return (
     <section id="blog" className="section-y relative overflow-hidden">
-      <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
+      <SectionGrid />
       <span aria-hidden="true" className="spec-mark bottom-8 right-4 hidden xl:block" />
 
       <div className="container-x relative">

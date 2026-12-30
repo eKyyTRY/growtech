@@ -479,16 +479,64 @@ const faqs = [
   },
 ];
 
-const client = new Client({
-  connectionString:
-    process.env.DATABASE_URL || "postgresql://postgres@127.0.0.1:5433/growtech",
-});
+const testimonials = [
+  {
+    quote:
+      "Awalnya cuma mau bikin landing page buat promo, tapi tim GrowTech ikut bantu rapihin alur order. Sekarang pesanan masuknya lebih rapi dan admin nggak perlu catat manual lagi.",
+    name: "Rizky Pratama",
+    role: "Owner Kopi Senja",
+    initials: "RP",
+  },
+  {
+    quote:
+      "Dashboard internal kami jadi tepat waktu, dan yang paling ngebantu tuh laporan progres tiap minggu yang jelas. Pas serah terima, dokumentasinya juga lengkap banget.",
+    name: "Dinda Maharani",
+    role: "Manajer Operasional Aruna Studio",
+    initials: "DM",
+  },
+  {
+    quote:
+      "Domain, server, sampai aplikasi diurus satu tim, jadi nggak ribet pindah-pindah vendor. Komunikasinya cepet dan kalau ada yang perlu dibenerin langsung ditangani.",
+    name: "Bagas Nugroho",
+    role: "Pendiri Nara Jasa",
+    initials: "BN",
+  },
+];
+
+function normalizeDatabaseUrl(value) {
+  try {
+    const url = new URL(value);
+    url.searchParams.delete("channel_binding");
+    return url.toString();
+  } catch {
+    return value;
+  }
+}
+
+const connectionString = normalizeDatabaseUrl(
+  process.env.DATABASE_URL || "postgresql://postgres@127.0.0.1:5433/growtech"
+);
+
+// `pg` mendahulukan env PG* di atas connection string. Saat memakai database
+// eksternal, PGPORT dari .env.local tidak boleh menimpa port URL.
+try {
+  const host = new URL(connectionString).hostname;
+  if (host !== "127.0.0.1" && host !== "localhost" && host !== "::1") {
+    delete process.env.PGPORT;
+    delete process.env.PGHOST;
+    delete process.env.PGUSER;
+    delete process.env.PGPASSWORD;
+    delete process.env.PGDATABASE;
+  }
+} catch {}
+
+const client = new Client({ connectionString });
 
 try {
   await client.connect();
   await client.query("begin");
   await client.query(
-    "truncate services, plans, posts, faqs, projects, careers restart identity"
+    "truncate services, plans, posts, faqs, projects, careers, testimonials restart identity"
   );
 
   for (const [index, item] of services.entries()) {
@@ -584,9 +632,16 @@ try {
     );
   }
 
+  for (const [index, item] of testimonials.entries()) {
+    await client.query(
+      "insert into testimonials (quote, name, role, initials, sort_order) values ($1,$2,$3,$4,$5)",
+      [item.quote, item.name, item.role, item.initials, index]
+    );
+  }
+
   await client.query("commit");
   console.log(
-    `✓ seed selesai: ${services.length} layanan, ${plans.length} paket, ${posts.length} artikel, ${faqs.length} FAQ, ${projects.length} proyek, ${careers.length} lowongan`
+    `✓ seed selesai: ${services.length} layanan, ${plans.length} paket, ${posts.length} artikel, ${faqs.length} FAQ, ${projects.length} proyek, ${careers.length} lowongan, ${testimonials.length} testimoni`
   );
 } catch (error) {
   await client.query("rollback").catch(() => {});

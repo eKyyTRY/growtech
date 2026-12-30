@@ -6,7 +6,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { getCareer, getCareers } from "@/lib/content";
 import { breadcrumbJsonLd, jobJsonLd } from "@/lib/seo";
-import { SITE, whatsappLinkFor } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -37,11 +38,11 @@ const applySteps = [
 
 export default async function CareerDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const career = await getCareer(slug);
+  const [career, settings] = await Promise.all([getCareer(slug), getSiteSettings()]);
   if (!career) notFound();
 
   const others = (await getCareers(true)).filter((item) => item.id !== career.id).slice(0, 3);
-  const mailHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
+  const mailHref = `mailto:${settings.email}?subject=${encodeURIComponent(
     `Lamaran ${career.title} — GrowTech`
   )}`;
   const crumbs = [
@@ -206,7 +207,7 @@ export default async function CareerDetailPage({ params }: PageProps) {
             </div>
 
             <a
-              href={whatsappLinkFor({ page: `karir ${career.title}` })}
+              href={whatsappLinkFor({ page: `karir ${career.title}` }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-flex min-h-11 items-center gap-2 px-1 text-[13.5px] font-semibold text-accent hover:underline"

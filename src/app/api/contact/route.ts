@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { pool } from "@/lib/db";
+import { sendNewLeadNotification } from "@/lib/mail";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
        returning id`,
       [name, email, phone || null, service || null, message]
     );
+    await sendNewLeadNotification({ name, email, phone, service, message }).catch(() => {});
     return NextResponse.json({ ok: true, id: result.rows[0].id }, { status: 201 });
   } catch (error) {
     console.error("gagal menyimpan lead:", error);

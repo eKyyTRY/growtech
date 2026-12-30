@@ -5,7 +5,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { getCareers } from "@/lib/content";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import { SITE, whatsappLinkFor } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,7 @@ const values = [
 ];
 
 export default async function KarirPage() {
-  const careers = await getCareers(true);
+  const [careers, settings] = await Promise.all([getCareers(true), getSiteSettings()]);
 
   return (
     <main>
@@ -60,14 +61,14 @@ export default async function KarirPage() {
         actions={
           <>
             <a
-              href={`mailto:${SITE.email}?subject=${encodeURIComponent("Lamaran kerja GrowTech")}`}
+              href={`mailto:${settings.email}?subject=${encodeURIComponent("Lamaran kerja GrowTech")}`}
               className="btn group"
             >
               <Icon name="mail" size={17} />
               Kirim lamaran via email
             </a>
             <a
-              href={whatsappLinkFor({ page: "karir" })}
+              href={whatsappLinkFor({ page: "karir" }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"
@@ -111,9 +112,9 @@ export default async function KarirPage() {
               </h3>
               <p className="mt-2 max-w-[52ch] text-[14px] leading-[1.7] text-muted">
                 Kami tetap senang menerima lamaran terbuka. Kirim portofolio dan
-                ceritakan jenis pekerjaan yang Anda cari ke {SITE.email}.
+                ceritakan jenis pekerjaan yang Anda cari ke {settings.email}.
               </p>
-              <a href={`mailto:${SITE.email}`} className="btn btn-sm mt-4">
+              <a href={`mailto:${settings.email}`} className="btn btn-sm mt-4">
                 <Icon name="mail" size={15} />
                 Kirim lamaran terbuka
               </a>
@@ -224,14 +225,14 @@ export default async function KarirPage() {
             </div>
             <div className="flex flex-wrap gap-2.5">
               <a
-                href={`mailto:${SITE.email}?subject=${encodeURIComponent("Lamaran terbuka GrowTech")}`}
+                href={`mailto:${settings.email}?subject=${encodeURIComponent("Lamaran terbuka GrowTech")}`}
                 className="btn btn-sm"
               >
                 <Icon name="mail" size={15} />
                 Lamaran terbuka
               </a>
               <a
-                href={whatsappLinkFor({ page: "karir" })}
+                href={whatsappLinkFor({ page: "karir" }, settings.whatsapp)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-sm btn-ghost"

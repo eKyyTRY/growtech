@@ -8,6 +8,7 @@ import { Pricing } from "@/components/Pricing";
 import { getFaqs, getPlans } from "@/lib/content";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
 import { SITE, whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +90,7 @@ const maintenanceFaqs = [
 ];
 
 export default async function MaintenancePage() {
+  const settings = await getSiteSettings();
   const [plans, faqs] = await Promise.all([getPlans("maintenance"), getFaqs()]);
 
   return (
@@ -114,7 +116,7 @@ export default async function MaintenancePage() {
         actions={
           <>
             <a
-              href={whatsappLinkFor({ page: "maintenance" })}
+              href={whatsappLinkFor({ page: "maintenance" }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn group"
@@ -202,7 +204,7 @@ export default async function MaintenancePage() {
               membantu menutup celah sebelum menjadi masalah besar.
             </p>
             <a
-              href={whatsappLinkFor({ page: "maintenance" })}
+              href={whatsappLinkFor({ page: "maintenance" }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-sm mt-5"
@@ -269,7 +271,7 @@ export default async function MaintenancePage() {
                   <Icon name="arrow" size={14} />
                 </Link>
                 <a
-                  href={`mailto:${SITE.email}`}
+                  href={`mailto:${settings.email}`}
                   className="inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-footerfg/25 bg-footerfg/5 px-4 text-[13px] font-semibold text-footerfg transition-colors hover:bg-footerfg/10"
                 >
                   <Icon name="mail" size={15} />

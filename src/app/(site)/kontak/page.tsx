@@ -3,6 +3,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { PageHero } from "@/components/PageHero";
 import { getServices } from "@/lib/content";
 import { SITE, whatsappLinkFor } from "@/lib/site";
+import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +21,7 @@ const afterSteps = [
 ];
 
 export default async function KontakPage() {
-  const services = await getServices();
+  const [services, settings] = await Promise.all([getServices(), getSiteSettings()]);
 
   return (
     <main>
@@ -32,21 +33,21 @@ export default async function KontakPage() {
             tentukan langkahnya.
           </>
         }
-        description="Ceritakan sedikit tentang bisnis dan kebutuhan Anda. Konsultasi awal gratis dan tanpa komitmen. Kami jelaskan dengan bahasa yang mudah dipahami."
+        description="Ceritakan sedikit tentang bisnis dan kebutuhan Anda. Konsultasi awal gratis. Tidak harus lanjut kerja sama. Kami jelaskan dengan bahasa yang mudah dipahami."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Kontak" }]}
         actions={
           <>
             <a
-              href={whatsappLinkFor({ page: "kontak" })}
+              href={whatsappLinkFor({ page: "kontak" }, settings.whatsapp)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost"
             >
               Tanya via WhatsApp
             </a>
-            {SITE.consultationUrl && (
+            {settings.consultationUrl && (
               <a
-                href={SITE.consultationUrl}
+                href={settings.consultationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-2 px-2 text-[13.5px] font-semibold text-accent hover:underline"
