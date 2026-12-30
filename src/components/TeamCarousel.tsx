@@ -331,7 +331,7 @@ export function TeamCarousel() {
       >
         <div className="overflow-hidden rounded-2xl">
           <div
-            className="flex items-stretch transition-transform duration-150 ease-out will-change-transform"
+            className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
           >
             {team.map((member, memberIndex) => {
