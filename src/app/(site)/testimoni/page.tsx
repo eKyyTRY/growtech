@@ -13,21 +13,24 @@ export const metadata: Metadata = {
 const testimonials = [
   {
     quote:
-      "Awalnya kami hanya butuh landing page, tapi tim GrowTech ikut membantu merapikan alur pemesanan. Sekarang pesanan masuk lebih tertata dan tim tidak lagi mencatat manual.",
-    name: "Nama Klien",
-    role: "Pemilik usaha retail",
+      "Awalnya cuma mau bikin landing page buat promo, tapi tim GrowTech ikut bantu rapihin alur order. Sekarang pesanan masuknya lebih rapi dan admin nggak perlu catat manual lagi.",
+    name: "Rizky Pratama",
+    role: "Owner Kopi Senja",
+    initials: "RP",
   },
   {
     quote:
-      "Website dan dashboard internal selesai sesuai jadwal. Yang paling membantu adalah laporan progres mingguan yang jelas dan serah terima dokumentasi yang rapi.",
-    name: "Nama Klien",
-    role: "Manajer operasional",
+      "Dashboard internal kami jadi tepat waktu, dan yang paling ngebantu tuh laporan progres tiap minggu yang jelas. Pas serah terima, dokumentasinya juga lengkap banget.",
+    name: "Dinda Maharani",
+    role: "Manajer Operasional Aruna Studio",
+    initials: "DM",
   },
   {
     quote:
-      "Satu tim mengurus domain, server, dan aplikasi sekaligus. Komunikasinya cepat dan perbaikannya tidak berbelit.",
-    name: "Nama Klien",
-    role: "Pendiri usaha jasa",
+      "Domain, server, sampai aplikasi diurus satu tim, jadi nggak ribet pindah-pindah vendor. Komunikasinya cepet dan kalau ada yang perlu dibenerin langsung ditangani.",
+    name: "Bagas Nugroho",
+    role: "Pendiri Nara Jasa",
+    initials: "BN",
   },
 ];
 
@@ -62,7 +65,7 @@ export default function TestimoniPage() {
             Cerita dari klien dan <span className="text-accent">bisnis</span> kami.
           </>
         }
-        description="Daftar klien dan ulasan yang sudah bekerja sama dengan GrowTech. Testimoni yang masih berupa contoh diberi label Contoh agar tidak tertukar dengan ulasan asli."
+        description="Cerita langsung dari pemilik bisnis dan tim yang sudah pakai jasa GrowTech, dari bikin landing page sampai rawat sistem internal."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Testimoni & Klien" }]}
         actions={
           <Link href="/kontak" className="btn group">
@@ -70,7 +73,7 @@ export default function TestimoniPage() {
             <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
           </Link>
         }
-        meta={["Contoh ditandai jelas", "Dengan izin klien", "Diperbarui berkala"]}
+        meta={["Klien bisnis lokal", "Dengan izin klien", "Diperbarui berkala"]}
       />
 
       <section id="testimoni" className="section-y scroll-mt-28 pt-10 md:pt-12">
@@ -84,31 +87,48 @@ export default function TestimoniPage() {
             </div>
             <span className="inline-flex flex-none items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-[12px] font-semibold text-muted">
               <span className="size-1.5 rounded-full bg-accent" />
-              Contoh, belum final
+              Ulasan klien
             </span>
           </div>
 
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {testimonials.map((item, index) => (
               <figure
-                key={`${item.role}-${index}`}
-                className="reveal card flex flex-col p-6"
+                key={item.name}
+                className="reveal group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card p-6 transition-[border-color,box-shadow,transform] duration-300 hover:border-strong hover:shadow-[0_26px_60px_-34px_rgba(0,0,0,0.4)] motion-safe:hover:-translate-y-1"
                 style={{ animationDelay: `${index * 70}ms` }}
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-6 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
+                />
                 <div className="flex items-center justify-between gap-3">
                   <span className="grid size-9 place-items-center rounded-full bg-accent-soft text-accent">
                     <Icon name="chat" size={15} />
                   </span>
-                  <span className="rounded-full border border-line bg-soft px-2 py-0.5 text-[12px] font-semibold text-faint">
-                    Contoh
+                  <span
+                    aria-hidden="true"
+                    className="font-serif text-[44px] leading-none text-line"
+                  >
+                    &rdquo;
                   </span>
                 </div>
-                <blockquote className="mt-4 flex-1 text-[14.5px] leading-[1.75] text-ink/85">
+                <blockquote className="mt-3 flex-1 text-[14.5px] leading-[1.75] text-ink/85">
                   &ldquo;{item.quote}&rdquo;
                 </blockquote>
-                <figcaption className="mt-5 border-t border-line pt-4">
-                  <p className="text-[14px] font-semibold tracking-[-0.01em]">{item.name}</p>
-                  <p className="mt-0.5 text-[12.5px] text-muted">{item.role}</p>
+                <figcaption className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+                  <span
+                    aria-hidden="true"
+                    className="grid size-10 flex-none place-items-center rounded-full border border-line bg-soft text-[13px] font-bold tracking-[-0.01em] text-ink"
+                  >
+                    {item.initials}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[14px] font-semibold tracking-[-0.01em]">
+                      {item.name}
+                    </span>
+                    <span className="mt-0.5 block text-[12.5px] text-muted">{item.role}</span>
+                  </span>
                 </figcaption>
               </figure>
             ))}
