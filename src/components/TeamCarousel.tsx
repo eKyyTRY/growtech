@@ -16,9 +16,9 @@ type Member = {
 
 const team: Member[] = [
   {
-    name: "Febri",
-    initials: "FB",
-    role: "Chief Marketing Officer",
+    name: "Moh. Febri Nurdiansyah",
+    initials: "MF",
+    role: "Founder & Chief Marketing Officer",
     tagline: "Strategi & pertumbuhan",
     bio: "Mengatur strategi pemasaran, konten, dan cara GrowTech memperkenalkan layanan ke calon klien. Fokusnya memastikan pesan yang disampaikan sesuai kebutuhan bisnis dan mudah dipahami.",
     stack: [
@@ -33,9 +33,9 @@ const team: Member[] = [
     ],
   },
   {
-    name: "Eky",
-    initials: "EK",
-    role: "Chief Technology Officer",
+    name: "Muhamad Rezky Ananda Putra",
+    initials: "RA",
+    role: "Founder & Chief Technology Officer",
     tagline: "Kode & arsitektur",
     bio: "Mengarahkan pilihan teknologi dan mutu pengerjaan proyek. Ikut meninjau struktur aplikasi, keamanan, dan kesiapan sistem sebelum dirilis ke pengguna.",
     stack: [
@@ -54,9 +54,9 @@ const team: Member[] = [
     ],
   },
   {
-    name: "Fikri",
-    initials: "FK",
-    role: "Chief Financial Officer",
+    name: "Muhammad Fikri Sabilillah",
+    initials: "FS",
+    role: "Founder & Chief Financial Officer",
     tagline: "Biaya & penawaran",
     bio: "Mengatur perhitungan biaya proyek, penawaran, dan alur pembayaran. Memastikan rincian biaya ditulis jelas dan disepakati sebelum pekerjaan dimulai.",
     stack: [
@@ -71,8 +71,8 @@ const team: Member[] = [
     ],
   },
   {
-    name: "Bagas",
-    initials: "BG",
+    name: "Aswin Bagas Dewa Nala",
+    initials: "AB",
     role: "Leader of Social Media Specialist",
     tagline: "Konten & media sosial",
     bio: "Memimpin tim konten media sosial untuk klien. Menyusun jadwal unggahan, gaya visual, dan laporan performa supaya brand tetap aktif dan konsisten.",
@@ -88,8 +88,8 @@ const team: Member[] = [
     ],
   },
   {
-    name: "Hanif",
-    initials: "HN",
+    name: "M. Hanif Fadlurrohman Hidayatullah",
+    initials: "MH",
     role: "Leader of UI/UX Designer",
     tagline: "Antarmuka & pengalaman",
     bio: "Memimpin proses desain antarmuka, dari wireframe sampai prototipe. Memastikan alur mudah dipahami dan tampilan konsisten di setiap halaman.",
@@ -106,9 +106,9 @@ const team: Member[] = [
     ],
   },
   {
-    name: "Dhani",
-    initials: "DN",
-    role: "Calon Network System Administrator",
+    name: "Dhani Putra Setiyawan",
+    initials: "DP",
+    role: "Network System Administrator",
     tagline: "Server & jaringan",
     bio: "Membantu menyiapkan dan memantau server, domain, serta backup. Belajar langsung menangani konfigurasi jaringan dan keamanan dasar bersama tim.",
     stack: [

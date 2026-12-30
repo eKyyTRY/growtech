@@ -36,13 +36,14 @@ const missions = [
 ];
 
 const profile = (email: string) => [
-  ["Nama Perusahaan", "GrowTech Innovation"],
+  ["Nama Perusahaan", "GrowTech Innovation Indonesia"],
   ["Bidang Usaha", "Pengembangan website, aplikasi mobile, cloud, dan video company profile"],
   ["Tanggal Berdiri", "Oktober 2026"],
   ["Bentuk", "Studio digital (tim)"],
-  ["Domisili", "Indonesia"],
+  ["Alamat", "Jl. KH. Hasyim Asyari Gg. VIII No. 10, Kecamatan Gresik, Kabupaten Gresik, Jawa Timur"],
+  ["Telepon/WhatsApp", "+62 815 3527 1965"],
   ["Email", email],
-  ["Status Legalitas", "Dokumen sedang disiapkan dan akan diperbarui di halaman ini"],
+  ["Status Legalitas", "Dokumen tata kelola perusahaan telah ditetapkan (SK Founder, Struktur Organisasi, dan SK Tim)"],
 ] as const;
 
 
@@ -83,7 +84,7 @@ export default async function TentangPage() {
             </div>
 
             <ul className="flex flex-wrap gap-2 text-[12.5px] text-muted">
-              {["Berdiri Oktober 2026", "Studio digital", "Indonesia"].map((item) => (
+              {["Berdiri Oktober 2026", "Studio digital", "Gresik, Jawa Timur"].map((item) => (
                 <li
                   key={item}
                   className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3 py-1.5"
@@ -322,9 +323,9 @@ export default async function TentangPage() {
                         Profil &amp; Legalitas Perusahaan
                       </h2>
                       <p className="mt-3 text-[14.5px] leading-[1.75] text-muted">
-                        GrowTech adalah studio digital yang berkedudukan di Indonesia.
-                        Dokumen legalitas sedang disiapkan dan akan diperbarui di halaman
-                        ini.
+                        GrowTech Innovation Indonesia adalah studio digital yang berkedudukan
+                        di Gresik, Jawa Timur. Dokumen tata kelola perusahaan telah ditetapkan
+                        dan tersedia untuk kebutuhan kerja sama.
                       </p>
                     </div>
 

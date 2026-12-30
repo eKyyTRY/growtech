@@ -4,8 +4,8 @@
  */
 export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://growtech.id",
-  email: "halo@growtech.id",
-  whatsapp: "6281234567890",
+  email: "growtechinnovation@yahoo.com",
+  whatsapp: "6281535271965",
   instagram: "https://www.instagram.com/growtech.id",
   tiktok: "https://www.tiktok.com/@growtech.id",
   discord: "https://discord.gg/growtech",

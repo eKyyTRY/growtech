@@ -11,7 +11,7 @@ Website, aplikasi mobile, dan infrastruktur cloud — satu tim, satu standar kua
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169e1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06b6d4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 
-[Lihat situs](#mulai-cepat) · [Laporkan masalah](https://github.com/eKyyTRY/growtech/issues) · [Kontak](mailto:halo@growtech.id)
+[Lihat situs](#mulai-cepat) · [Laporkan masalah](https://github.com/eKyyTRY/growtech/issues) · [Kontak](mailto:growtechinnovation@yahoo.com)
 
 </div>
 
@@ -280,6 +280,6 @@ Proyek mendeteksi lingkungan Vercel/Netlify dan **melewati PostgreSQL lokal**, s
 <div align="center">
 
 Dibangun dengan teliti oleh **GrowTech Innovation**.
-[growtech.id](https://growtech.id) · [halo@growtech.id](mailto:halo@growtech.id)
+[growtech.id](https://growtech.id) · [growtechinnovation@yahoo.com](mailto:growtechinnovation@yahoo.com)
 
 </div>

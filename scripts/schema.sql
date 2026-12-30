@@ -160,8 +160,8 @@ create table if not exists testimonials (
 -- Pengaturan kontak & sosial media situs.
 create table if not exists site_settings (
   id smallint primary key default 1 check (id = 1),
-  email text not null default 'halo@growtech.id',
-  whatsapp text not null default '6281234567890',
+  email text not null default 'growtechinnovation@yahoo.com',
+  whatsapp text not null default '6281535271965',
   instagram text not null default 'https://www.instagram.com/growtech.id',
   tiktok text not null default 'https://www.tiktok.com/@growtech.id',
   discord text not null default 'https://discord.gg/growtech',
