@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 
 type Tech = { name: string; slug: string };
@@ -249,7 +249,7 @@ function TechChip({ tech }: { tech: Tech }) {
   return (
     <li
       title={tech.name}
-      className="group/tech inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-3 text-[13px] font-medium text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08]"
+      className="group/tech inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] py-1 pl-1 pr-2.5 text-[12px] font-medium text-white/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] sm:gap-2 sm:py-1.5 sm:pl-1.5 sm:pr-3 sm:text-[13px]"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -258,7 +258,7 @@ function TechChip({ tech }: { tech: Tech }) {
         width={22}
         height={22}
         loading="lazy"
-        className="size-[22px] flex-none rounded-[5px] transition-transform duration-200 group-hover/tech:scale-110"
+        className="size-[18px] flex-none rounded-[5px] transition-transform duration-200 group-hover/tech:scale-110 sm:size-[22px]"
       />
       {tech.name}
     </li>
@@ -269,6 +269,7 @@ export function TeamCarousel() {
   const [paused, setPaused] = useState(false);
   const [nav, setNav] = useState({ index: 0, prev: 0, dir: 1 });
   const { index, prev, dir } = nav;
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const go = (step: number) => {
     setNav((s) => ({
@@ -303,10 +304,15 @@ export function TeamCarousel() {
     <section id="tim" className="min-w-0 scroll-mt-32 border-t border-line pt-12">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-accent-soft px-2.5 py-1 text-[12px] font-semibold text-accent">
-            <Icon name="users" size={13} />
-            Tim Kami
-          </span>
+          <div className="flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-md bg-accent-soft px-2.5 py-1 text-[12px] font-semibold text-accent">
+              <Icon name="users" size={13} />
+              Tim Kami
+            </span>
+            <span className="text-[12.5px] font-medium tabular-nums text-faint sm:hidden">
+              {index + 1} / {team.length}
+            </span>
+          </div>
           <h2 className="mt-3 text-[clamp(26px,3vw,38px)] font-extrabold leading-[1.12] tracking-[-0.035em]">
             Tenaga Ahli
           </h2>
@@ -316,7 +322,7 @@ export function TeamCarousel() {
           </p>
         </div>
 
-        <div className="flex flex-none items-center gap-2.5">
+        <div className="flex flex-none items-center gap-2.5 max-sm:hidden">
           <button
             type="button"
             onClick={() => go(-1)}
@@ -340,11 +346,36 @@ export function TeamCarousel() {
       </div>
 
       <div
-        className="mt-6"
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
+        className="mt-6 touch-pan-y select-none sm:select-auto"
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") setPaused(true);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") setPaused(false);
+        }}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
+        onTouchStart={(e) => {
+          const t = e.touches[0];
+          touchStart.current = { x: t.clientX, y: t.clientY };
+          setPaused(true);
+        }}
+        onTouchEnd={(e) => {
+          const start = touchStart.current;
+          touchStart.current = null;
+          setPaused(false);
+          if (!start) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - start.x;
+          const dy = t.clientY - start.y;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            go(dx < 0 ? 1 : -1);
+          }
+        }}
+        onTouchCancel={() => {
+          touchStart.current = null;
+          setPaused(false);
+        }}
       >
         <div className="overflow-hidden rounded-2xl">
           <div className="grid">
@@ -366,7 +397,7 @@ export function TeamCarousel() {
                     transform: `translate3d(${offset}%, 0, 0) scale(${isActive ? 1 : 0.97})`,
                   }}
                 >
-                  <div className="relative overflow-hidden rounded-2xl border border-line bg-[#08090a] p-6 text-white md:p-8">
+                  <div className="relative h-full overflow-hidden rounded-2xl border border-line bg-[#08090a] p-5 text-white sm:p-6 md:p-8">
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_top_left,black_10%,transparent_72%)]"
@@ -377,26 +408,28 @@ export function TeamCarousel() {
                     />
 
                     <div className="relative">
-                      <div className="flex flex-wrap items-center gap-4">
-                        <span className="grid size-[72px] flex-none place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.10] to-white/[0.02] text-[24px] font-bold tracking-[-0.03em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                      <div className="flex items-center gap-3.5 sm:gap-4">
+                        <span className="grid size-14 flex-none place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.10] to-white/[0.02] text-[20px] font-bold tracking-[-0.03em] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] sm:size-[72px] sm:text-[24px]">
                           {member.initials}
                         </span>
-                        <div className="min-w-0">
-                          <h3 className="text-[22px] font-bold leading-tight tracking-[-0.03em] md:text-[24px]">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-[20px] font-bold leading-tight tracking-[-0.03em] sm:text-[22px] md:text-[24px]">
                             {member.name}
                           </h3>
-                          <p className="mt-1 text-[14px] text-white/65">{member.role}</p>
-                          <p className="mt-1.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-emerald-300/70">
+                          <p className="mt-1 text-[13px] leading-snug text-white/65 sm:text-[14px]">
+                            {member.role}
+                          </p>
+                          <p className="mt-1.5 text-[12px] font-semibold uppercase leading-snug tracking-[0.12em] text-emerald-300/70 sm:tracking-[0.14em]">
                             {member.tagline}
                           </p>
                         </div>
                       </div>
 
-                      <p className="mt-6 max-w-[70ch] text-[15px] leading-[1.85] text-white/70">
+                      <p className="mt-5 max-w-[70ch] text-[13.5px] leading-[1.7] text-white/70 sm:mt-6 sm:text-[15px] sm:leading-[1.85]">
                         {member.bio}
                       </p>
 
-                      <div className="mt-6 border-t border-white/10 pt-5">
+                      <div className="mt-5 border-t border-white/10 pt-4 sm:mt-6 sm:pt-5">
                         <div className="flex items-center justify-between gap-3">
                           <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-white/40">
                             Tech Stack
@@ -405,7 +438,7 @@ export function TeamCarousel() {
                             {member.stack.length} tools
                           </span>
                         </div>
-                        <ul className="mt-4 flex flex-wrap gap-2">
+                        <ul className="mt-3 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                           {member.stack.map((tech) => (
                             <TechChip key={tech.name} tech={tech} />
                           ))}
@@ -419,7 +452,7 @@ export function TeamCarousel() {
           </div>
         </div>
 
-        <div className="mt-4 flex justify-center gap-1.5">
+        <div className="mt-4 hidden justify-center gap-1.5 sm:flex">
           {team.map((item, itemIndex) => (
             <button
               key={item.name}
@@ -432,6 +465,43 @@ export function TeamCarousel() {
               }`}
             />
           ))}
+        </div>
+
+        <div className="mt-4 flex items-center gap-1.5 sm:hidden">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Anggota sebelumnya"
+            className="grid size-11 flex-none place-items-center rounded-full border border-line bg-card text-ink transition-colors active:scale-95 hover:border-accent hover:text-accent"
+          >
+            <Icon name="arrow" size={16} className="rotate-180" />
+          </button>
+          <div className="flex min-w-0 flex-1 items-center justify-center">
+            {team.map((item, itemIndex) => (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => jump(itemIndex)}
+                aria-label={`Tampilkan ${item.name}`}
+                aria-current={itemIndex === index}
+                className="grid h-11 max-w-10 flex-1 place-items-center"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    itemIndex === index ? "w-7 bg-accent" : "w-3.5 bg-strong"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Anggota berikutnya"
+            className="grid size-11 flex-none place-items-center rounded-full border border-line bg-card text-ink transition-colors active:scale-95 hover:border-accent hover:text-accent"
+          >
+            <Icon name="arrow" size={16} />
+          </button>
         </div>
       </div>
 
