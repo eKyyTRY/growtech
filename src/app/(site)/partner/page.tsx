@@ -17,17 +17,59 @@ export const metadata: Metadata = {
 };
 
 const partnerTypes = [
-  ["Agensi & studio", "Anda punya klien yang butuh website atau aplikasi, dan ingin tim eksekusi tambahan."],
-  ["Freelancer & konsultan", "Anda menemani klien di sisi strategi atau desain dan butuh partner teknis."],
-  ["Komunitas & edukasi", "Anda rutin bertemu pemilik bisnis yang sedang mencari jasa digital."],
+  {
+    icon: "users",
+    title: "Agensi & studio",
+    description:
+      "Anda punya klien yang butuh website atau aplikasi, dan ingin tim eksekusi tambahan.",
+  },
+  {
+    icon: "brief",
+    title: "Freelancer & konsultan",
+    description:
+      "Anda menemani klien di sisi strategi atau desain dan butuh partner teknis.",
+  },
+  {
+    icon: "cap",
+    title: "Komunitas & edukasi",
+    description:
+      "Anda rutin bertemu pemilik bisnis yang sedang mencari jasa digital.",
+  },
 ];
 
 const steps = [
-  ["Daftar", "Isi formulir dengan cerita singkat tentang jaringan dan kebutuhan klien Anda."],
-  ["Diskusi singkat", "Kami kenalkan cara kerja dan pilihan kolaborasi yang cocok."],
-  ["Referensikan klien", "Kirim nama calon klien atau biarkan mereka menyebut nama Anda."],
-  ["Klien sepakat", "Kolaborasi resmi berjalan setelah penawaran proyek disetujui klien."],
-  ["Komisi cair", "Komisi dibayarkan setelah klien melunasi tagihan sesuai kesepakatan tertulis."],
+  {
+    title: "Daftar",
+    description:
+      "Isi formulir dengan cerita singkat tentang jaringan dan kebutuhan klien Anda.",
+  },
+  {
+    title: "Diskusi singkat",
+    description:
+      "Kami kenalkan cara kerja dan pilihan kolaborasi yang cocok.",
+  },
+  {
+    title: "Referensikan klien",
+    description:
+      "Kirim nama calon klien atau biarkan mereka menyebut nama Anda.",
+  },
+  {
+    title: "Klien sepakat",
+    description:
+      "Kolaborasi resmi berjalan setelah penawaran proyek disetujui klien.",
+  },
+  {
+    title: "Komisi cair",
+    description:
+      "Komisi dibayarkan setelah klien melunasi tagihan sesuai kesepakatan tertulis.",
+  },
+];
+
+const commissionPoints = [
+  "Besaran komisi disepakati tertulis sebelum klien sepakat, mengikuti jenis dan nilai proyek.",
+  "Komisi dibayarkan setelah pembayaran klien masuk, bukan di awal kontrak.",
+  "Hubungan dengan klien tetap transparan; kami tidak memotong komunikasi Anda dengan klien.",
+  "Proyek yang berasal dari klien lama Anda tidak otomatis menjadi referral, kecuali disepakati lain.",
 ];
 
 export default function PartnerPage() {
@@ -52,7 +94,11 @@ export default function PartnerPage() {
           <>
             <a href="#daftar" className="btn group">
               Daftar sebagai partner
-              <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
+              <Icon
+                name="arrow"
+                size={17}
+                className="transition-transform group-hover:translate-x-1"
+              />
             </a>
             <a
               href={whatsappLinkFor({ page: "program partner" })}
@@ -68,94 +114,177 @@ export default function PartnerPage() {
         meta={["Skema komisi tertulis", "Klien tetap milik Anda", "Komunikasi jelas"]}
       />
 
-      <section className="section-y">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-14">
-          <div>
+      <section className="section-y relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
+        />
+        <div className="container-x relative">
+          <div className="max-w-[640px]">
             <p className="eyebrow">Cocok untuk</p>
-            <h2 className="mt-3 text-[clamp(26px,3.2vw,40px)] font-extrabold leading-[1.1] tracking-[-0.04em]">
+            <h2 className="mt-3 text-[clamp(26px,3.2vw,40px)] font-extrabold leading-[1.1] tracking-[-0.04em] text-balance">
               Siapa yang bisa bergabung.
             </h2>
-            <div className="mt-6 grid gap-4">
-              {partnerTypes.map(([title, description]) => (
-                <article key={title} className="card p-5">
-                  <h3 className="text-[16px] font-bold tracking-[-0.02em]">{title}</h3>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.65] text-muted">{description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <p className="eyebrow">Cara kerja</p>
-            <h2 className="mt-3 text-[clamp(26px,3.2vw,40px)] font-extrabold leading-[1.1] tracking-[-0.04em]">
-              Alur kemitraan dari daftar sampai komisi.
-            </h2>
-            <ol className="mt-6 grid gap-3">
-              {steps.map(([title, description], index) => (
-                <li key={title} className="flex gap-4 rounded-2xl border border-line bg-card p-4 md:p-5">
-                  <span className="grid size-9 flex-none place-items-center rounded-full bg-accent-soft text-[13px] font-bold text-accent">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-[15px] font-bold tracking-[-0.02em]">{title}</h3>
-                    <p className="mt-1 text-[13.5px] leading-[1.65] text-muted">{description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-line bg-soft py-12 md:py-16">
-        <div className="container-x grid gap-6 lg:grid-cols-[1fr_1fr]">
-          <div>
-            <p className="eyebrow">Skema komisi</p>
-            <h2 className="mt-3 text-[clamp(25px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.035em]">
-              Aturan yang kami tulis di depan.
-            </h2>
-            <ul className="mt-5 grid gap-2.5 text-[14px] leading-[1.65] text-muted">
-              <li className="flex items-start gap-2.5">
-                <Icon name="check" size={15} className="mt-1 flex-none text-accent" />
-                Besaran komisi disepakati tertulis sebelum klien sepakat, mengikuti jenis dan nilai proyek.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Icon name="check" size={15} className="mt-1 flex-none text-accent" />
-                Komisi dibayarkan setelah pembayaran klien masuk, bukan di awal kontrak.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Icon name="check" size={15} className="mt-1 flex-none text-accent" />
-                Hubungan dengan klien tetap transparan; kami tidak memotong komunikasi Anda dengan klien.
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Icon name="check" size={15} className="mt-1 flex-none text-accent" />
-                Proyek yang berasal dari klien lama Anda tidak otomatis menjadi referral, kecuali disepakati lain.
-              </li>
-            </ul>
-            <p className="mt-4 text-[12.5px] leading-relaxed text-faint">
-              Detail angka komisi, cara pembayaran, dan durasi atribusi dituangkan dalam
-              kesepakatan partner sebelum proyek pertama berjalan.
+            <p className="mt-3 text-[15px] leading-[1.7] text-muted">
+              Program ini terbuka untuk siapa pun yang dipercaya kliennya dan ingin
+              menghadirkan solusi digital yang dikerjakan rapi.
             </p>
           </div>
 
-          <div id="daftar" className="scroll-mt-28">
-            <PartnerForm />
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {partnerTypes.map((item, index) => (
+              <article
+                key={item.title}
+                className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-line bg-card p-5 transition-[border-color,box-shadow,transform] duration-300 hover:border-strong hover:shadow-[0_26px_60px_-34px_rgba(0,0,0,0.4)] motion-safe:hover:-translate-y-1 md:p-6"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-6 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
+                />
+                <div className="flex items-center justify-between gap-3">
+                  <span className="grid size-10 flex-none place-items-center rounded-xl bg-accent-soft text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
+                    <Icon name={item.icon} size={18} />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="text-[12px] font-semibold tabular-nums tracking-[0.14em] text-faint"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h3 className="mt-4 text-[17px] font-bold leading-tight tracking-[-0.025em]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-[13.5px] leading-[1.65] text-muted">
+                  {item.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-10 md:py-12">
-        <div className="container-x flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <p className="max-w-[52ch] text-[14px] leading-[1.7] text-muted">
-            Ingin melihat contoh pekerjaan sebelum mengajak klien bekerja sama?
-          </p>
-          <Link
-            href="/proyek"
-            className="inline-flex min-h-11 items-center gap-2 text-[13.5px] font-semibold text-accent hover:underline"
-          >
-            Lihat portofolio proyek
-            <Icon name="arrow" size={14} />
-          </Link>
+      <section className="relative overflow-hidden border-y border-line bg-card py-12 md:py-16">
+        <div
+          aria-hidden="true"
+          className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
+        />
+        <div className="container-x relative">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="max-w-[620px]">
+              <p className="eyebrow">Cara kerja</p>
+              <h2 className="mt-3 text-[clamp(25px,3vw,38px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">
+                Alur kemitraan dari daftar sampai komisi.
+              </h2>
+            </div>
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-page px-3.5 py-1.5 text-[12px] font-semibold text-muted">
+              <span className="size-1.5 rounded-full bg-accent" />
+              5 langkah
+            </span>
+          </div>
+
+          <ol className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-page p-4 md:p-5"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-1 -top-3 text-[64px] font-extrabold leading-none tracking-[-0.06em] text-line/60 transition-colors group-hover:text-accent-soft"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="relative grid size-8 place-items-center rounded-full bg-accent-soft text-[12px] font-bold tabular-nums text-accent">
+                  {index + 1}
+                </span>
+                <h3 className="relative mt-4 text-[15px] font-bold leading-tight tracking-[-0.02em]">
+                  {step.title}
+                </h3>
+                <p className="relative mt-1.5 text-[13px] leading-[1.6] text-muted">
+                  {step.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section-y relative overflow-hidden">
+        <div className="container-x">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-8">
+            <div className="relative overflow-hidden rounded-[26px] border border-accent bg-accent p-6 text-accent-fg shadow-[0_32px_70px_-38px_rgba(0,0,0,0.65)] md:p-8 lg:sticky lg:top-28">
+              <div
+                aria-hidden="true"
+                className="pattern-dots pointer-events-none absolute inset-0 opacity-[0.14] invert"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-20 size-48 rounded-full bg-accent-fg/10 blur-2xl"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-accent-fg/50"
+              />
+
+              <div className="relative flex items-center justify-between gap-3">
+                <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-fg/70">
+                  Skema komisi
+                </p>
+                <span className="grid size-10 flex-none place-items-center rounded-2xl border border-accent-fg/15 bg-accent-fg/10 text-accent-fg">
+                  <Icon name="shield" size={18} />
+                </span>
+              </div>
+              <h2 className="relative mt-3 text-[clamp(25px,3vw,36px)] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance">
+                Aturan yang kami tulis di depan.
+              </h2>
+
+              <ul className="relative mt-5 grid gap-3 border-t border-dashed border-accent-fg/20 pt-5 text-[13.5px] leading-[1.6] text-accent-fg/85">
+                {commissionPoints.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5">
+                    <span className="mt-0.5 grid size-[18px] flex-none place-items-center rounded-full bg-accent-fg/15 text-accent-fg">
+                      <Icon name="check" size={11} />
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="relative mt-5 border-t border-dashed border-accent-fg/20 pt-4 text-[12.5px] leading-[1.65] text-accent-fg/65">
+                Detail angka komisi, cara pembayaran, dan durasi atribusi dituangkan
+                dalam kesepakatan partner sebelum proyek pertama berjalan.
+              </p>
+            </div>
+
+            <div id="daftar" className="scroll-mt-28">
+              <PartnerForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-line bg-soft py-10 md:py-12">
+        <div className="container-x">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-card p-5 sm:flex-row sm:items-center md:p-6">
+            <div className="flex items-start gap-3">
+              <span className="grid size-10 flex-none place-items-center rounded-xl bg-accent-soft text-accent">
+                <Icon name="layers" size={18} />
+              </span>
+              <div>
+                <h2 className="text-[15.5px] font-bold tracking-[-0.02em]">
+                  Ingin melihat contoh pekerjaan sebelum mengajak klien?
+                </h2>
+                <p className="mt-1 max-w-[56ch] text-[13.5px] leading-[1.6] text-muted">
+                  Lihat produk yang kami bangun dan rawat sendiri, lengkap dengan tautan
+                  ke situs yang bisa langsung dikunjungi.
+                </p>
+              </div>
+            </div>
+            <Link href="/proyek" className="btn btn-sm shrink-0">
+              Lihat portofolio proyek
+              <Icon name="arrow" size={14} />
+            </Link>
+          </div>
         </div>
       </section>
     </main>

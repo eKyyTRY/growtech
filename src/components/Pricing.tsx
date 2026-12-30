@@ -33,6 +33,14 @@ function Money({ value }: { value: string }) {
 export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?: boolean }) {
   const markedIndex = plans.findIndex((plan) => plan.highlighted);
   const featuredIndex = markedIndex >= 0 ? markedIndex : plans.length - 1;
+  const gridLayout =
+    plans.length === 1
+      ? "md:grid-cols-1"
+      : plans.length === 2
+        ? "md:grid-cols-2"
+        : plans.length === 3
+          ? "md:grid-cols-2 xl:grid-cols-3"
+          : "md:grid-cols-2 xl:grid-cols-4";
 
   return (
     <section
@@ -52,7 +60,7 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
         {showIntro && (
           <div
             className="mb-6 flex flex-col gap-5 md:mb-9 md:flex-row md:items-end md:justify-between"
-            data-reveal="0">
+  >
             <div className="max-w-[680px]">
               <p className="eyebrow inline-flex items-center gap-2">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
@@ -93,8 +101,7 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
                 Geser untuk melihat paket lainnya
               </p>
             )}
-            <div data-reveal-group
-              className="pricing-track flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] md:grid md:grid-cols-2 md:gap-4 md:overflow-visible md:pb-0 xl:grid-cols-4 [&::-webkit-scrollbar]:hidden">
+            <div className={`pricing-track flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] md:grid md:gap-4 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden ${gridLayout}`}>
             {plans.map((plan, index) => {
               const isFeatured = index === featuredIndex;
               const { from, to } = splitPrice(plan.price);
@@ -111,7 +118,6 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
                       ? "border-accent bg-accent text-accent-fg shadow-[0_32px_70px_-38px_rgba(0,0,0,0.65)] hover:shadow-[0_38px_80px_-36px_rgba(0,0,0,0.7)]"
                       : "border-line bg-gradient-to-b from-card to-page hover:border-strong hover:shadow-[0_26px_60px_-34px_rgba(0,0,0,0.4)]"
                   }`}
-                  data-reveal={index + 1}
                 >
                   <div
                     aria-hidden="true"
@@ -249,7 +255,7 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
 
         <div
           className="mt-6 grid overflow-hidden rounded-[22px] border border-line bg-page/70 backdrop-blur-sm md:grid-cols-3"
-          data-reveal="0">
+>
           {assurances.map(([title, description], index) => (
             <div
               key={title}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DocsSidebar, DocsToc, type DocsItem } from "@/components/DocsNav";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
 import { breadcrumbJsonLd } from "@/lib/seo";
 import { SITE, whatsappLinkFor } from "@/lib/site";
 
@@ -43,33 +44,41 @@ export default function PanduanPage() {
         ])}
       />
 
-      <section className="relative overflow-hidden border-b border-line">
-        <div aria-hidden="true" className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0" />
-        <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-x-0 -top-28 h-72 opacity-70" />
-        <div className="container-x relative pb-10 pt-10 md:pb-14 md:pt-14">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-[13px] text-faint">
-            <Link href="/" className="inline-flex min-h-11 items-center transition-colors hover:text-ink">
-              Beranda
+      <PageHero
+        eyebrow="Panduan Klien"
+        title={
+          <>
+            Pegangan singkat setelah <span className="text-accent">situs tayang</span>.
+          </>
+        }
+        description="Kumpulan langkah praktis untuk mengelola situs atau aplikasi Anda: dari mengubah konten sampai menghubungi bantuan saat dibutuhkan."
+        crumbs={[{ label: "Beranda", href: "/" }, { label: "Panduan Klien" }]}
+        actions={
+          <>
+            <a
+              href={whatsappLinkFor({ page: "panduan klien" })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn group"
+            >
+              <Icon name="whatsapp" size={17} />
+              Tanya tim GrowTech
+            </a>
+            <Link href="/faq" className="btn btn-ghost">
+              Lihat FAQ
             </Link>
-            <span>/</span>
-            <span className="font-medium text-muted">Panduan Klien</span>
-          </nav>
-          <div className="mt-5 max-w-[760px]">
-            <p className="eyebrow">Panduan Klien</p>
-            <h1 className="mt-3 text-[clamp(34px,4.6vw,58px)] font-extrabold leading-[1.06] tracking-[-0.04em] text-balance">
-              Pegangan singkat setelah <span className="text-accent">situs tayang</span>.
-            </h1>
-            <p className="mt-4 max-w-[60ch] text-[16.5px] leading-[1.75] text-muted">
-              Kumpulan langkah praktis untuk mengelola situs atau aplikasi Anda: dari
-              mengubah konten sampai menghubungi bantuan saat dibutuhkan.
-            </p>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        meta={["9 bagian ringkas", "Bahasa awam", "Diperbarui Desember 2026"]}
+      />
 
       <section className="section-y pt-8 md:pt-10">
-        <div className="container-x">
-          <div className="grid gap-10 xl:grid-cols-[240px_minmax(0,1fr)_220px] xl:gap-12">
+        <div className="container-x relative">
+          <div
+            aria-hidden="true"
+            className="pattern-grid grid-fade-soft pointer-events-none absolute inset-0"
+          />
+          <div className="relative grid gap-10 xl:grid-cols-[240px_minmax(0,1fr)_220px] xl:gap-12">
             <DocsSidebar items={sections} />
 
             <article className="min-w-0 max-w-[820px]">
@@ -85,15 +94,26 @@ export default function PanduanPage() {
                       sering dibutuhkan tim Anda setelahnya.
                     </p>
                   </div>
-                  <div className="mt-5 grid gap-3">
+                  <div className="mt-5 grid gap-3 md:grid-cols-3">
                     {quickStart.map(([title, description], index) => (
-                      <div key={title} className="card p-4">
-                        <p className="text-[12px] font-semibold tabular-nums tracking-[0.12em] text-faint">
+                      <article
+                        key={title}
+                        className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card p-4 transition-[border-color,transform] duration-300 hover:border-strong motion-safe:hover:-translate-y-0.5"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-4 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100"
+                        />
+                        <span className="grid size-8 place-items-center rounded-full bg-accent-soft text-[12px] font-bold tabular-nums text-accent">
                           {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <h3 className="mt-3 text-[15px] font-bold leading-tight tracking-[-0.02em]">
+                          {title}
+                        </h3>
+                        <p className="mt-1.5 text-[13px] leading-[1.6] text-muted">
+                          {description}
                         </p>
-                        <h3 className="mt-1.5 text-[15.5px] font-bold tracking-[-0.02em]">{title}</h3>
-                        <p className="mt-1 text-[13.5px] leading-[1.65] text-muted">{description}</p>
-                      </div>
+                      </article>
                     ))}
                   </div>
                 </section>

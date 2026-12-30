@@ -49,8 +49,8 @@ export function SiteFooter() {
       <CtaBand />
 
       <div className="mt-5 bg-footer text-footerfg sm:mt-8">
-        <div className="container-x pb-4 pt-6 sm:pt-8">
-          <div className="grid gap-5 sm:gap-8 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
+        <div className="container-x pb-4 pt-5 sm:pt-8">
+          <div className="grid gap-3 sm:gap-8 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
             <div>
               <Link href="/" className="inline-flex min-h-11 items-center gap-2" aria-label="GrowTech Innovation | Beranda">
                 <BrandLogo size={30} />
@@ -61,7 +61,7 @@ export function SiteFooter() {
                 Semua dikerjakan satu tim.
               </p>
 
-              <dl className="mt-3 grid gap-0.5 text-[13px] sm:mt-4 sm:gap-2 lg:gap-1">
+              <dl className="mt-2 grid gap-0.5 text-[13px] sm:mt-4 sm:gap-2 lg:gap-1">
                 <div className="flex items-center gap-3">
                   <dt className="min-w-[68px] text-[12.5px] text-footerfg/90">Email</dt>
                   <dd className="min-w-0 font-medium text-footerfg/90">
@@ -87,9 +87,9 @@ export function SiteFooter() {
                 </div>
               </dl>
 
-              <div className="mt-4 sm:mt-5">
+              <div className="mt-3 sm:mt-5">
                 <p className="text-[12.5px] font-semibold text-footerfg/70">Media sosial</p>
-                <div className="mt-2 flex items-center gap-2">
+                <div className="mt-1.5 flex items-center gap-2 sm:mt-2">
                   {[
                     { href: SITE.instagram, label: "Instagram", icon: "instagram" },
                     { href: SITE.tiktok, label: "TikTok", icon: "tiktok" },
@@ -115,7 +115,7 @@ export function SiteFooter() {
 
             {/* Mobile: Layanan satu kolom penuh, Perusahaan & Bantuan berdampingan.
                 Desktop (lg): wrapper dilebur (contents) agar kembali 4 kolom seperti semula. */}
-            <div className="grid gap-5 sm:gap-8 lg:contents">
+            <div className="grid gap-3 sm:gap-8 lg:contents">
               {footerColumns.slice(0, 1).map((column) => (
                 <nav key={column.title} aria-label={column.title}>
                   <h5 className="mb-1 text-[13px] font-semibold text-footerfg/90 sm:mb-2">
@@ -136,7 +136,7 @@ export function SiteFooter() {
                 </nav>
               ))}
 
-              <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-8 sm:gap-y-8 lg:contents">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:gap-x-8 sm:gap-y-8 lg:contents">
                 {footerColumns.slice(1).map((column) => (
                   <nav key={column.title} aria-label={column.title} className="min-w-0">
                     <h5 className="mb-1 text-[13px] font-semibold text-footerfg/90 sm:mb-2">
@@ -160,9 +160,9 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mt-4 flex flex-col gap-3 border-t border-footerfg/10 pt-3 text-[12.5px] text-footerfg/90 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:pt-4">
+          <div className="mt-3 flex flex-col gap-2 border-t border-footerfg/10 pt-2.5 text-[12.5px] text-footerfg/90 sm:mt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-4">
             <span>© 2026 GrowTech Innovation. Seluruh hak cipta dilindungi.</span>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               <Link href="/kebijakan-privasi" className="inline-flex min-h-11 items-center transition-colors hover:text-footerfg lg:min-h-8">
                 Privasi
               </Link>
