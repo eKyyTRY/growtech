@@ -43,10 +43,28 @@ export function ProjectForm({ project }: Props) {
             hint="Kosongkan untuk dibuat otomatis dari judul."
           />
           <Field
+            label="Kategori"
+            name="category"
+            defaultValue={project?.category}
+            placeholder="Keuangan pribadi"
+          />
+        </FormGrid>
+      </div>
+
+      <div className="mt-5">
+        <FormGrid>
+          <Field
             label="Tahun"
             name="year"
             defaultValue={project?.year}
             placeholder="2026"
+          />
+          <Field
+            label="Logo produk"
+            name="logo"
+            defaultValue={project?.logo}
+            placeholder="/products/nama-logo.png"
+            hint="Path gambar di folder public. Tampil sebagai visual kartu proyek."
           />
         </FormGrid>
       </div>

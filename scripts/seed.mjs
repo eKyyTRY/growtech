@@ -227,64 +227,67 @@ const plans = [
 
 const projects = [
   {
-    slug: "company-profile-klinik-sehat",
-    title: "Company profile klinik dengan pendaftaran pasien online",
-    client: "Klinik Sehat",
+    slug: "pantauduit",
+    title: "PantauDuit",
+    client: "PantauDuit",
+    category: "Keuangan pribadi",
     year: "2026",
-    summary: "Website profil klinik yang memudahkan pasien melihat layanan dan mengisi formulir kunjungan.",
-    problem: "Informasi jam praktik dan layanan tersebar di chat dan media sosial, sementara pasien sering bertanya hal yang sama.",
-    solution: "Website company profile dengan halaman layanan, jadwal dokter, dan formulir kunjungan yang terhubung ke WhatsApp admin.",
-    result: "Pertanyaan berulang berkurang dan pendaftaran awal masuk lewat satu formulir tertata.",
-    services: ["Pengembangan Website", "SEO & Content"],
-    stack: ["Next.js", "PostgreSQL", "Tailwind CSS"],
-    cover: "code",
-    url: "",
-    published_at: "2026-10-15",
+    summary:
+      "Catat pemasukan, pengeluaran, dan transfer. Pantau dompet, aset, tabungan, dan portofolio saham IDX dari satu dashboard.",
+    problem:
+      "Pencatatan keuangan pribadi sering tercecer di beberapa aplikasi dan buku catatan. Sulit melihat posisi total dompet, aset, tabungan, dan portofolio saham dalam satu tampilan.",
+    solution:
+      "Dashboard keuangan pribadi yang mencatat pemasukan, pengeluaran, dan transfer, lalu merangkum dompet, aset, tabungan, serta portofolio saham IDX. Ada mode privasi agar nominal bisa disembunyikan saat layar dibuka di tempat umum.",
+    result:
+      "Pengguna bisa melihat posisi keuangan menyeluruh dari satu dashboard dan mencatat transaksi harian tanpa berpindah aplikasi.",
+    services: ["Pengembangan Website", "MVP Aplikasi", "Data & Analytics"],
+    stack: ["Next.js", "Supabase", "PostgreSQL"],
+    cover: "",
+    logo: "/products/pantauduit-logo.png",
+    url: "https://pantauduit.web.id",
+    published_at: "2026-11-10",
   },
   {
-    slug: "landing-page-promo-studio",
-    title: "Landing page peluncuran kelas daring",
-    client: "Studio Belajar",
+    slug: "kzstore",
+    title: "KZStore",
+    client: "KZStore",
+    category: "Top-up game & voucher",
     year: "2026",
-    summary: "Halaman promo satu layar untuk peluncuran kelas dengan fokus pendaftaran via WhatsApp.",
-    problem: "Kampanye iklan mengarah ke halaman media sosial sehingga calon peserta sulit melihat rincian kelas dan harga.",
-    solution: "Landing page dengan naskah penawaran, rincian kurikulum, testimoni peserta, dan tombol WhatsApp yang membawa pesan awal.",
-    result: "Calon peserta langsung mendapat informasi lengkap dan tim bisa mengukur minat dari isi pesan yang masuk.",
-    services: ["Landing Page Sprint", "Copywriting"],
-    stack: ["Next.js", "Tailwind CSS"],
-    cover: "layers",
-    url: "",
-    published_at: "2026-09-02",
+    summary:
+      "Toko top-up game dan voucher digital dengan checkout otomatis, pembayaran QRIS dan e-wallet, serta pesanan yang diproses langsung ke provider.",
+    problem:
+      "Pesanan top-up game dan voucher masuk lewat chat, lalu diproses manual satu per satu. Saat ramai, pesanan mudah terlewat dan pelanggan harus menunggu konfirmasi.",
+    solution:
+      "Toko online dengan katalog produk, checkout otomatis, pembayaran QRIS dan e-wallet, serta penerusan pesanan langsung ke provider. Status pesanan bisa dipantau pelanggan setelah pembayaran.",
+    result:
+      "Pelanggan bisa menyelesaikan pembelian sendiri tanpa menunggu balasan admin, dan pesanan tercatat rapi di sistem.",
+    services: ["Pengembangan Website", "Integrasi Pembayaran & WhatsApp"],
+    stack: ["Next.js", "Express", "PostgreSQL"],
+    cover: "",
+    logo: "/products/kzstore-logo.png",
+    url: "https://kzstoreid.com",
+    published_at: "2026-10-02",
   },
   {
-    slug: "dashboard-laporan-penjualan",
-    title: "Dashboard laporan penjualan multi-cabang",
-    client: "Toko Ritel",
-    year: "2025",
-    summary: "Panel internal untuk melihat penjualan harian, stok, dan performa kasir di beberapa cabang.",
-    problem: "Rekap harian dibuat manual dari beberapa file spreadsheet sehingga laporan selalu terlambat dan rawan selisih.",
-    solution: "Dashboard terpusat dengan hak akses per peran, ringkasan KPI, ekspor laporan, dan input stok yang mudah dipakai tim.",
-    result: "Rekap harian tersedia tanpa menunggu pengiriman file, dan pimpinan bisa memantau setiap cabang dari satu layar.",
-    services: ["Dashboard Internal", "Data & Analytics"],
-    stack: ["Next.js", "PostgreSQL", "REST API"],
-    cover: "cloud",
-    url: "",
-    published_at: "2025-11-20",
-  },
-  {
-    slug: "aplikasi-mobile-katalog-layanan",
-    title: "Aplikasi katalog layanan untuk mitra lapangan",
-    client: "Mitra Usaha",
-    year: "2025",
-    summary: "Aplikasi mobile sederhana untuk mitra melihat katalog produk, stok, dan mengirim pesanan ke kantor.",
-    problem: "Mitra lapangan mengandalkan katalog cetak dan pesan chat yang tidak tercatat, sehingga pesanan sering terlewat.",
-    solution: "Aplikasi Android dan iOS dengan katalog offline-siap, keranjang pesanan, dan pengiriman data ke panel admin.",
-    result: "Pesanan mitra masuk dalam format yang sama dan dapat diproses langsung oleh tim admin.",
-    services: ["Aplikasi Mobile", "MVP Aplikasi"],
-    stack: ["Flutter", "REST API", "PostgreSQL"],
-    cover: "phone",
-    url: "",
-    published_at: "2025-08-11",
+    slug: "posyanduone",
+    title: "PosyanduOne",
+    client: "PosyanduOne",
+    category: "Kesehatan ibu & anak",
+    year: "2026",
+    summary:
+      "Rekam kesehatan digital untuk kader dan Puskesmas, dengan portal mandiri untuk orang tua, grafik pertumbuhan WHO, dan pengingat jadwal Posyandu.",
+    problem:
+      "Pencatatan tumbuh kembang anak di Posyandu masih banyak memakai buku dan formulir kertas. Rekap ke Puskesmas memakan waktu, dan orang tua sulit memantau riwayat kunjungan anak.",
+    solution:
+      "Aplikasi web untuk kader dan Puskesmas mencatat data balita, imunisasi, dan pengukuran pertumbuhan dengan grafik standar WHO. Orang tua mendapat portal mandiri untuk melihat riwayat dan pengingat jadwal Posyandu.",
+    result:
+      "Data kunjungan tersimpan digital dan mudah direkap, sementara orang tua bisa memantau perkembangan anak tanpa harus menunggu buku catatan dibawa pulang.",
+    services: ["Pengembangan Website", "Sistem Internal", "UI/UX Audit"],
+    stack: ["Laravel", "Filament", "MySQL"],
+    cover: "",
+    logo: "/products/posyanduone-logo.png",
+    url: "https://posyanduone.web.id",
+    published_at: "2026-08-19",
   },
 ];
 
@@ -517,12 +520,13 @@ try {
   for (const [index, item] of projects.entries()) {
     await client.query(
       `insert into projects
-         (slug, title, client, summary, problem, solution, result, services, stack, cover, url, year, published_at, sort_order)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+         (slug, title, client, category, summary, problem, solution, result, services, stack, cover, logo, url, year, published_at, sort_order)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
       [
         item.slug,
         item.title,
         item.client,
+        item.category,
         item.summary,
         item.problem,
         item.solution,
@@ -530,6 +534,7 @@ try {
         item.services,
         item.stack,
         item.cover,
+        item.logo,
         item.url,
         item.year,
         item.published_at,

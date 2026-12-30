@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { Thumb } from "@/components/Thumb";
+import { ProjectVisual } from "@/components/ProjectVisual";
 import { getProject, getProjects } from "@/lib/content";
 import { breadcrumbJsonLd, projectJsonLd } from "@/lib/seo";
 import { whatsappLinkFor } from "@/lib/site";
@@ -52,7 +52,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <main>
       <JsonLd data={[projectJsonLd(project), breadcrumbJsonLd(crumbs)]} />
       <PageHero
-        eyebrow={project.client ? `Studi kasus · ${project.client}` : "Studi kasus"}
+        eyebrow={project.category ? `Proyek · ${project.category}` : "Proyek"}
         title={project.title}
         description={project.summary}
         crumbs={crumbs.map(({ label, href }) => (href ? { label, href } : { label }))}
@@ -78,12 +78,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <section className="section-y">
         <div className="container-x grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <Thumb cover={project.cover} />
+            <ProjectVisual project={project} size="hero" />
             <dl className="mt-5 grid gap-3 rounded-2xl border border-line bg-card p-5 text-[13.5px]">
-              {project.client && (
+              {project.category && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-faint">Klien</dt>
-                  <dd className="text-right font-medium text-ink">{project.client}</dd>
+                  <dt className="text-faint">Kategori</dt>
+                  <dd className="text-right font-medium text-ink">{project.category}</dd>
                 </div>
               )}
               {project.year && (
@@ -104,22 +104,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                   <dd className="text-right font-medium text-ink">{project.stack.join(", ")}</dd>
                 </div>
               )}
-              {project.url && (
-                <div className="flex justify-between gap-4">
-                  <dt className="text-faint">Tautan</dt>
-                  <dd className="text-right font-medium">
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="break-all text-accent hover:underline"
-                    >
-                      {project.url.replace(/^https?:\/\//, "")}
-                    </a>
-                  </dd>
-                </div>
-              )}
             </dl>
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn mt-4 w-full"
+              >
+                Kunjungi {project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                <Icon name="arrow" size={15} className="-rotate-45" />
+              </a>
+            )}
           </div>
 
           <div className="grid gap-8">
@@ -173,7 +169,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               {others.map((item) => (
                 <Link key={item.id} href={`/proyek/${item.slug}`} className="group block">
-                  <Thumb cover={item.cover} />
+                  <ProjectVisual project={item} />
                   <h3 className="mt-3 text-[17px] font-bold tracking-[-0.02em] transition-colors group-hover:text-accent">
                     {item.title}
                   </h3>

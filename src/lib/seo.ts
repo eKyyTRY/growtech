@@ -127,6 +127,7 @@ export function projectJsonLd(project: {
   title: string;
   summary: string;
   client: string;
+  category?: string;
   year: string;
   published_at: string;
   services: string[];

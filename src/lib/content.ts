@@ -62,8 +62,8 @@ export async function getPost(slug: string): Promise<Post | null> {
 
 export async function getProjects(limit?: number): Promise<Project[]> {
   return query<Project>(
-    `select id, slug, title, client, summary, problem, solution, result,
-            services, stack, cover, url, year,
+    `select id, slug, title, client, category, summary, problem, solution, result,
+            services, stack, cover, logo, url, year,
             to_char(published_at, 'YYYY-MM-DD') as published_at
      from projects order by sort_order, published_at desc, id desc
      ${limit ? "limit $1" : ""}`,
@@ -73,8 +73,8 @@ export async function getProjects(limit?: number): Promise<Project[]> {
 
 export async function getProject(slug: string): Promise<Project | null> {
   const rows = await query<Project>(
-    `select id, slug, title, client, summary, problem, solution, result,
-            services, stack, cover, url, year,
+    `select id, slug, title, client, category, summary, problem, solution, result,
+            services, stack, cover, logo, url, year,
             to_char(published_at, 'YYYY-MM-DD') as published_at
      from projects where slug = $1`,
     [slug]

@@ -42,6 +42,7 @@ export type Project = {
   slug: string;
   title: string;
   client: string;
+  category: string;
   summary: string;
   problem: string;
   solution: string;
@@ -49,6 +50,7 @@ export type Project = {
   services: string[];
   stack: string[];
   cover: string;
+  logo: string;
   url: string;
   year: string;
   published_at: string;

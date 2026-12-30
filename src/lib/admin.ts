@@ -40,6 +40,7 @@ export type ProjectInput = {
   slug: string;
   title: string;
   client: string;
+  category: string;
   summary: string;
   problem: string;
   solution: string;
@@ -47,6 +48,7 @@ export type ProjectInput = {
   services: string[];
   stack: string[];
   cover: string;
+  logo: string;
   url: string;
   year: string;
   published_at: string;
@@ -388,8 +390,8 @@ export async function deletePlan(id: number): Promise<void> {
 
 export async function getAdminProject(id: number) {
   const rows = await query<ProjectInput & { id: number }>(
-    `select id, slug, title, client, summary, problem, solution, result,
-            services, stack, cover, url, year,
+    `select id, slug, title, client, category, summary, problem, solution, result,
+            services, stack, cover, logo, url, year,
             to_char(published_at, 'YYYY-MM-DD') as published_at, sort_order
      from projects where id = $1`,
     [id]
@@ -399,8 +401,8 @@ export async function getAdminProject(id: number) {
 
 export async function getAdminProjects(): Promise<(ProjectInput & { id: number })[]> {
   return query<ProjectInput & { id: number }>(
-    `select id, slug, title, client, summary, problem, solution, result,
-            services, stack, cover, url, year,
+    `select id, slug, title, client, category, summary, problem, solution, result,
+            services, stack, cover, logo, url, year,
             to_char(published_at, 'YYYY-MM-DD') as published_at, sort_order
      from projects order by sort_order, published_at desc, id desc`
   );
@@ -409,13 +411,14 @@ export async function getAdminProjects(): Promise<(ProjectInput & { id: number }
 export async function createProject(input: ProjectInput): Promise<number> {
   const rows = await query<{ id: number }>(
     `insert into projects
-       (slug, title, client, summary, problem, solution, result, services, stack, cover, url, year, published_at, sort_order)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+       (slug, title, client, category, summary, problem, solution, result, services, stack, cover, logo, url, year, published_at, sort_order)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
      returning id`,
     [
       uniqueSlug(input.slug, input.title, "Slug proyek"),
       required(input.title, "Judul proyek", 3),
       input.client,
+      input.category,
       required(input.summary, "Ringkasan", 10),
       input.problem,
       input.solution,
@@ -423,6 +426,7 @@ export async function createProject(input: ProjectInput): Promise<number> {
       input.services,
       input.stack,
       cover(input.cover),
+      input.logo,
       input.url,
       input.year,
       isoDate(input.published_at),
@@ -435,15 +439,16 @@ export async function createProject(input: ProjectInput): Promise<number> {
 export async function updateProject(id: number, input: ProjectInput): Promise<void> {
   const rows = await query<{ id: number }>(
     `update projects
-     set slug=$1, title=$2, client=$3, summary=$4, problem=$5, solution=$6, result=$7,
-         services=$8, stack=$9, cover=$10, url=$11, year=$12, published_at=$13,
-         sort_order=$14, updated_at=now()
-     where id=$15
+     set slug=$1, title=$2, client=$3, category=$4, summary=$5, problem=$6, solution=$7, result=$8,
+         services=$9, stack=$10, cover=$11, logo=$12, url=$13, year=$14, published_at=$15,
+         sort_order=$16, updated_at=now()
+     where id=$17
      returning id`,
     [
       uniqueSlug(input.slug, input.title, "Slug proyek"),
       required(input.title, "Judul proyek", 3),
       input.client,
+      input.category,
       required(input.summary, "Ringkasan", 10),
       input.problem,
       input.solution,
@@ -451,6 +456,7 @@ export async function updateProject(id: number, input: ProjectInput): Promise<vo
       input.services,
       input.stack,
       cover(input.cover),
+      input.logo,
       input.url,
       input.year,
       isoDate(input.published_at),

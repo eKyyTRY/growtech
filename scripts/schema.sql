@@ -139,3 +139,7 @@ create table if not exists partner_applications (
 
 create index if not exists projects_published_at_idx on projects (published_at desc);
 create index if not exists partner_applications_created_at_idx on partner_applications (created_at desc);
+
+-- Logo dan kategori proyek untuk tampilan portofolio produk.
+alter table projects add column if not exists logo text not null default '';
+alter table projects add column if not exists category text not null default '';

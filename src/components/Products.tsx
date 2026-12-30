@@ -127,10 +127,10 @@ export function Products() {
               3 produk aktif
             </span>
             <Link
-              href="/testimoni"
+              href="/proyek"
               className="group/all inline-flex min-h-11 items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink"
             >
-              Testimoni &amp; klien
+              Detail proyek
               <Icon
                 name="arrow-ur"
                 size={14}
