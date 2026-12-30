@@ -357,12 +357,14 @@ export function TeamCarousel() {
                   key={member.name}
                   aria-hidden={!isActive}
                   inert={!isActive}
-                  className={`col-start-1 row-start-1 min-w-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  className={`col-start-1 row-start-1 min-w-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[transform,opacity] motion-reduce:transition-none ${
                     isActive
                       ? "z-10 opacity-100"
                       : "pointer-events-none opacity-0"
                   }`}
-                  style={{ transform: `translate3d(${offset}%, 0, 0)` }}
+                  style={{
+                    transform: `translate3d(${offset}%, 0, 0) scale(${isActive ? 1 : 0.97})`,
+                  }}
                 >
                   <div className="relative overflow-hidden rounded-2xl border border-line bg-[#08090a] p-6 text-white md:p-8">
                     <div
