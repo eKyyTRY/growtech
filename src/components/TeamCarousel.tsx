@@ -266,18 +266,35 @@ function TechChip({ tech }: { tech: Tech }) {
 }
 
 export function TeamCarousel() {
-  const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [nav, setNav] = useState({ index: 0, prev: 0, dir: 1 });
+  const { index, prev, dir } = nav;
 
   const go = (step: number) => {
-    setIndex((current) => (current + step + team.length) % team.length);
+    setNav((s) => ({
+      prev: s.index,
+      dir: step < 0 ? -1 : 1,
+      index: (s.index + step + team.length) % team.length,
+    }));
+  };
+
+  const jump = (target: number) => {
+    setNav((s) => ({
+      prev: s.index,
+      dir: target >= s.index ? 1 : -1,
+      index: target,
+    }));
   };
 
   useEffect(() => {
     if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setTimeout(() => {
-      setIndex((current) => (current + 1) % team.length);
+      setNav((s) => ({
+        prev: s.index,
+        dir: 1,
+        index: (s.index + 1) % team.length,
+      }));
     }, AUTOPLAY_MS);
     return () => window.clearTimeout(timer);
   }, [index, paused]);
@@ -330,14 +347,23 @@ export function TeamCarousel() {
         onBlur={() => setPaused(false)}
       >
         <div className="overflow-hidden rounded-2xl">
-          <div
-            className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-            style={{ transform: `translate3d(-${index * 100}%, 0, 0)` }}
-          >
+          <div className="grid">
             {team.map((member, memberIndex) => {
               const isActive = memberIndex === index;
+              const isLeaving = memberIndex === prev && prev !== index;
+              const offset = isActive ? 0 : isLeaving ? -dir * 100 : dir * 100;
               return (
-                <article key={member.name} aria-hidden={!isActive} className="w-full shrink-0">
+                <article
+                  key={member.name}
+                  aria-hidden={!isActive}
+                  inert={!isActive}
+                  className={`col-start-1 row-start-1 min-w-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    isActive
+                      ? "z-10 opacity-100"
+                      : "pointer-events-none opacity-0"
+                  }`}
+                  style={{ transform: `translate3d(${offset}%, 0, 0)` }}
+                >
                   <div className="relative overflow-hidden rounded-2xl border border-line bg-[#08090a] p-6 text-white md:p-8">
                     <div
                       aria-hidden="true"
@@ -396,7 +422,7 @@ export function TeamCarousel() {
             <button
               key={item.name}
               type="button"
-              onClick={() => setIndex(itemIndex)}
+              onClick={() => jump(itemIndex)}
               aria-label={`Tampilkan ${item.name}`}
               aria-current={itemIndex === index}
               className={`h-1.5 rounded-full transition-all duration-300 ${
