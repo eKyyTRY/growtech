@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ServicePageData } from "@/lib/service-pages";
 import { servicePages } from "@/lib/service-pages";
 import { AppShowcase } from "./AppShowcase";
+import { whatsappLinkFor } from "@/lib/site";
 import { Icon } from "./Icon";
 import { VideoPlayer } from "./VideoPlayer";
 
@@ -157,7 +158,16 @@ export function ServiceDetail({ service }: { service: ServicePageData }) {
                   Konsultasi gratis
                   <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link href="/harga" className="btn btn-ghost">
+                <a
+                  href={whatsappLinkFor({ service: service.name })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost"
+                >
+                  <Icon name="whatsapp" size={17} />
+                  Tanya via WhatsApp
+                </a>
+                <Link href="/harga" className="inline-flex min-h-11 items-center gap-2 px-2 text-[13.5px] font-semibold text-accent hover:underline">
                   Lihat paket &amp; harga
                 </Link>
               </div>

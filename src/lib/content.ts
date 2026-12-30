@@ -1,5 +1,5 @@
 import { query } from "@/lib/db";
-import type { Faq, Plan, Post, Service } from "@/lib/types";
+import type { Career, Faq, Plan, Post, Project, Service } from "@/lib/types";
 
 export async function getServices(): Promise<Service[]> {
   return query<Service>(
@@ -7,11 +7,31 @@ export async function getServices(): Promise<Service[]> {
   );
 }
 
-export async function getPlans(): Promise<Plan[]> {
+export async function getPlans(category = "project"): Promise<Plan[]> {
   return query<Plan>(
-    `select id, name, audience, price, price_note, features, highlighted, cta_label
-     from plans order by sort_order, id`
+    `select id, coalesce(slug, id::text) as slug, name, audience, price, price_note,
+            features, highlighted, cta_label, category
+     from plans where category = $1 order by sort_order, id`,
+    [category]
   );
+}
+
+export async function getAllPlans(): Promise<Plan[]> {
+  return query<Plan>(
+    `select id, coalesce(slug, id::text) as slug, name, audience, price, price_note,
+            features, highlighted, cta_label, category
+     from plans order by category desc, sort_order, id`
+  );
+}
+
+export async function getPlan(slug: string): Promise<Plan | null> {
+  const rows = await query<Plan>(
+    `select id, coalesce(slug, id::text) as slug, name, audience, price, price_note,
+            features, highlighted, cta_label, category
+     from plans where slug = $1`,
+    [slug]
+  );
+  return rows[0] ?? null;
 }
 
 export async function getFaqs(): Promise<Faq[]> {
@@ -35,6 +55,45 @@ export async function getPost(slug: string): Promise<Post | null> {
     `select id, slug, title, excerpt, body, category, cover,
             to_char(published_at, 'YYYY-MM-DD') as published_at
      from posts where slug = $1`,
+    [slug]
+  );
+  return rows[0] ?? null;
+}
+
+export async function getProjects(limit?: number): Promise<Project[]> {
+  return query<Project>(
+    `select id, slug, title, client, summary, problem, solution, result,
+            services, stack, cover, url, year,
+            to_char(published_at, 'YYYY-MM-DD') as published_at
+     from projects order by sort_order, published_at desc, id desc
+     ${limit ? "limit $1" : ""}`,
+    limit ? [limit] : []
+  );
+}
+
+export async function getProject(slug: string): Promise<Project | null> {
+  const rows = await query<Project>(
+    `select id, slug, title, client, summary, problem, solution, result,
+            services, stack, cover, url, year,
+            to_char(published_at, 'YYYY-MM-DD') as published_at
+     from projects where slug = $1`,
+    [slug]
+  );
+  return rows[0] ?? null;
+}
+
+export async function getCareers(openOnly = true): Promise<Career[]> {
+  return query<Career>(
+    `select id, slug, title, type, location, summary, description, requirements, is_open
+     from careers ${openOnly ? "where is_open = true" : ""}
+     order by sort_order, id`
+  );
+}
+
+export async function getCareer(slug: string): Promise<Career | null> {
+  const rows = await query<Career>(
+    `select id, slug, title, type, location, summary, description, requirements, is_open
+     from careers where slug = $1`,
     [slug]
   );
   return rows[0] ?? null;

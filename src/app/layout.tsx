@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -14,13 +17,25 @@ export const metadata: Metadata = {
   },
   description:
     "GrowTech membantu bisnis tumbuh lewat website, aplikasi mobile, dan infrastruktur cloud yang cepat, rapi, dan siap berkembang.",
-  metadataBase: new URL("https://growtech.id"),
+  metadataBase: new URL(SITE.url),
   openGraph: {
     title: "GrowTech Innovation | Studio Digital untuk Bisnis yang Tumbuh",
     description:
       "Website, aplikasi mobile, dan infrastruktur cloud dalam satu tim yang berpengalaman.",
     type: "website",
     locale: "id_ID",
+    siteName: "GrowTech Innovation",
+    url: SITE.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "GrowTech Innovation | Studio Digital untuk Bisnis yang Tumbuh",
+    description:
+      "Website, aplikasi mobile, dan infrastruktur cloud dalam satu tim yang berpengalaman.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -41,7 +56,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: revealScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
+        {children}
+      </body>
     </html>
   );
 }

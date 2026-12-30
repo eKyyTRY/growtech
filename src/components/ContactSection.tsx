@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE, whatsappLink } from "@/lib/site";
+import { SITE, whatsappLinkFor } from "@/lib/site";
 import type { Service } from "@/lib/types";
 import { ContactForm } from "./ContactForm";
 import { Icon } from "./Icon";
@@ -17,7 +17,7 @@ const channels = [
     label: "WhatsApp",
     value: "Chat WhatsApp",
     note: "Senin sampai Jumat, 09.00-18.00 WIB",
-    href: whatsappLink,
+    href: whatsappLinkFor({ page: "kontak" }),
   },
   {
     icon: "pin",

@@ -4,9 +4,10 @@ import {
   CheckboxField,
   Field,
   FormGrid,
+  SelectField,
   TextareaField,
 } from "@/components/admin/Fields";
-import type { PlanInput } from "@/lib/admin";
+import { PLAN_CATEGORIES, type PlanInput } from "@/lib/admin";
 
 type Props = { plan?: PlanInput & { id: number } };
 
@@ -25,6 +26,27 @@ export function PlanForm({ plan }: Props) {
           placeholder="Website dinamis dengan panel admin"
         />
       </FormGrid>
+
+      <div className="mt-5">
+        <FormGrid>
+          <Field
+            label="Slug"
+            name="slug"
+            defaultValue={plan?.slug}
+            placeholder="otomatis-dari-nama"
+            hint="Dipakai di URL /harga/slug. Kosongkan untuk dibuat otomatis."
+          />
+          <SelectField
+            label="Kategori paket"
+            name="category"
+            defaultValue={plan?.category ?? "project"}
+            options={[
+              { value: "project", label: "Proyek (tampil di /harga)" },
+              { value: "maintenance", label: "Maintenance (tampil di /maintenance)" },
+            ]}
+          />
+        </FormGrid>
+      </div>
 
       <div className="mt-5">
         <FormGrid>

@@ -24,6 +24,7 @@ export type ServiceInput = {
 };
 
 export type PlanInput = {
+  slug: string;
   name: string;
   audience: string;
   price: string;
@@ -31,7 +32,49 @@ export type PlanInput = {
   features: string[];
   highlighted: boolean;
   cta_label: string;
+  category: string;
   sort_order: number;
+};
+
+export type ProjectInput = {
+  slug: string;
+  title: string;
+  client: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  result: string;
+  services: string[];
+  stack: string[];
+  cover: string;
+  url: string;
+  year: string;
+  published_at: string;
+  sort_order: number;
+};
+
+export type CareerInput = {
+  slug: string;
+  title: string;
+  type: string;
+  location: string;
+  summary: string;
+  description: string;
+  requirements: string[];
+  is_open: boolean;
+  sort_order: number;
+};
+
+export type PartnerApplication = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  company: string | null;
+  website: string | null;
+  message: string;
+  status: string;
+  created_at: string;
 };
 
 export type FaqInput = {
@@ -53,6 +96,9 @@ export type Lead = {
 
 export const COVERS = ["code", "phone", "cloud", "layers"] as const;
 export const LEAD_STATUS = ["baru", "diproses", "selesai"] as const;
+export const PLAN_CATEGORIES = ["project", "maintenance"] as const;
+export const CAREER_TYPES = ["Full-time", "Part-time", "Magang", "Freelance"] as const;
+export const PARTNER_STATUS = ["baru", "dihubungi", "diterima", "ditolak"] as const;
 
 /* ------------------------------------------------------------------ */
 /* Pembacaan FormData                                                  */
@@ -100,12 +146,16 @@ export function slugify(value: string): string {
     .slice(0, 80);
 }
 
-function postSlug(input: PostInput): string {
-  const slug = input.slug.trim() || slugify(input.title);
+function uniqueSlug(value: string, fallback: string, label: string): string {
+  const slug = value.trim() || slugify(fallback);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
-    throw new Error("Slug hanya boleh huruf kecil, angka, dan tanda hubung.");
+    throw new Error(`${label} hanya boleh huruf kecil, angka, dan tanda hubung.`);
   }
   return slug;
+}
+
+function postSlug(input: PostInput): string {
+  return uniqueSlug(input.slug, input.title, "Slug");
 }
 
 function isoDate(value: string): string {
@@ -129,6 +179,10 @@ export type AdminStats = {
   faqs: number;
   leads: number;
   new_leads: number;
+  projects: number;
+  careers: number;
+  partners: number;
+  new_partners: number;
 };
 
 export async function getAdminStats(): Promise<AdminStats> {
@@ -139,7 +193,11 @@ export async function getAdminStats(): Promise<AdminStats> {
        (select count(*) from posts)::int as posts,
        (select count(*) from faqs)::int as faqs,
        (select count(*) from leads)::int as leads,
-       (select count(*) from leads where status = 'baru')::int as new_leads`
+       (select count(*) from leads where status = 'baru')::int as new_leads,
+       (select count(*) from projects)::int as projects,
+       (select count(*) from careers)::int as careers,
+       (select count(*) from partner_applications)::int as partners,
+       (select count(*) from partner_applications where status = 'baru')::int as new_partners`
   );
   return rows[0];
 }
@@ -266,8 +324,9 @@ export async function deleteService(id: number): Promise<void> {
 
 export async function getAdminPlan(id: number) {
   const rows = await query<PlanInput & { id: number }>(
-    `select id, name, audience, price, price_note, features, highlighted,
-            cta_label, sort_order
+    `select id, coalesce(slug, id::text) as slug, name, audience, price, price_note,
+            features, highlighted, cta_label, coalesce(nullif(category, ''), 'project') as category,
+            sort_order
      from plans where id = $1`,
     [id]
   );
@@ -276,10 +335,11 @@ export async function getAdminPlan(id: number) {
 
 export async function createPlan(input: PlanInput): Promise<number> {
   const rows = await query<{ id: number }>(
-    `insert into plans (name, audience, price, price_note, features, highlighted, cta_label, sort_order)
-     values ($1, $2, $3, $4, $5, $6, $7, $8)
+    `insert into plans (slug, name, audience, price, price_note, features, highlighted, cta_label, category, sort_order)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
      returning id`,
     [
+      uniqueSlug(input.slug, input.name, "Slug paket"),
       required(input.name, "Nama paket", 2),
       required(input.audience, "Target pengguna", 5),
       required(input.price, "Harga"),
@@ -287,6 +347,7 @@ export async function createPlan(input: PlanInput): Promise<number> {
       input.features,
       input.highlighted,
       input.cta_label || "Pilih paket",
+      (PLAN_CATEGORIES as readonly string[]).includes(input.category) ? input.category : "project",
       input.sort_order,
     ]
   );
@@ -296,11 +357,12 @@ export async function createPlan(input: PlanInput): Promise<number> {
 export async function updatePlan(id: number, input: PlanInput): Promise<void> {
   const rows = await query<{ id: number }>(
     `update plans
-     set name = $1, audience = $2, price = $3, price_note = $4, features = $5,
-         highlighted = $6, cta_label = $7, sort_order = $8, updated_at = now()
-     where id = $9
+     set slug = $1, name = $2, audience = $3, price = $4, price_note = $5, features = $6,
+         highlighted = $7, cta_label = $8, category = $9, sort_order = $10, updated_at = now()
+     where id = $11
      returning id`,
     [
+      uniqueSlug(input.slug, input.name, "Slug paket"),
       required(input.name, "Nama paket", 2),
       required(input.audience, "Target pengguna", 5),
       required(input.price, "Harga"),
@@ -308,6 +370,7 @@ export async function updatePlan(id: number, input: PlanInput): Promise<void> {
       input.features,
       input.highlighted,
       input.cta_label || "Pilih paket",
+      (PLAN_CATEGORIES as readonly string[]).includes(input.category) ? input.category : "project",
       input.sort_order,
       id,
     ]
@@ -317,6 +380,184 @@ export async function updatePlan(id: number, input: PlanInput): Promise<void> {
 
 export async function deletePlan(id: number): Promise<void> {
   await query("delete from plans where id = $1", [id]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Proyek / portofolio                                                 */
+/* ------------------------------------------------------------------ */
+
+export async function getAdminProject(id: number) {
+  const rows = await query<ProjectInput & { id: number }>(
+    `select id, slug, title, client, summary, problem, solution, result,
+            services, stack, cover, url, year,
+            to_char(published_at, 'YYYY-MM-DD') as published_at, sort_order
+     from projects where id = $1`,
+    [id]
+  );
+  return rows[0] ?? null;
+}
+
+export async function getAdminProjects(): Promise<(ProjectInput & { id: number })[]> {
+  return query<ProjectInput & { id: number }>(
+    `select id, slug, title, client, summary, problem, solution, result,
+            services, stack, cover, url, year,
+            to_char(published_at, 'YYYY-MM-DD') as published_at, sort_order
+     from projects order by sort_order, published_at desc, id desc`
+  );
+}
+
+export async function createProject(input: ProjectInput): Promise<number> {
+  const rows = await query<{ id: number }>(
+    `insert into projects
+       (slug, title, client, summary, problem, solution, result, services, stack, cover, url, year, published_at, sort_order)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)
+     returning id`,
+    [
+      uniqueSlug(input.slug, input.title, "Slug proyek"),
+      required(input.title, "Judul proyek", 3),
+      input.client,
+      required(input.summary, "Ringkasan", 10),
+      input.problem,
+      input.solution,
+      input.result,
+      input.services,
+      input.stack,
+      cover(input.cover),
+      input.url,
+      input.year,
+      isoDate(input.published_at),
+      input.sort_order,
+    ]
+  );
+  return rows[0].id;
+}
+
+export async function updateProject(id: number, input: ProjectInput): Promise<void> {
+  const rows = await query<{ id: number }>(
+    `update projects
+     set slug=$1, title=$2, client=$3, summary=$4, problem=$5, solution=$6, result=$7,
+         services=$8, stack=$9, cover=$10, url=$11, year=$12, published_at=$13,
+         sort_order=$14, updated_at=now()
+     where id=$15
+     returning id`,
+    [
+      uniqueSlug(input.slug, input.title, "Slug proyek"),
+      required(input.title, "Judul proyek", 3),
+      input.client,
+      required(input.summary, "Ringkasan", 10),
+      input.problem,
+      input.solution,
+      input.result,
+      input.services,
+      input.stack,
+      cover(input.cover),
+      input.url,
+      input.year,
+      isoDate(input.published_at),
+      input.sort_order,
+      id,
+    ]
+  );
+  if (rows.length === 0) throw new Error("Proyek tidak ditemukan.");
+}
+
+export async function deleteProject(id: number): Promise<void> {
+  await query("delete from projects where id = $1", [id]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Karir                                                               */
+/* ------------------------------------------------------------------ */
+
+export async function getAdminCareer(id: number) {
+  const rows = await query<CareerInput & { id: number }>(
+    `select id, slug, title, type, location, summary, description, requirements,
+            is_open, sort_order
+     from careers where id = $1`,
+    [id]
+  );
+  return rows[0] ?? null;
+}
+
+export async function getAdminCareers(): Promise<(CareerInput & { id: number })[]> {
+  return query<CareerInput & { id: number }>(
+    `select id, slug, title, type, location, summary, description, requirements,
+            is_open, sort_order
+     from careers order by sort_order, id`
+  );
+}
+
+export async function createCareer(input: CareerInput): Promise<number> {
+  const rows = await query<{ id: number }>(
+    `insert into careers (slug, title, type, location, summary, description, requirements, is_open, sort_order)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+     returning id`,
+    [
+      uniqueSlug(input.slug, input.title, "Slug lowongan"),
+      required(input.title, "Nama posisi", 3),
+      input.type || "Full-time",
+      input.location || "Remote / Indonesia",
+      required(input.summary, "Ringkasan", 10),
+      required(input.description, "Deskripsi", 20),
+      input.requirements,
+      input.is_open,
+      input.sort_order,
+    ]
+  );
+  return rows[0].id;
+}
+
+export async function updateCareer(id: number, input: CareerInput): Promise<void> {
+  const rows = await query<{ id: number }>(
+    `update careers
+     set slug=$1, title=$2, type=$3, location=$4, summary=$5, description=$6,
+         requirements=$7, is_open=$8, sort_order=$9, updated_at=now()
+     where id=$10
+     returning id`,
+    [
+      uniqueSlug(input.slug, input.title, "Slug lowongan"),
+      required(input.title, "Nama posisi", 3),
+      input.type || "Full-time",
+      input.location || "Remote / Indonesia",
+      required(input.summary, "Ringkasan", 10),
+      required(input.description, "Deskripsi", 20),
+      input.requirements,
+      input.is_open,
+      input.sort_order,
+      id,
+    ]
+  );
+  if (rows.length === 0) throw new Error("Lowongan tidak ditemukan.");
+}
+
+export async function deleteCareer(id: number): Promise<void> {
+  await query("delete from careers where id = $1", [id]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Pendaftaran partner                                                 */
+/* ------------------------------------------------------------------ */
+
+export async function getPartnerApplications(): Promise<PartnerApplication[]> {
+  return query<PartnerApplication>(
+    `select id, name, email, phone, company, website, message, status,
+            to_char(created_at, 'YYYY-MM-DD HH24:MI') as created_at
+     from partner_applications order by created_at desc, id desc`
+  );
+}
+
+export async function updatePartnerStatus(id: number, status: string): Promise<void> {
+  if (!(PARTNER_STATUS as readonly string[]).includes(status)) {
+    throw new Error("Status tidak dikenal.");
+  }
+  await query(
+    "update partner_applications set status = $1, updated_at = now() where id = $2",
+    [status, id]
+  );
+}
+
+export async function deletePartnerApplication(id: number): Promise<void> {
+  await query("delete from partner_applications where id = $1", [id]);
 }
 
 /* ------------------------------------------------------------------ */

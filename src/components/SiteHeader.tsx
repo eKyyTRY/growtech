@@ -35,6 +35,7 @@ const megaMenus: Record<MegaKey, MegaColumn[]> = {
       items: [
         { icon: "layers", label: "Proses Kerja", description: "Empat tahap dari diskusi sampai rilis", href: "/proses" },
         { icon: "brief", label: "Paket & Harga", description: "Pilih sesuai tahap bisnis Anda", href: "/harga" },
+        { icon: "shield", label: "Maintenance", description: "Perawatan bulanan situs & aplikasi", href: "/maintenance" },
         { icon: "life", label: "Pertanyaan Umum", description: "Jawaban untuk pertanyaan umum", href: "/faq" },
         { icon: "users", label: "Tentang Kami", description: "Tim di balik GrowTech", href: "/tentang" },
       ],
@@ -46,7 +47,10 @@ const megaMenus: Record<MegaKey, MegaColumn[]> = {
       items: [
         { icon: "smile", label: "Tentang Kami", description: "Website, aplikasi, dan cloud dalam satu tim", href: "/tentang" },
         { icon: "users", label: "Testimoni & Klien", description: "Cerita klien dan bisnis yang sudah bekerja sama", href: "/testimoni" },
+        { icon: "layers", label: "Portofolio", description: "Studi kasus proyek yang kami kerjakan", href: "/proyek" },
         { icon: "pen", label: "Blog & Artikel", description: "Catatan dari proyek yang kami kerjakan", href: "/blog" },
+        { icon: "cap", label: "Karir", description: "Lowongan dan cara bekerja di GrowTech", href: "/karir" },
+        { icon: "users", label: "Program Partner", description: "Referensikan proyek dan tumbuh bersama", href: "/partner" },
         { icon: "chat", label: "Kontak", description: "Konsultasi awal tanpa biaya", href: "/kontak" },
       ],
     },
@@ -54,6 +58,7 @@ const megaMenus: Record<MegaKey, MegaColumn[]> = {
       heading: "Bantuan",
       items: [
         { icon: "life", label: "FAQ", description: "Pertanyaan yang sering diajukan", href: "/faq" },
+        { icon: "book", label: "Panduan Klien", description: "Pegangan setelah situs tayang", href: "/panduan" },
         { icon: "file", label: "Proses Kerja", description: "Transparan di setiap tahap", href: "/proses" },
         { icon: "mail", label: SITE.email, description: "Kirim kebutuhan Anda lewat email", href: `mailto:${SITE.email}` },
       ],
@@ -72,8 +77,11 @@ const mobileSections = [
     icon: "brief" as const,
     links: [
       { label: "Paket & Harga", href: "/harga" },
+      { label: "Maintenance", href: "/maintenance" },
+      { label: "Proyek", href: "/proyek" },
       { label: "Proses Kerja", href: "/proses" },
       { label: "Blog & Artikel", href: "/blog" },
+      { label: "Panduan Klien", href: "/panduan" },
       { label: "FAQ", href: "/faq" },
     ],
   },
@@ -83,6 +91,8 @@ const mobileSections = [
     links: [
       { label: "Tentang Kami", href: "/tentang" },
       { label: "Testimoni & Klien", href: "/testimoni" },
+      { label: "Karir", href: "/karir" },
+      { label: "Program Partner", href: "/partner" },
       { label: "Kontak", href: "/kontak" },
     ],
   },
@@ -259,6 +269,16 @@ export function SiteHeader() {
               }`}
             >
               Harga
+            </Link>
+
+            <Link
+              href="/proyek"
+              onMouseEnter={scheduleClose}
+              className={`inline-flex min-h-11 items-center rounded-xl px-3.5 text-[13.5px] font-medium transition-colors ${
+                isActive("/proyek") ? "bg-soft text-ink" : "text-muted hover:bg-soft hover:text-ink"
+              }`}
+            >
+              Proyek
             </Link>
 
             <Link

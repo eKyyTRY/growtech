@@ -7,8 +7,11 @@ const cards = [
   { href: "/admin/posts", label: "Artikel", key: "posts" },
   { href: "/admin/services", label: "Layanan", key: "services" },
   { href: "/admin/plans", label: "Paket harga", key: "plans" },
+  { href: "/admin/projects", label: "Portofolio", key: "projects" },
+  { href: "/admin/careers", label: "Karir", key: "careers" },
   { href: "/admin/faqs", label: "FAQ", key: "faqs" },
   { href: "/admin/leads", label: "Pesan masuk", key: "leads" },
+  { href: "/admin/partners", label: "Pendaftar partner", key: "partners" },
 ] as const;
 
 export default async function AdminDashboard() {

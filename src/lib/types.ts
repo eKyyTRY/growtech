@@ -9,6 +9,7 @@ export type Service = {
 
 export type Plan = {
   id: number;
+  slug: string;
   name: string;
   audience: string;
   price: string;
@@ -16,6 +17,7 @@ export type Plan = {
   features: string[];
   highlighted: boolean;
   cta_label: string;
+  category: string;
 };
 
 export type Post = {
@@ -35,3 +37,31 @@ export type Faq = {
   answer: string;
 };
 
+export type Project = {
+  id: number;
+  slug: string;
+  title: string;
+  client: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  result: string;
+  services: string[];
+  stack: string[];
+  cover: string;
+  url: string;
+  year: string;
+  published_at: string;
+};
+
+export type Career = {
+  id: number;
+  slug: string;
+  title: string;
+  type: string;
+  location: string;
+  summary: string;
+  description: string;
+  requirements: string[];
+  is_open: boolean;
+};

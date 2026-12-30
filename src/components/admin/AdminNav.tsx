@@ -8,8 +8,11 @@ const items = [
   { href: "/admin/posts", label: "Artikel" },
   { href: "/admin/services", label: "Layanan" },
   { href: "/admin/plans", label: "Paket harga" },
+  { href: "/admin/projects", label: "Portofolio" },
+  { href: "/admin/careers", label: "Karir" },
   { href: "/admin/faqs", label: "FAQ" },
   { href: "/admin/leads", label: "Pesan masuk" },
+  { href: "/admin/partners", label: "Pendaftar partner" },
   { href: "/admin/change-password", label: "Ubah password" },
 ];
 

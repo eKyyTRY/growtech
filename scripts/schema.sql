@@ -79,3 +79,63 @@ alter table posts add column if not exists updated_at timestamptz not null defau
 alter table faqs add column if not exists updated_at timestamptz not null default now();
 alter table leads add column if not exists status text not null default 'baru';
 alter table leads add column if not exists updated_at timestamptz not null default now();
+
+-- Slug & kategori paket: membedakan paket proyek dan paket maintenance.
+alter table plans add column if not exists slug text;
+alter table plans add column if not exists category text not null default 'project';
+update plans
+set slug = trim(both '-' from regexp_replace(lower(name), '[^a-z0-9]+', '-', 'g'))
+where slug is null or slug = '';
+create unique index if not exists plans_slug_idx on plans (slug);
+
+-- Portofolio / studi kasus.
+create table if not exists projects (
+  id serial primary key,
+  slug text unique not null,
+  title text not null,
+  client text not null default '',
+  summary text not null,
+  problem text not null default '',
+  solution text not null default '',
+  result text not null default '',
+  services text[] not null default '{}',
+  stack text[] not null default '{}',
+  cover text not null default 'code',
+  url text not null default '',
+  year text not null default '',
+  published_at date not null default current_date,
+  sort_order int not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+-- Lowongan karir.
+create table if not exists careers (
+  id serial primary key,
+  slug text unique not null,
+  title text not null,
+  type text not null default 'Full-time',
+  location text not null default 'Remote / Indonesia',
+  summary text not null,
+  description text not null,
+  requirements text[] not null default '{}',
+  is_open boolean not null default true,
+  sort_order int not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+-- Pendaftaran program partner.
+create table if not exists partner_applications (
+  id serial primary key,
+  name text not null,
+  email text not null,
+  phone text,
+  company text,
+  website text,
+  message text not null,
+  status text not null default 'baru',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists projects_published_at_idx on projects (published_at desc);
+create index if not exists partner_applications_created_at_idx on partner_applications (created_at desc);

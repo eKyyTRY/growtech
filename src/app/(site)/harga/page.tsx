@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HargaPage() {
-  const [plans, faqs] = await Promise.all([getPlans(), getFaqs()]);
+  const [plans, faqs] = await Promise.all([getPlans("project"), getFaqs()]);
 
   return (
     <main>
@@ -34,8 +34,8 @@ export default async function HargaPage() {
               Konsultasi gratis
               <Icon name="arrow" size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href="/layanan" className="btn btn-ghost">
-              Lihat layanan
+            <Link href="/maintenance" className="btn btn-ghost">
+              Paket maintenance
             </Link>
           </>
         }

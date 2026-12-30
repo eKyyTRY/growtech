@@ -3,7 +3,9 @@ import Link from "next/link";
 import { FaqSection } from "@/components/FaqSection";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
+import { JsonLd } from "@/components/JsonLd";
 import { getFaqs } from "@/lib/content";
+import { faqJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
   title: "FAQ",
   description:
     "Jawaban untuk pertanyaan umum seputar pengerjaan website, aplikasi, harga, dan dukungan GrowTech.",
+  alternates: { canonical: "/faq" },
 };
 
 export default async function FaqPage() {
@@ -18,6 +21,7 @@ export default async function FaqPage() {
 
   return (
     <main>
+      <JsonLd data={faqJsonLd(faqs)} />
       <PageHero
         eyebrow="FAQ"
         title={

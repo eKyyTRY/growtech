@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ContactSection } from "@/components/ContactSection";
 import { PageHero } from "@/components/PageHero";
 import { getServices } from "@/lib/content";
+import { SITE, whatsappLinkFor } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Kontak",
   description:
     "Konsultasi gratis untuk website, aplikasi, dan infrastruktur cloud. Hubungi GrowTech lewat formulir, email, atau WhatsApp.",
+  alternates: { canonical: "/kontak" },
 };
 
 const afterSteps = [
@@ -32,6 +34,28 @@ export default async function KontakPage() {
         }
         description="Ceritakan sedikit tentang bisnis dan kebutuhan Anda. Konsultasi awal gratis dan tanpa komitmen. Kami jelaskan dengan bahasa yang mudah dipahami."
         crumbs={[{ label: "Beranda", href: "/" }, { label: "Kontak" }]}
+        actions={
+          <>
+            <a
+              href={whatsappLinkFor({ page: "kontak" })}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost"
+            >
+              Tanya via WhatsApp
+            </a>
+            {SITE.consultationUrl && (
+              <a
+                href={SITE.consultationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 px-2 text-[13.5px] font-semibold text-accent hover:underline"
+              >
+                Jadwalkan konsultasi daring
+              </a>
+            )}
+          </>
+        }
         meta={["Balasan di hari kerja", "Konsultasi gratis", "Penawaran tertulis"]}
       />
 

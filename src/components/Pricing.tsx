@@ -223,7 +223,7 @@ export function Pricing({ plans, showIntro = true }: { plans: Plan[]; showIntro?
 
                   <div className="relative mt-auto pt-6">
                     <Link
-                      href="/kontak"
+                      href={`/harga/${plan.slug}`}
                       className={`group/cta flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-[12px] font-semibold leading-tight transition-colors sm:px-4 2xl:text-[12.5px] ${
                         isFeatured
                           ? "border-transparent bg-accent-fg text-accent hover:bg-accent-fg/90"

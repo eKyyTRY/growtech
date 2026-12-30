@@ -147,7 +147,9 @@ const services = [
 
 const plans = [
   {
+    slug: "landing-page",
     name: "Landing Page",
+    category: "project",
     audience: "Untuk promosi dan penjualan",
     price: "Rp100.000 – Rp200.000",
     price_note: "/proyek",
@@ -156,7 +158,9 @@ const plans = [
     cta_label: "Lihat paket Landing Page",
   },
   {
+    slug: "company-profile",
     name: "Company Profile",
+    category: "project",
     audience: "Untuk membangun kepercayaan",
     price: "Rp250.000 – Rp650.000",
     price_note: "/proyek",
@@ -165,7 +169,9 @@ const plans = [
     cta_label: "Lihat paket Company Profile",
   },
   {
+    slug: "sistem-internal",
     name: "Sistem Internal",
+    category: "project",
     audience: "Untuk mengelola operasional",
     price: "Rp700.000 – Rp1.500.000",
     price_note: "/proyek",
@@ -174,13 +180,166 @@ const plans = [
     cta_label: "Lihat paket Sistem Internal",
   },
   {
+    slug: "custom",
     name: "Custom",
+    category: "project",
     audience: "Untuk bisnis besar dan kebutuhan khusus",
     price: "Custom",
     price_note: "sesuai ruang lingkup",
     features: ["Kebutuhan khusus", "Prioritas pengerjaan", "Kontrak & SLA", "Pemeliharaan", "Konsultasi langsung"],
     highlighted: false,
     cta_label: "Lihat paket Custom",
+  },
+  {
+    slug: "maintenance-dasar",
+    name: "Maintenance Dasar",
+    category: "maintenance",
+    audience: "Untuk website yang jarang berubah",
+    price: "Rp300.000",
+    price_note: "/bulan",
+    features: ["Update keamanan", "Backup mingguan", "Cek uptime bulanan", "Perbaikan bug minor", "Laporan bulanan"],
+    highlighted: false,
+    cta_label: "Pilih Maintenance Dasar",
+  },
+  {
+    slug: "maintenance-bisnis",
+    name: "Maintenance Bisnis",
+    category: "maintenance",
+    audience: "Untuk website dan toko online aktif",
+    price: "Rp750.000",
+    price_note: "/bulan",
+    features: ["Update keamanan", "Backup harian", "Monitoring uptime", "Perbaikan bug prioritas", "Update konten terbatas", "Laporan bulanan"],
+    highlighted: true,
+    cta_label: "Pilih Maintenance Bisnis",
+  },
+  {
+    slug: "maintenance-prioritas",
+    name: "Maintenance Prioritas",
+    category: "maintenance",
+    audience: "Untuk sistem dan bisnis dengan trafik tinggi",
+    price: "Rp1.500.000",
+    price_note: "/bulan",
+    features: ["Semua di paket Bisnis", "Respon lebih cepat di jam kerja", "Optimasi performa berkala", "Penguatan keamanan", "Konsultasi teknologi bulanan", "Prioritas pengerjaan perubahan"],
+    highlighted: false,
+    cta_label: "Pilih Maintenance Prioritas",
+  },
+];
+
+const projects = [
+  {
+    slug: "company-profile-klinik-sehat",
+    title: "Company profile klinik dengan pendaftaran pasien online",
+    client: "Klinik Sehat",
+    year: "2026",
+    summary: "Website profil klinik yang memudahkan pasien melihat layanan dan mengisi formulir kunjungan.",
+    problem: "Informasi jam praktik dan layanan tersebar di chat dan media sosial, sementara pasien sering bertanya hal yang sama.",
+    solution: "Website company profile dengan halaman layanan, jadwal dokter, dan formulir kunjungan yang terhubung ke WhatsApp admin.",
+    result: "Pertanyaan berulang berkurang dan pendaftaran awal masuk lewat satu formulir tertata.",
+    services: ["Pengembangan Website", "SEO & Content"],
+    stack: ["Next.js", "PostgreSQL", "Tailwind CSS"],
+    cover: "code",
+    url: "",
+    published_at: "2026-10-15",
+  },
+  {
+    slug: "landing-page-promo-studio",
+    title: "Landing page peluncuran kelas daring",
+    client: "Studio Belajar",
+    year: "2026",
+    summary: "Halaman promo satu layar untuk peluncuran kelas dengan fokus pendaftaran via WhatsApp.",
+    problem: "Kampanye iklan mengarah ke halaman media sosial sehingga calon peserta sulit melihat rincian kelas dan harga.",
+    solution: "Landing page dengan naskah penawaran, rincian kurikulum, testimoni peserta, dan tombol WhatsApp yang membawa pesan awal.",
+    result: "Calon peserta langsung mendapat informasi lengkap dan tim bisa mengukur minat dari isi pesan yang masuk.",
+    services: ["Landing Page Sprint", "Copywriting"],
+    stack: ["Next.js", "Tailwind CSS"],
+    cover: "layers",
+    url: "",
+    published_at: "2026-09-02",
+  },
+  {
+    slug: "dashboard-laporan-penjualan",
+    title: "Dashboard laporan penjualan multi-cabang",
+    client: "Toko Ritel",
+    year: "2025",
+    summary: "Panel internal untuk melihat penjualan harian, stok, dan performa kasir di beberapa cabang.",
+    problem: "Rekap harian dibuat manual dari beberapa file spreadsheet sehingga laporan selalu terlambat dan rawan selisih.",
+    solution: "Dashboard terpusat dengan hak akses per peran, ringkasan KPI, ekspor laporan, dan input stok yang mudah dipakai tim.",
+    result: "Rekap harian tersedia tanpa menunggu pengiriman file, dan pimpinan bisa memantau setiap cabang dari satu layar.",
+    services: ["Dashboard Internal", "Data & Analytics"],
+    stack: ["Next.js", "PostgreSQL", "REST API"],
+    cover: "cloud",
+    url: "",
+    published_at: "2025-11-20",
+  },
+  {
+    slug: "aplikasi-mobile-katalog-layanan",
+    title: "Aplikasi katalog layanan untuk mitra lapangan",
+    client: "Mitra Usaha",
+    year: "2025",
+    summary: "Aplikasi mobile sederhana untuk mitra melihat katalog produk, stok, dan mengirim pesanan ke kantor.",
+    problem: "Mitra lapangan mengandalkan katalog cetak dan pesan chat yang tidak tercatat, sehingga pesanan sering terlewat.",
+    solution: "Aplikasi Android dan iOS dengan katalog offline-siap, keranjang pesanan, dan pengiriman data ke panel admin.",
+    result: "Pesanan mitra masuk dalam format yang sama dan dapat diproses langsung oleh tim admin.",
+    services: ["Aplikasi Mobile", "MVP Aplikasi"],
+    stack: ["Flutter", "REST API", "PostgreSQL"],
+    cover: "phone",
+    url: "",
+    published_at: "2025-08-11",
+  },
+];
+
+const careers = [
+  {
+    slug: "frontend-developer",
+    title: "Frontend Developer",
+    type: "Full-time",
+    location: "Remote / Indonesia",
+    summary: "Membangun antarmuka website dan aplikasi yang cepat, rapi, dan nyaman dipakai di HP maupun desktop.",
+    description:
+      "Anda akan bekerja bersama tim desain dan backend untuk mengubah kebutuhan klien menjadi halaman yang rapi dan mudah dipakai.\n\nKami memperhatikan kecepatan halaman, aksesibilitas, dan kerapian kode. Anda terbiasa menguji tampilan di layar kecil dan besar sebelum pekerjaan diserahkan.",
+    requirements: [
+      "Menguasai HTML, CSS, dan JavaScript modern",
+      "Terbiasa dengan React atau Next.js dan TypeScript",
+      "Paham dasar aksesibilitas dan tampilan responsif",
+      "Bisa berkomunikasi jelas lewat tulisan di dalam tim",
+      "Portofolio atau kode contoh yang bisa dibaca",
+    ],
+    is_open: true,
+    sort_order: 0,
+  },
+  {
+    slug: "ui-ux-designer",
+    title: "UI/UX Designer",
+    type: "Part-time",
+    location: "Remote / Indonesia",
+    summary: "Merancang alur dan tampilan yang membantu pengguna menyelesaikan tugasnya tanpa bingung.",
+    description:
+      "Anda akan membuat wireframe, purwarupa, dan panduan visual untuk proyek website maupun aplikasi. Pekerjaan ini dekat dengan pengembangan, jadi rancangan Anda perlu mempertimbangkan kemudahan implementasi.\n\nKami menggunakan sistem desain yang konsisten dan mengutamakan kejelasan di layar kecil.",
+    requirements: [
+      "Terbiasa membuat wireframe dan purwarupa di Figma",
+      "Memahami prinsip hierarki, tipografi, dan kontras",
+      "Bisa menjelaskan alasan desain kepada tim dan klien",
+      "Teliti pada detail dan konsistensi komponen",
+    ],
+    is_open: true,
+    sort_order: 1,
+  },
+  {
+    slug: "writer-content-strategist",
+    title: "Content Writer (Magang)",
+    type: "Magang",
+    location: "Remote / Indonesia",
+    summary: "Menulis artikel dan materi halaman yang jelas, membantu, dan mudah dipahami calon klien.",
+    description:
+      "Anda akan membantu riset topik, menulis draf artikel, dan merapikan teks halaman layanan. Kami tidak mengejar kata kunci berlebihan; yang kami utamakan adalah tulisan yang menjawab pertanyaan pembaca dengan jujur.\n\nKami sediakan bimbingan dan umpan balik langsung dari tim.",
+    requirements: [
+      "Suka menulis dan mau menerima revisi",
+      "Mampu menyusun tulisan yang runtut dalam bahasa Indonesia",
+      "Bisa bekerja mandiri dengan tenggat mingguan",
+      "Terbuka belajar dasar SEO untuk penulisan",
+    ],
+    is_open: true,
+    sort_order: 2,
   },
 ];
 
@@ -290,6 +449,31 @@ const faqs = [
     answer:
       "Ada. Kami menyediakan paket pemeliharaan untuk pembaruan, backup, pemantauan keamanan, dan perbaikan bug.",
   },
+  {
+    question: "Kapan proyek bisa mulai dikerjakan?",
+    answer:
+      "Setelah diskusi awal dan penawaran disetujui, kami kirim jadwal mulai. Untuk proyek kecil biasanya bisa langsung masuk antrean tim.",
+  },
+  {
+    question: "Apa yang terjadi kalau ada perubahan di tengah pengerjaan?",
+    answer:
+      "Perubahan yang mengubah ruang lingkup akan dibahas dulu, termasuk dampak waktu dan biayanya. Perubahan kecil yang masih dalam cakupan bisa langsung dikerjakan.",
+  },
+  {
+    question: "Apakah GrowTech bisa bekerja dengan tim internal kami?",
+    answer:
+      "Bisa. Kami sering bekerja bersama tim internal, memakai alur dan standar yang sudah ada, dengan satu titik kontak agar komunikasi tetap jelas.",
+  },
+  {
+    question: "Apakah ada biaya berlangganan untuk aplikasi atau sistem?",
+    answer:
+      "Biaya bulanan atau tahunan untuk server, domain, dan layanan pihak ketiga ditulis di penawaran. Anda bisa menyediakan sendiri atau kami bantu kelola.",
+  },
+  {
+    question: "Bagaimana keamanan situs dan data kami dijaga?",
+    answer:
+      "Kami menerapkan pembaruan berkala, kontrol akses, validasi input, backup, dan pengamanan server. Kebutuhan keamanan khusus dibahas di penawaran.",
+  },
 ];
 
 const client = new Client({
@@ -300,7 +484,9 @@ const client = new Client({
 try {
   await client.connect();
   await client.query("begin");
-  await client.query("truncate services, plans, posts, faqs restart identity");
+  await client.query(
+    "truncate services, plans, posts, faqs, projects, careers restart identity"
+  );
 
   for (const [index, item] of services.entries()) {
     await client.query(
@@ -311,16 +497,60 @@ try {
 
   for (const [index, item] of plans.entries()) {
     await client.query(
-      `insert into plans (name, audience, price, price_note, features, highlighted, cta_label, sort_order)
-       values ($1,$2,$3,$4,$5,$6,$7,$8)`,
+      `insert into plans (slug, name, category, audience, price, price_note, features, highlighted, cta_label, sort_order)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
       [
+        item.slug,
         item.name,
+        item.category,
         item.audience,
         item.price,
         item.price_note,
         item.features,
         item.highlighted,
         item.cta_label,
+        index,
+      ]
+    );
+  }
+
+  for (const [index, item] of projects.entries()) {
+    await client.query(
+      `insert into projects
+         (slug, title, client, summary, problem, solution, result, services, stack, cover, url, year, published_at, sort_order)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14)`,
+      [
+        item.slug,
+        item.title,
+        item.client,
+        item.summary,
+        item.problem,
+        item.solution,
+        item.result,
+        item.services,
+        item.stack,
+        item.cover,
+        item.url,
+        item.year,
+        item.published_at,
+        index,
+      ]
+    );
+  }
+
+  for (const [index, item] of careers.entries()) {
+    await client.query(
+      `insert into careers (slug, title, type, location, summary, description, requirements, is_open, sort_order)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+      [
+        item.slug,
+        item.title,
+        item.type,
+        item.location,
+        item.summary,
+        item.description,
+        item.requirements,
+        item.is_open,
         index,
       ]
     );
@@ -351,7 +581,7 @@ try {
 
   await client.query("commit");
   console.log(
-    `✓ seed selesai: ${services.length} layanan, ${plans.length} paket, ${posts.length} artikel, ${faqs.length} FAQ`
+    `✓ seed selesai: ${services.length} layanan, ${plans.length} paket, ${posts.length} artikel, ${faqs.length} FAQ, ${projects.length} proyek, ${careers.length} lowongan`
   );
 } catch (error) {
   await client.query("rollback").catch(() => {});

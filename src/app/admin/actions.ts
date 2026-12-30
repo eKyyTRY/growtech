@@ -23,23 +23,31 @@ import {
 } from "@/lib/auth";
 import { sendPasswordResetEmail } from "@/lib/mail";
 import {
+  createCareer,
   createFaq,
   createPlan,
   createPost,
+  createProject,
   createService,
+  deleteCareer,
   deleteFaq,
   deleteLead,
+  deletePartnerApplication,
   deletePlan,
   deletePost,
+  deleteProject,
   deleteService,
   formBool,
   formInt,
   formLines,
   formText,
+  updateCareer,
   updateFaq,
   updateLeadStatus,
+  updatePartnerStatus,
   updatePlan,
   updatePost,
+  updateProject,
   updateService,
 } from "@/lib/admin";
 
@@ -48,11 +56,14 @@ const SERVICES = "/admin/services";
 const PLANS = "/admin/plans";
 const FAQS = "/admin/faqs";
 const LEADS = "/admin/leads";
+const PROJECTS = "/admin/projects";
+const CAREERS = "/admin/careers";
+const PARTNERS = "/admin/partners";
 
 function message(error: unknown): string {
   if (error instanceof Error) {
     if ((error as { code?: string }).code === "23505") {
-      return "Slug sudah dipakai artikel lain.";
+      return "Slug sudah dipakai data lain.";
     }
     return error.message;
   }
@@ -267,6 +278,7 @@ export async function savePlanAction(formData: FormData): Promise<void> {
   await guard();
   const id = formInt(formData, "id");
   const input = {
+    slug: formText(formData, "slug", 80),
     name: formText(formData, "name", 80),
     audience: formText(formData, "audience", 160),
     price: formText(formData, "price", 60),
@@ -274,6 +286,7 @@ export async function savePlanAction(formData: FormData): Promise<void> {
     features: formLines(formData, "features", 12),
     highlighted: formBool(formData, "highlighted"),
     cta_label: formText(formData, "cta_label", 60),
+    category: formText(formData, "category", 20),
     sort_order: formInt(formData, "sort_order"),
   };
 
@@ -286,6 +299,7 @@ export async function savePlanAction(formData: FormData): Promise<void> {
 
   revalidatePath("/");
   revalidatePath("/harga");
+  revalidatePath("/maintenance");
   revalidatePath(PLANS);
   back(PLANS, "saved", id ? "Paket diperbarui." : "Paket dibuat.");
 }
@@ -299,8 +313,131 @@ export async function deletePlanAction(formData: FormData): Promise<void> {
   }
   revalidatePath("/");
   revalidatePath("/harga");
+  revalidatePath("/maintenance");
   revalidatePath(PLANS);
   back(PLANS, "saved", "Paket dihapus.");
+}
+
+/* ------------------------------------------------------------------ */
+/* Proyek / portofolio                                                 */
+/* ------------------------------------------------------------------ */
+
+export async function saveProjectAction(formData: FormData): Promise<void> {
+  await guard();
+  const id = formInt(formData, "id");
+  const input = {
+    slug: formText(formData, "slug", 80),
+    title: formText(formData, "title", 160),
+    client: formText(formData, "client", 120),
+    summary: formText(formData, "summary", 400),
+    problem: formText(formData, "problem", 3000),
+    solution: formText(formData, "solution", 3000),
+    result: formText(formData, "result", 3000),
+    services: formLines(formData, "services", 12),
+    stack: formLines(formData, "stack", 20),
+    cover: formText(formData, "cover", 20),
+    url: formText(formData, "url", 300),
+    year: formText(formData, "year", 12),
+    published_at: formText(formData, "published_at", 10),
+    sort_order: formInt(formData, "sort_order"),
+  };
+
+  try {
+    if (id) await updateProject(id, input);
+    else await createProject(input);
+  } catch (error) {
+    back(PROJECTS, "error", message(error));
+  }
+
+  revalidatePath("/");
+  revalidatePath("/proyek");
+  revalidatePath(PROJECTS);
+  back(PROJECTS, "saved", id ? "Proyek diperbarui." : "Proyek dibuat.");
+}
+
+export async function deleteProjectAction(formData: FormData): Promise<void> {
+  await guard();
+  try {
+    await deleteProject(formInt(formData, "id"));
+  } catch (error) {
+    back(PROJECTS, "error", message(error));
+  }
+  revalidatePath("/");
+  revalidatePath("/proyek");
+  revalidatePath(PROJECTS);
+  back(PROJECTS, "saved", "Proyek dihapus.");
+}
+
+/* ------------------------------------------------------------------ */
+/* Karir                                                               */
+/* ------------------------------------------------------------------ */
+
+export async function saveCareerAction(formData: FormData): Promise<void> {
+  await guard();
+  const id = formInt(formData, "id");
+  const input = {
+    slug: formText(formData, "slug", 80),
+    title: formText(formData, "title", 160),
+    type: formText(formData, "type", 40),
+    location: formText(formData, "location", 120),
+    summary: formText(formData, "summary", 400),
+    description: formText(formData, "description", 8000),
+    requirements: formLines(formData, "requirements", 20),
+    is_open: formBool(formData, "is_open"),
+    sort_order: formInt(formData, "sort_order"),
+  };
+
+  try {
+    if (id) await updateCareer(id, input);
+    else await createCareer(input);
+  } catch (error) {
+    back(CAREERS, "error", message(error));
+  }
+
+  revalidatePath("/karir");
+  revalidatePath(CAREERS);
+  back(CAREERS, "saved", id ? "Lowongan diperbarui." : "Lowongan dibuat.");
+}
+
+export async function deleteCareerAction(formData: FormData): Promise<void> {
+  await guard();
+  try {
+    await deleteCareer(formInt(formData, "id"));
+  } catch (error) {
+    back(CAREERS, "error", message(error));
+  }
+  revalidatePath("/karir");
+  revalidatePath(CAREERS);
+  back(CAREERS, "saved", "Lowongan dihapus.");
+}
+
+/* ------------------------------------------------------------------ */
+/* Pendaftaran partner                                                 */
+/* ------------------------------------------------------------------ */
+
+export async function updatePartnerAction(formData: FormData): Promise<void> {
+  await guard();
+  try {
+    await updatePartnerStatus(
+      formInt(formData, "id"),
+      formText(formData, "status", 20)
+    );
+  } catch (error) {
+    back(PARTNERS, "error", message(error));
+  }
+  revalidatePath(PARTNERS);
+  back(PARTNERS, "saved", "Status pendaftar diperbarui.");
+}
+
+export async function deletePartnerAction(formData: FormData): Promise<void> {
+  await guard();
+  try {
+    await deletePartnerApplication(formInt(formData, "id"));
+  } catch (error) {
+    back(PARTNERS, "error", message(error));
+  }
+  revalidatePath(PARTNERS);
+  back(PARTNERS, "saved", "Pendaftar dihapus.");
 }
 
 /* ------------------------------------------------------------------ */
