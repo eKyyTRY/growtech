@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LegalDoc } from "@/components/LegalDoc";
-import { getSiteSettings } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "Syarat & Ketentuan",
@@ -9,9 +8,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default async function SyaratKetentuanPage() {
-  await getSiteSettings();
-
+export default function SyaratKetentuanPage() {
   return (
     <LegalDoc
       eyebrow="Syarat & Ketentuan"

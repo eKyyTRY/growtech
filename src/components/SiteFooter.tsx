@@ -90,7 +90,7 @@ export function SiteFooter({ settings }: { settings?: SiteSettings }) {
             <div className="mt-4 grid grid-cols-2 gap-2">
               <div className="min-w-0 rounded-2xl border border-footerfg/10 bg-footerfg/[0.04] p-3">
                 <p className="text-[12px] text-footerfg/60">Email</p>
-                <div className="mt-0.5 min-w-0 truncate text-[13px] font-semibold text-footerfg">
+                <div className="mt-0.5 min-w-0 text-[12px] font-semibold leading-snug text-footerfg [overflow-wrap:anywhere]">
                   <CopyEmail email={email} />
                 </div>
               </div>

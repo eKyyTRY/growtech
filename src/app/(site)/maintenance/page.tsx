@@ -7,7 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { Pricing } from "@/components/Pricing";
 import { getFaqs, getPlans } from "@/lib/content";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/seo";
-import { SITE, whatsappLinkFor } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
 import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";

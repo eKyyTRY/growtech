@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SITE, whatsappLinkFor } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
 import { getSiteSettings } from "@/lib/settings";
 import type { Service } from "@/lib/types";
 import { ContactForm } from "./ContactForm";

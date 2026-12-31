@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactSection } from "@/components/ContactSection";
 import { PageHero } from "@/components/PageHero";
 import { getServices } from "@/lib/content";
-import { SITE, whatsappLinkFor } from "@/lib/site";
+import { whatsappLinkFor } from "@/lib/site";
 import { getSiteSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
